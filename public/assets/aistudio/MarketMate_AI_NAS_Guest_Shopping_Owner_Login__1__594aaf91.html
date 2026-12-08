@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NAS Grocery Store | MarketMate AI</title>
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{--green:#84bd00;--deep:#286b2b;--mint:#eff8e9;--ink:#26332a;--muted:#68766c;--line:#e3e9e1;--orange:#f28c28;--bg:#f7f9f5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Arial,Helvetica,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}.top-strip{background:#285d2a;color:#fff;padding:7px 5%;font-size:12px;display:flex;justify-content:space-between}.header{background:white;position:sticky;top:0;z-index:20;box-shadow:0 2px 9px #152a1410}.header-main{max-width:1250px;margin:auto;padding:14px 22px;display:grid;grid-template-columns:205px minmax(240px,1fr) auto;gap:22px;align-items:center}.logo{display:flex;align-items:center;gap:10px;color:var(--deep)}.logo-mark{height:45px;width:45px;border-radius:14px;background:var(--green);display:grid;place-items:center;color:white;font-size:25px;font-weight:900}.logo b{font-size:22px;letter-spacing:-1px}.logo small{display:block;color:#849080;font-size:10px;letter-spacing:1.2px}.location{font-size:12px;color:var(--muted);margin-bottom:5px}.location button{background:none;color:var(--deep);font-weight:bold;padding:0}.search{display:flex;border:2px solid var(--green);border-radius:8px;overflow:hidden;height:43px}.search input{flex:1;min-width:0;border:0;outline:0;padding:0 13px}.search button{background:var(--green);color:#fff;padding:0 20px;font-weight:bold}.header-actions{display:flex;gap:18px;align-items:center}.header-actions button{background:white;color:#3f5141;font-size:12px}.basket-btn{border:1px solid var(--line)!important;border-radius:9px;padding:9px 12px!important;position:relative}.count{background:#ed6b36;color:white;border-radius:50%;padding:2px 6px;font-size:10px;margin-left:4px}.nav{border-top:1px solid #f0f1ed}.nav-inner{max-width:1250px;margin:auto;padding:0 22px;display:flex;gap:30px;align-items:center;min-height:43px;overflow:auto;white-space:nowrap}.nav button{background:none;color:#465449;font-size:13px;font-weight:bold;padding:12px 0}.nav button:hover,.nav button.selected{color:var(--deep);box-shadow:inset 0 -3px var(--green)}.nav .offer-link{color:#e56f2b}.wrap{max-width:1250px;margin:auto;padding:20px 22px 60px}.crumb{font-size:12px;color:#879287;margin:4px 0 15px}.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}.hero-main{min-height:260px;border-radius:12px;overflow:hidden;background:linear-gradient(90deg,#e7f4d9 0%,#e7f4d9ee 42%,#e7f4d900 75%),url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=1200') center/cover;display:flex;align-items:center;padding:34px}.hero-copy{max-width:340px}.hero-copy .tag{color:var(--deep);font-size:12px;font-weight:bold;letter-spacing:1px}.hero-copy h1{font-size:34px;line-height:1.12;color:#245b2b;margin:10px 0}.hero-copy p{color:#526a51}.pill-btn{background:var(--deep);color:#fff;border-radius:6px;padding:11px 18px;font-weight:bold}.hero-side{display:grid;grid-template-rows:1fr 1fr;gap:14px}.mini-banner{border-radius:12px;padding:20px;background:#fff0dd;display:flex;justify-content:space-between;align-items:center;overflow:hidden}.mini-banner:nth-child(2){background:#e6f3f4}.mini-banner h3{margin:0 0 5px;font-size:20px}.mini-banner p{margin:0;color:#6c756e;font-size:12px}.mini-banner img{width:95px;height:82px;object-fit:cover;border-radius:9px}.section-head{display:flex;align-items:end;justify-content:space-between;margin:30px 0 15px}.section-head h2{font-size:21px;margin:0}.section-head p{color:var(--muted);font-size:12px;margin:4px 0 0}.text-link{color:var(--deep);background:none;font-weight:bold}.category-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:13px}.category{background:white;border:1px solid var(--line);border-radius:11px;padding:12px 8px;text-align:center;transition:.18s}.category:hover{transform:translateY(-3px);border-color:var(--green);box-shadow:0 5px 15px #23451a12}.category img{height:85px;width:100%;object-fit:contain}.category b{display:block;font-size:12px;margin-top:6px}.category small{color:#7c897e;font-size:10px}.promo-strip{margin:26px 0;background:#245d2c;color:white;border-radius:12px;padding:18px 24px;display:flex;justify-content:space-between;align-items:center}.promo-strip strong{font-size:19px}.promo-strip span{color:#e2f1d8;font-size:12px}.product-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}.product{background:white;border:1px solid var(--line);border-radius:10px;padding:12px;position:relative;min-width:0;transition:.18s}.product:hover{box-shadow:0 6px 20px #172b1715;transform:translateY(-2px)}.discount{position:absolute;top:10px;left:10px;background:#e8f5d9;color:#3b792b;padding:4px 6px;border-radius:4px;font-size:10px;font-weight:bold}.product img{width:100%;height:135px;object-fit:contain;margin:8px 0}.product .brand{font-size:10px;color:#8a9589}.product h3{font-size:13px;line-height:1.3;margin:5px 0;min-height:34px}.weight{font-size:11px;color:#849084}.price-row{display:flex;align-items:center;gap:7px;margin:10px 0}.price{font-size:16px;font-weight:bold}.old{font-size:11px;color:#9ca59c;text-decoration:line-through}.add-row{display:flex;gap:6px}.add{background:#fff;border:1px solid var(--green);color:var(--deep);border-radius:6px;padding:7px 12px;font-weight:bold;flex:1}.add:hover{background:var(--mint)}.qty{display:flex;align-items:center;border:1px solid var(--green);border-radius:6px;overflow:hidden}.qty button{background:var(--mint);color:var(--deep);padding:6px 9px;font-weight:bold}.qty span{padding:0 9px;font-weight:bold}.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}.benefit{background:white;border:1px solid var(--line);padding:17px;border-radius:10px;display:flex;gap:12px;align-items:center}.benefit i{font-style:normal;font-size:25px}.benefit b{display:block}.benefit small{color:var(--muted)}footer{background:#183d22;color:#e8f3e5;padding:30px 5%;margin-top:30px}.footer-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-inner p{color:#b9cdb8;font-size:12px}.modal-back{display:none;position:fixed;inset:0;background:#10201288;z-index:40;justify-content:flex-end}.modal-back.show{display:flex}.drawer{background:white;width:min(430px,100%);height:100%;padding:22px;overflow:auto;box-shadow:-8px 0 30px #0002}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.close{background:#f0f4ed;border-radius:50%;width:34px;height:34px;font-size:19px}.cart-item{display:grid;grid-template-columns:60px 1fr auto;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.cart-item img{width:58px;height:58px;object-fit:contain}.cart-item b{font-size:13px}.cart-item small{display:block;color:var(--muted)}.cart-total{border-top:1px solid var(--line);margin-top:15px;padding-top:15px}.cart-total div{display:flex;justify-content:space-between;margin:8px 0}.checkout{width:100%;background:var(--green);color:white;padding:13px;border-radius:7px;font-weight:bold;margin-top:12px}.empty{text-align:center;color:var(--muted);padding:45px 10px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1d5128;color:white;padding:11px 18px;border-radius:8px;display:none;z-index:60;box-shadow:0 5px 20px #0002}.admin-link{color:#fff!important;background:#396e36!important;border-radius:6px;padding:8px 11px!important}
+@media(max-width:900px){.header-main{grid-template-columns:170px 1fr}.header-actions{grid-column:1/-1;justify-content:flex-end}.product-grid{grid-template-columns:repeat(3,1fr)}.category-grid{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1fr}.hero-side{grid-template-columns:1fr 1fr;grid-template-rows:auto}.hero-main{min-height:230px}}
+@media(max-width:560px){.top-strip{padding:7px 12px}.top-strip span:last-child{display:none}.header-main{padding:11px 13px;grid-template-columns:1fr auto;gap:10px}.logo b{font-size:19px}.logo-mark{height:39px;width:39px}.search{grid-column:1/-1;grid-row:2}.header-actions{grid-column:2;grid-row:1;gap:9px}.header-actions button{font-size:11px}.header-actions .account{display:none}.nav-inner{padding:0 13px;gap:22px}.wrap{padding:14px 13px 35px}.hero-main{padding:22px;min-height:220px;background-position:58% center}.hero-copy h1{font-size:27px}.hero-side{gap:9px}.mini-banner{padding:12px}.mini-banner h3{font-size:15px}.mini-banner img{width:60px;height:60px}.category-grid{grid-template-columns:repeat(3,1fr);gap:8px}.category img{height:65px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product{padding:9px}.product img{height:105px}.product h3{font-size:12px}.section-head h2{font-size:18px}.benefits{grid-template-columns:1fr}.promo-strip{padding:15px;gap:10px}.promo-strip strong{font-size:15px}.promo-strip span{font-size:10px}}
+
+.shop-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px;margin-bottom:14px}.shop-tools button{background:#edf5e8;color:var(--deep);border-radius:6px;padding:8px 12px;font-weight:bold}.shop-tools select{padding:7px;border:1px solid var(--line);border-radius:6px}
+.wish-btn{position:absolute;right:10px;top:10px;border:1px solid var(--line);background:white;border-radius:50%;width:32px;height:32px;color:#df4760;font-size:19px;z-index:2}
+.feature-modal{display:none;position:fixed;inset:0;background:#10201299;z-index:70;align-items:center;justify-content:center;padding:15px}.feature-modal.show{display:flex}.feature-panel{background:white;border-radius:13px;width:min(700px,100%);max-height:92vh;overflow:auto;padding:22px}
+.feature-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:15px}.feature-head h2{margin:0}.feature-panel input,.feature-panel select,.feature-panel textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:6px;margin:5px 0 12px}.feature-panel label{display:block;font-size:12px;font-weight:bold}.feature-close{border:0;border-radius:50%;padding:8px 12px}
+.feature-grid,.admin-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.admin-stats{grid-template-columns:repeat(3,1fr)}.stat-card,.order-card{background:#f3f8ef;border-radius:8px;padding:13px;margin:8px 0}.stat-card strong{display:block;font-size:20px;color:var(--deep)}.primary{background:var(--deep);color:white;padding:10px 14px;border:0;border-radius:6px;font-weight:bold}.secondary{background:#edf5e8;color:var(--deep);padding:9px 12px;border:0;border-radius:6px}
+.admin-table{width:100%;border-collapse:collapse;font-size:12px}.admin-table td,.admin-table th{padding:8px;border-bottom:1px solid var(--line);text-align:left}.stock-note{font-size:11px;color:#8b6a35;margin:4px 0}.details-link{background:none;color:var(--deep);text-decoration:underline;padding:5px 0}@media(max-width:560px){.feature-grid,.admin-stats{grid-template-columns:1fr}.feature-panel{padding:15px}.shop-tools{font-size:12px}}
+
+.next-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.next-tools button{background:#fff;border:1px solid var(--line);color:var(--deep);border-radius:7px;padding:9px 12px;font-weight:bold;font-size:12px}
+.next-tools button:hover{background:var(--mint);border-color:var(--green)}
+.feature-panel .muted{color:var(--muted);font-size:12px}
+.feature-panel .field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feature-panel .notice{background:#f3f8ef;border-left:3px solid var(--green);padding:10px;border-radius:5px;font-size:12px}
+.feature-panel .review{border:1px solid var(--line);padding:12px;border-radius:8px;margin:9px 0}
+.feature-panel .status-pill{display:inline-block;background:#e8f5d9;color:#34722c;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:bold}
+.feature-panel .timeline{border-left:2px solid #cfe0c7;margin:12px 0 12px 7px;padding-left:15px}
+.feature-panel .timeline div{margin:10px 0}
+.feature-panel .metric{font-size:22px;color:var(--deep);font-weight:bold}
+@media(max-width:560px){.next-tools button{flex:1;min-width:42%}.feature-panel .field-row{grid-template-columns:1fr}}
+
+
+.portal-switch{background:transparent;color:#fff;text-decoration:underline;font-size:11px;padding:0}
+.portal-gate{position:fixed;inset:0;z-index:200;background:linear-gradient(135deg,#f2f8ec,#e2efdc);display:flex;align-items:center;justify-content:center;padding:20px}
+.portal-gate.hidden{display:none}
+.portal-choice{width:min(780px,100%);background:#fff;border-radius:20px;padding:clamp(20px,5vw,42px);box-shadow:0 18px 65px #234a2530;text-align:center}
+.portal-brand{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:25px;text-align:left}
+.portal-logo{width:52px;height:52px;border-radius:15px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:29px;font-weight:900}
+.portal-brand h1{font-size:22px;color:var(--deep);margin:0}.portal-brand p{font-size:12px;color:var(--muted);margin:3px 0}
+.portal-choice h2{font-size:20px;margin:15px 0 22px}
+.portal-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.portal-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:22px 17px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:var(--ink);transition:.2s;min-height:230px}
+.portal-card:hover{border-color:var(--green);box-shadow:0 8px 24px #254b2518;transform:translateY(-2px)}
+.portal-card.owner-choice{background:#f6faf3}
+.portal-emoji{font-size:37px}.portal-card b{font-size:18px;color:var(--deep)}.portal-card small{color:var(--muted);line-height:1.5;max-width:240px}.portal-card strong{color:var(--deep);margin-top:auto}
+.portal-footnote{font-size:11px;color:#89958a;margin:22px 0 0}
+.owner-mode .top-strip,.owner-mode .header,.owner-mode nav,.owner-mode main,.owner-mode footer,.owner-mode .modal-back{display:none!important}
+.owner-mode .feature-modal{display:flex!important;position:fixed;inset:0;z-index:150;background:#f3f7f0;padding:0;align-items:stretch;justify-content:stretch}
+.owner-mode .feature-panel{width:100%;max-width:none;max-height:none;height:100%;border-radius:0;padding:clamp(15px,3vw,32px);overflow:auto}
+.owner-mode .feature-head{position:sticky;top:-1px;background:#fff;z-index:3;padding:12px 0}
+.owner-mode .feature-head h2{color:var(--deep)}
+.owner-mode .admin-table input,.owner-mode .admin-table select{max-width:150px}
+.owner-mode .admin-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.owner-mode .owner-exit{display:inline-flex!important}
+.owner-exit{display:none;background:#fff0ec;color:#a33b22;border-radius:7px;padding:8px 12px;font-weight:bold}
+.portal-login-note{background:#fff8e8;border:1px solid #f1dfad;padding:10px;border-radius:7px;font-size:12px;color:#755b22}
+@media(max-width:620px){.portal-cards{grid-template-columns:1fr}.portal-card{min-height:185px}.portal-brand h1{font-size:18px}.owner-mode .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+.auth-tabs{display:flex;gap:8px;margin:12px 0 18px}.auth-tabs button{flex:1;padding:10px;border:1px solid var(--line);background:#f7faf5;border-radius:8px;font-weight:bold}.auth-tabs button.active{background:var(--deep);color:white}
+#customerAuthForm label,#ownerLoginForm label{display:block;margin:10px 0 5px;font-weight:600}
+#customerAuthForm input,#ownerLoginForm input{width:100%;padding:11px;border:1px solid var(--line);border-radius:7px}
+#customerAuthForm .primary,#ownerLoginForm .primary{width:100%;margin-top:15px}
+#customerAuthForm a{color:var(--deep);font-weight:bold}
+
+/* MarketMate AI shopping experience refresh */
+:root{--amazon-navy:#163b32;--amazon-dark:#102c27;--amazon-yellow:#ffd166;--amazon-orange:#f4a340}
+.top-strip{background:var(--amazon-dark)}
+.header{background:#fff}
+.header-main{grid-template-columns:190px minmax(220px,1fr) auto;gap:18px}
+.logo-mark{border-radius:9px;background:var(--amazon-navy)}
+.search{border:2px solid #e5a52d;border-radius:7px;height:46px}
+.search button{background:var(--amazon-yellow);color:#25352b;font-weight:800}
+.search:focus-within{box-shadow:0 0 0 3px #ffd16655}
+.header-actions{gap:10px}
+.header-actions .account{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-weight:700}
+.basket-btn{background:var(--amazon-navy)!important;color:white!important;border:0!important}
+.nav{background:var(--amazon-navy);border:0}
+.nav-inner{min-height:42px}
+.nav button{color:#fff}
+.nav button:hover,.nav button.selected{color:#ffe2a0;box-shadow:inset 0 -3px #ffd166}
+.nav .offer-link{color:#ffd166}
+.wrap{max-width:1360px}
+.hero-main{border-radius:9px}
+.category-grid{gap:12px}
+.category{border:1px solid #e7ece5;border-radius:10px;background:#fff;transition:.18s}
+.category:hover{box-shadow:0 5px 18px #173c2518;transform:translateY(-2px)}
+.product-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.product{border:1px solid #e3e8e1;border-radius:9px;background:#fff;padding:12px;transition:.18s;position:relative}
+.product:hover{border-color:#b7c8b7;box-shadow:0 7px 22px #102c2712;transform:translateY(-2px)}
+.product img{height:145px;object-fit:contain;cursor:pointer}
+.product h3{min-height:36px;cursor:pointer}
+.product .price{font-size:19px;color:#202a22}
+.product .brand{font-size:11px;color:#78847a}
+.product .amazon-rating{font-size:12px;color:#b87912;margin:5px 0}
+.product .delivery-line{font-size:11px;color:#59685c;margin:7px 0}
+.product .add-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.product .add-row button{border-radius:18px;padding:9px 5px;font-size:11px}
+.product .add-row .add{background:#ffd166;color:#28362c}
+.product .buy-now{background:#f5a742;color:#2f291c}
+.product .details-link{font-size:11px}
+.amazon-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:9px;padding:11px 14px;margin:12px 0}
+.amazon-toolbar .filters{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.amazon-toolbar select,.amazon-toolbar input{border:1px solid #d9e1d8;border-radius:7px;padding:8px;background:#fff;color:var(--ink)}
+.amazon-toolbar .result-count{font-weight:700;color:#405347}
+.quick-chips{display:flex;gap:8px;overflow:auto;padding:5px 0 12px}
+.quick-chips button{white-space:nowrap;border:1px solid #dce5da;background:#fff;border-radius:20px;padding:7px 13px;color:#3e5944;font-size:12px}
+.quick-chips button:hover{background:#edf5e8}
+#searchSuggestions{position:absolute;top:100%;left:0;right:0;background:#fff;z-index:50;border:1px solid var(--line);box-shadow:0 8px 18px #0002;border-radius:0 0 8px 8px;display:none;max-height:280px;overflow:auto}
+.search-wrap{position:relative}
+.suggestion-row{display:block;width:100%;text-align:left;padding:10px 13px;background:#fff;color:var(--ink);border-bottom:1px solid #f0f2ee}
+.suggestion-row:hover{background:#f3f8ef}
+.customer-summary{background:#f3f8ef;border:1px solid #dce9d6;border-radius:9px;padding:12px;margin-bottom:12px}
+.order-card{border:1px solid var(--line);border-radius:9px;background:#fff;padding:13px;margin:10px 0}
+.owner-mode .feature-modal{z-index:250}
+@media(max-width:850px){.header-main{grid-template-columns:1fr;gap:9px}.header-actions{justify-content:flex-end}.product-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}}
+@media(max-width:520px){.wrap{padding:12px 12px 45px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.product{padding:8px}.product img{height:110px}.product .add-row{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-main{min-height:210px}.amazon-toolbar{align-items:flex-start}}
+
+</style></head>
+<body>
+<div class="top-strip"><span>🥬 Fresh groceries, everyday value — welcome to NAS</span><span>Customer support · Help centre · Track order</span><span><button class="portal-switch" onclick="showPortalChooser()">Switch portal</button></span></div>
+<header class="header">
+ <div class="header-main">
+  <div class="logo"><div class="logo-mark">N</div><div><b>NAS Grocery</b><small>FRESH • DAILY • LOCAL</small></div></div>
+  <div><div class="location">Delivering to <button onclick="changeLocation()">📍 <span id="locationText">Your neighbourhood</span>⌄</button></div><div class="search"><input id="searchInput" placeholder="Search for rice, milk, fruits, snacks..." autocomplete="off"><button onclick="searchProducts()">Search</button></div></div>
+  <div class="header-actions"><button class="account" onclick="showToast('Account sign-in can be connected in the next version.')">👤 Login</button><button class="basket-btn" onclick="openCart()">🛒 Basket <span class="count" id="basketCount">0</span></button></div>
+ </div>
+ <nav class="nav"><div class="nav-inner"><button class="selected" data-filter="All">Shop all</button><button data-filter="Fruits & Vegetables">Fruits & Vegetables</button><button data-filter="Staples">Foodgrains & Staples</button><button data-filter="Dairy">Dairy</button><button data-filter="Snacks">Snacks</button><button data-filter="Beverages">Beverages</button><button data-filter="Household">Household</button><button class="offer-link" data-filter="Offers">🔥 Offers</button><button class="admin-link" id="marketingWorkspaceBtn" onclick="openMarketingWorkspace()">✦ Marketing Workspace</button></div></nav>
+</header>
+<main class="wrap">
+ <div class="crumb">Home / NAS Grocery Store</div>
+ <section class="hero">
+  <div class="hero-main"><div class="hero-copy"><div class="tag">NAS WEEKLY FRESH PICKS</div><h1>Good food.<br>Great everyday value.</h1><p>Fresh picks and daily essentials for every home.</p><button class="pill-btn" onclick="document.getElementById('productsTitle').scrollIntoView({behavior:'smooth'})">Shop now →</button></div></div>
+  <div class="hero-side">
+   <div class="mini-banner"><div><div class="tag">SMART SAVINGS</div><h3>Stock up & save</h3><p>Everyday essentials at friendly prices</p></div><img src="https://images.unsplash.com/photo-1584473457409-ae5c91d7d4a4?w=300" alt="Grocery essentials"></div>
+   <div class="mini-banner"><div><div class="tag">FRESH EVERY DAY</div><h3>Fresh from the farm</h3><p>Colourful fruits and vegetables</p></div><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=300" alt="Fresh vegetables"></div>
+  </div>
+ </section>
+ <div class="section-head"><div><h2>Shop by category</h2><p>Everything your home needs, all in one place</p></div><button class="text-link" onclick="setFilter('All')">View all →</button></div>
+ <section class="category-grid" id="categoryGrid"></section>
+ <div class="promo-strip"><div><strong>🌿 Fresh choices. Happy homes.</strong><br><span>Discover daily essentials and neighbourhood favourites at NAS.</span></div><button class="pill-btn" onclick="setFilter('Offers')">Explore offers →</button></div>
+ <div class="section-head" id="productsTitle"><div><h2 id="productHeading">Popular at NAS</h2><p>Handpicked essentials for your everyday shopping</p></div><button class="text-link" onclick="setFilter('All')">See all products →</button></div>
+ <div id="nextVersionTools" class="next-tools"><button onclick="openAccount()">👤 Customer account</button><button onclick="trackOrderPrompt()">🚚 Track order</button><button onclick="openReviews()">⭐ Reviews</button><button onclick="openSupport()">💬 Help & support</button><button onclick="openAIInsights()">✨ AI insights</button></div><div class="shop-tools"><label>Sort <select id="sortSelect"><option value="featured">Featured</option><option value="price-low">Price low to high</option><option value="price-high">Price high to low</option><option value="name">Name A–Z</option><option value="discount">Biggest discount</option></select></label><label><input type="checkbox" id="inStockOnly"> In-stock only</label><button onclick="toggleWishlistView()">♡ Wishlist <span id="wishCount">0</span></button><button onclick="openOrders()">📦 My orders</button></div><section class="product-grid" id="productGrid"></section>
+ <section class="benefits"><div class="benefit"><i>🥬</i><div><b>Fresh picks</b><small>Everyday grocery essentials</small></div></div><div class="benefit"><i>💚</i><div><b>Neighbourhood value</b><small>Friendly prices for your family</small></div></div><div class="benefit"><i>🛍️</i><div><b>Easy shopping</b><small>Your basket, your way</small></div></div></section>
+</main>
+<footer><div class="footer-inner"><div><div class="logo" style="color:white"><div class="logo-mark">N</div><div><b style="color:white">NAS Grocery</b><small style="color:#b9cdb8">POWERED BY MARKETMATE AI</small></div></div><p>Your neighbourhood grocery destination.</p></div><div><b>Shop</b><p>Fresh produce · Staples · Dairy · Snacks</p></div><div><b>Need help?</b><p>Contact NAS Grocery Store<br>© 2026 NAS Grocery</p></div></div></footer>
+<div class="modal-back" id="cartBackdrop" onclick="if(event.target===this)closeCart()"><aside class="drawer"><div class="drawer-head"><div><b style="font-size:19px">My Basket</b><div class="smalltext" id="cartSub">Your grocery basket</div></div><button class="close" onclick="closeCart()">×</button></div><div id="cartItems"></div><div class="cart-total" id="cartTotal"></div></aside></div><div class="feature-modal" id="featureModal" onclick="if(event.target===this)closeFeatureModal()"><section class="feature-panel" id="featurePanel"></section></div>
+
+<div id="portalGate" class="portal-gate">
+ <div class="portal-choice">
+  <div class="portal-brand"><div class="portal-logo">N</div><div><h1>NAS MARKETMATE AI</h1><p>Welcome to your neighbourhood grocery store</p></div></div>
+  <h2>Choose how you want to continue</h2>
+  <div class="portal-cards">
+   <button class="portal-card" onclick="enterCustomerPortal()"><span class="portal-emoji">🛒</span><b>Customer Portal</b><small>Shop groceries, manage your basket, place orders and track deliveries.</small><strong>Continue shopping →</strong></button>
+   <button class="portal-card owner-choice" onclick="showOwnerLogin()"><span class="portal-emoji">🏪</span><b>Shop Owner Portal</b><small>Manage products, orders, inventory, customers and business reports.</small><strong>Owner sign in →</strong></button>
+  </div>
+  <p class="portal-footnote">NAS Grocery · MarketMate AI</p>
+ </div>
+</div>
+
+
+<style>
+#marketingWorkspace{display:none;position:fixed;inset:0;background:#07111eeF;z-index:500;padding:clamp(8px,2vw,22px)}
+#marketingWorkspace.show{display:flex;flex-direction:column}
+#marketingWorkspace .mw-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:#10243a;color:#fff;border:1px solid #29445b;border-bottom:0;border-radius:14px 14px 0 0}
+#marketingWorkspace .mw-head b{font-size:14px}
+#marketingWorkspace .mw-head small{display:block;color:#a9c0d1;font-size:11px;margin-top:3px}
+#marketingWorkspace .mw-close{background:#f2c66d;color:#172b3d;border:0;border-radius:9px;padding:9px 13px;font-weight:800;cursor:pointer}
+#marketingWorkspace iframe{width:100%;flex:1;min-height:0;border:1px solid #29445b;border-radius:0 0 14px 14px;background:#f5f8fa}
+</style>
+<div id="marketingWorkspace" aria-label="MarketMate AI marketing workspace">
+ <div class="mw-head"><div><b>✦ MarketMate AI — Marketing Workspace</b><small>NAS grocery catalogue + campaign planning, content studio and analytics</small></div><button class="mw-close" onclick="closeMarketingWorkspace()">✕ Close workspace</button></div>
+ <iframe id="marketingWorkspaceFrame" title="MarketMate AI marketing dashboard"></iframe>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+const seed=[
+{id:1,name:"Fresh Tomatoes",category:"Fruits & Vegetables",unit:"500 g",price:28,mrp:35,discount:20,img:"https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=400",brand:"NAS Fresh"},
+{id:2,name:"Farm Fresh Bananas",category:"Fruits & Vegetables",unit:"1 dozen",price:48,mrp:60,discount:20,img:"https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=400",brand:"NAS Fresh"},
+{id:3,name:"Red Onions",category:"Fruits & Vegetables",unit:"1 kg",price:42,mrp:50,discount:16,img:"https://images.unsplash.com/photo-1508747703725-719777637510?w=400",brand:"Farm Select"},
+{id:4,name:"Basmati Rice",category:"Staples",unit:"1 kg",price:125,mrp:145,discount:14,img:"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400",brand:"Daily Choice"},
+{id:5,name:"Whole Wheat Atta",category:"Staples",unit:"5 kg",price:245,mrp:270,discount:9,img:"https://images.unsplash.com/photo-1627485937980-221c88ac04f9?w=400",brand:"Daily Choice"},
+{id:6,name:"Sunflower Cooking Oil",category:"Staples",unit:"1 L",price:145,mrp:165,discount:12,img:"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400",brand:"Kitchen Gold"},
+{id:7,name:"Fresh Toned Milk",category:"Dairy",unit:"1 L",price:58,mrp:62,discount:6,img:"https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400",brand:"Daily Dairy"},
+{id:8,name:"Cheddar Cheese Slices",category:"Dairy",unit:"200 g",price:115,mrp:135,discount:15,img:"https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=400",brand:"Daily Dairy"},
+{id:9,name:"Potato Chips",category:"Snacks",unit:" pack",price:20,mrp:25,discount:20,img:"https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=400",brand:"Crunch Time"},
+{id:10,name:"Mixed Nuts",category:"Snacks",unit:"200 g",price:160,mrp:190,discount:16,img:"https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=400",brand:"Nutri Bites"},
+{id:11,name:"Orange Juice",category:"Beverages",unit:"1 L",price:99,mrp:120,discount:18,img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400",brand:"Fresh Sip"},
+{id:12,name:"Green Tea",category:"Beverages",unit:"25 bags",price:135,mrp:155,discount:13,img:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400",brand:"Leaf & Co"},
+{id:13,name:"Dishwash Liquid",category:"Household",unit:"500 ml",price:89,mrp:105,discount:15,img:"https://images.unsplash.com/photo-1585421514738-01798e348b17?w=400",brand:"Home Care"},
+{id:14,name:"Laundry Detergent",category:"Household",unit:"1 kg",price:115,mrp:140,discount:18,img:"https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?w=400",brand:"Home Care"},
+{id:15,name:"Fresh Spinach",category:"Fruits & Vegetables",unit:"1 bunch",price:25,mrp:30,discount:17,img:"https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=400",brand:"NAS Fresh"}
+];
+let products=JSON.parse(localStorage.getItem("nas_products")||"null")||seed;
+let cart=JSON.parse(localStorage.getItem("nas_cart")||"{}"),filter="All",query="";
+const cats=[["Fruits & Vegetables","🥬","Fresh from the farm"],["Staples","🌾","Rice, atta & more"],["Dairy","🥛","Milk & dairy"],["Snacks","🍿","Treats & munchies"],["Beverages","🧃","Drinks & juices"],["Household","🧼","Home essentials"]];
+const money=n=>"₹"+Number(n).toLocaleString("en-IN");
+function toast(msg){let t=document.getElementById("toast");t.textContent=msg;t.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display="none",2200)}
+function renderCategories(){document.getElementById("categoryGrid").innerHTML=cats.map(c=>`<button class="category" onclick="setFilter('${c[0]}')"><div style="font-size:39px;height:85px;display:grid;place-items:center">${c[1]}</div><b>${c[0]}</b><small>${c[2]}</small></button>`).join("")}
+function qty(id){return Number(cart[id]||0)}
+function renderProducts(){let list=products.filter(p=>(filter==="All"||(filter==="Offers"?p.discount>=15:p.category===filter))&&(p.name+" "+p.category+" "+p.brand).toLowerCase().includes(query));document.getElementById("productHeading").textContent=filter==="All"?"Popular at NAS":filter==="Offers"?"Top offers":filter;document.getElementById("productGrid").innerHTML=list.length?list.map(p=>`<article class="product"><span class="discount">${p.discount}% OFF</span><img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src=window.NAS_FALLBACK_IMAGE"><div class="brand">${p.brand}</div><h3>${p.name}</h3><div class="weight">${p.unit}</div><div class="price-row"><span class="price">${money(p.price)}</span><span class="old">${money(p.mrp)}</span></div><div class="add-row">${qty(p.id)?`<div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><span>${qty(p.id)}</span><button onclick="changeQty(${p.id},1)">+</button></div>`:`<button class="add" onclick="changeQty(${p.id},1)">ADD +</button>`}</div></article>`).join(""):'<div class="empty" style="grid-column:1/-1">No products found. Try another search or category.</div>';renderBasketCount()}
+function setFilter(f){filter=f;document.querySelectorAll(".nav button[data-filter]").forEach(b=>b.classList.toggle("selected",b.dataset.filter===f));renderProducts();document.getElementById("productsTitle").scrollIntoView({behavior:"smooth",block:"start"})}
+document.querySelectorAll(".nav button[data-filter]").forEach(b=>b.addEventListener("click",()=>setFilter(b.dataset.filter)));
+function searchProducts(){query=document.getElementById("searchInput").value.trim().toLowerCase();filter="All";renderProducts();document.getElementById("productsTitle").scrollIntoView({behavior:"smooth"})}
+document.getElementById("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")searchProducts()});
+function changeQty(id,delta){let n=qty(id)+delta;if(n<=0)delete cart[id];else cart[id]=n;localStorage.setItem("nas_cart",JSON.stringify(cart));renderProducts();if(document.getElementById("cartBackdrop").classList.contains("show"))renderCart()}
+function renderBasketCount(){document.getElementById("basketCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function openCart(){document.getElementById("cartBackdrop").classList.add("show");renderCart()}
+function closeCart(){document.getElementById("cartBackdrop").classList.remove("show")}
+function renderCart(){let entries=products.filter(p=>qty(p.id));let box=document.getElementById("cartItems");if(!entries.length){box.innerHTML='<div class="empty"><div style="font-size:45px">🛒</div><b>Your basket is empty</b><p>Add a few everyday essentials to get started.</p></div>';document.getElementById("cartTotal").innerHTML="";document.getElementById("cartSub").textContent="0 items";return}box.innerHTML=entries.map(p=>`<div class="cart-item"><img src="${p.img}" alt=""><div><b>${p.name}</b><small>${p.unit} · ${money(p.price)}</small><div class="qty" style="display:inline-flex;margin-top:5px"><button onclick="changeQty(${p.id},-1)">−</button><span>${qty(p.id)}</span><button onclick="changeQty(${p.id},1)">+</button></div></div><b>${money(p.price*qty(p.id))}</b></div>`).join("");let count=Object.values(cart).reduce((a,b)=>a+b,0),subtotal=entries.reduce((s,p)=>s+p.price*qty(p.id),0);document.getElementById("cartSub").textContent=count+" items";document.getElementById("cartTotal").innerHTML=`<div><span>Subtotal</span><b>${money(subtotal)}</b></div><div><span>Delivery</span><b style="color:#39813a">Calculated by store</b></div><div style="font-size:18px"><b>Estimated total</b><b>${money(subtotal)}</b></div><button class="checkout" onclick="checkout()">Continue to checkout</button><p class="smalltext">Demo checkout only. No payment or order is placed.</p>`}
+function checkout(){toast("Demo checkout: connect order and payment services in the next version.");}
+function changeLocation(){let l=prompt("Enter your delivery area:",localStorage.getItem("nas_location")||"Your neighbourhood");if(l&&l.trim()){localStorage.setItem("nas_location",l.trim());document.getElementById("locationText").textContent=l.trim()}}
+function showToast(s){toast(s)}
+document.getElementById("locationText").textContent=localStorage.getItem("nas_location")||"Your neighbourhood";
+renderCategories();renderProducts();
+
+// Extra MarketMate AI demo features: wishlist, product sorting, stock, checkout, order history and store admin.
+let wishlist=JSON.parse(localStorage.getItem("nas_wishlist")||"[]"), orders=JSON.parse(localStorage.getItem("nas_orders")||"[]"), stockData=JSON.parse(localStorage.getItem("nas_stock")||"{}");
+let wishlistMode=false, discountValue=0;
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const stock=p=>stockData[p.id]===undefined?50:Number(stockData[p.id]);
+function saveWish(){localStorage.setItem("nas_wishlist",JSON.stringify(wishlist));document.getElementById("wishCount").textContent=wishlist.length}
+const oldQty=changeQty;
+changeQty=function(id,d){const p=products.find(x=>x.id===id);if(!p)return;if(d>0&&qty(id)+d>stock(p)){toast("Stock limit reached.");return}oldQty(id,d)};
+renderProducts=function(){
+ let a=products.filter(p=>(filter==="All"||(filter==="Offers"?p.discount>=15:p.category===filter))&&(p.name+" "+p.category+" "+p.brand).toLowerCase().includes(query));
+ if(wishlistMode)a=a.filter(p=>wishlist.includes(p.id));
+ if(document.getElementById("inStockOnly")?.checked)a=a.filter(p=>stock(p)>0);
+ const s=document.getElementById("sortSelect")?.value;
+ if(s==="price-low")a.sort((x,y)=>x.price-y.price);if(s==="price-high")a.sort((x,y)=>y.price-x.price);if(s==="name")a.sort((x,y)=>x.name.localeCompare(y.name));if(s==="discount")a.sort((x,y)=>y.discount-x.discount);
+ document.getElementById("productHeading").textContent=wishlistMode?"Your wishlist":filter==="All"?"Popular at NAS":filter==="Offers"?"Top offers":filter;
+ document.getElementById("productGrid").innerHTML=a.length?a.map(p=>`<article class="product"><button class="wish-btn" onclick="toggleWish(${p.id})">${wishlist.includes(p.id)?"♥":"♡"}</button><span class="discount">${p.discount}% OFF</span><img src="${safe(p.img)}" alt="${safe(p.name)}" loading="lazy" onerror="this.onerror=null;this.src=window.NAS_FALLBACK_IMAGE" onclick="productDetails(${p.id})"><div class="brand">${safe(p.brand)}</div><h3>${safe(p.name)}</h3><div class="weight">${safe(p.unit)}</div><div class="price-row"><span class="price">${money(p.price)}</span><span class="old">${money(p.mrp)}</span></div><div class="stock-note">${stock(p)>0?stock(p)+" in stock":"Out of stock"}</div><button class="details-link" onclick="productDetails(${p.id})">View details</button><div class="add-row">${qty(p.id)?`<div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><span>${qty(p.id)}</span><button onclick="changeQty(${p.id},1)">+</button></div>`:`<button class="add" ${stock(p)<=0?"disabled":""} onclick="changeQty(${p.id},1)">${stock(p)<=0?"OUT OF STOCK":"ADD +"}</button>`}</div></article>`).join(""):'<div class="empty" style="grid-column:1/-1">No products found.</div>';
+ renderBasketCount();saveWish();
+};
+function toggleWish(id){wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];renderProducts();toast("Wishlist updated")}
+function toggleWishlistView(){wishlistMode=!wishlistMode;renderProducts();document.getElementById("productsTitle").scrollIntoView({behavior:"smooth"})}
+function openFeature(s){document.getElementById("featurePanel").innerHTML=s;document.getElementById("featureModal").classList.add("show")}
+function closeFeatureModal(){document.getElementById("featureModal").classList.remove("show")}
+function head(t){return `<div class="feature-head"><h2>${t}</h2><button class="feature-close" onclick="closeFeatureModal()">×</button></div>`}
+function productDetails(id){const p=products.find(x=>x.id===id);if(!p)return;openFeature(`${head(safe(p.name))}<div class="feature-grid"><img src="${safe(p.img)}" style="width:100%;height:210px;object-fit:contain"><div><p>${safe(p.brand)} · ${safe(p.category)}</p><h2>${money(p.price)}</h2><p>${safe(p.unit)} · ${p.discount}% off</p><p>${stock(p)} available</p><button class="primary" onclick="changeQty(${id},1);closeFeatureModal()">Add to basket</button></div></div>`)}
+function openOrders(){openFeature(`${head("My orders")}${orders.length?orders.slice().reverse().map(o=>`<div class="order-card"><b>${safe(o.id)}</b><p>${safe(o.date)} · ${safe(o.status)}</p><p>${safe(o.customer)} · ${safe(o.phone)}</p><b>${money(o.total)}</b><p>${o.items.map(i=>safe(i.name)+" × "+i.qty).join(", ")}</p></div>`).join(""):'<p>No orders placed yet.</p>'}`)}
+function checkout(){if(!products.some(p=>qty(p.id))){toast("Basket is empty");return}let subtotal=products.reduce((s,p)=>s+p.price*qty(p.id),0);openFeature(`${head("Checkout")}<form id="checkoutForm"><div class="feature-grid"><div><label>Full name</label><input name="name" required><label>Mobile number</label><input name="phone" required pattern="[0-9]{10}" maxlength="10"><label>Email (optional)</label><input name="email" type="email"></div><div><label>Delivery address</label><textarea name="address" required rows="4"></textarea><label>Delivery slot</label><select name="slot"><option>Today, 5–7 PM</option><option>Today, 7–9 PM</option><option>Tomorrow, 8–10 AM</option></select><label>Payment</label><select name="payment"><option>Cash on delivery</option><option>UPI demo</option><option>Card demo</option></select></div></div><label>Coupon code (NAS10 = 10% off)</label><div style="display:flex;gap:8px"><input id="coupon" placeholder="NAS10"><button type="button" class="secondary" onclick="applyCoupon()">Apply</button></div><p id="couponMsg"></p><h3>Subtotal ${money(subtotal)} · Discount <span id="disc">${money(discountValue)}</span></h3><h2>Total <span id="total">${money(subtotal-discountValue)}</span></h2><button class="primary" type="submit">Place demo order</button><p><small>Demo only. No real payment is processed.</small></p></form>`);document.getElementById("checkoutForm").addEventListener("submit",placeOrder)}
+function applyCoupon(){let sub=products.reduce((s,p)=>s+p.price*qty(p.id),0),valid=document.getElementById("coupon").value.trim().toUpperCase()==="NAS10";discountValue=valid?Math.round(sub*.1):0;document.getElementById("couponMsg").textContent=valid?"10% discount applied":"Invalid coupon";document.getElementById("disc").textContent=money(discountValue);document.getElementById("total").textContent=money(sub-discountValue)}
+function placeOrder(e){e.preventDefault();let f=new FormData(e.target),items=products.filter(p=>qty(p.id)).map(p=>({name:p.name,qty:qty(p.id),price:p.price})),sub=items.reduce((s,i)=>s+i.qty*i.price,0);const o={id:"NAS"+Date.now().toString().slice(-7),date:new Date().toLocaleString("en-IN"),status:"Order received",customer:f.get("name"),phone:f.get("phone"),address:f.get("address"),items,total:sub-discountValue};orders.push(o);items.forEach(i=>{let p=products.find(x=>x.name===i.name);stockData[p.id]=Math.max(0,stock(p)-i.qty)});localStorage.setItem("nas_orders",JSON.stringify(orders));localStorage.setItem("nas_stock",JSON.stringify(stockData));cart={};localStorage.setItem("nas_cart","{}");discountValue=0;closeFeatureModal();closeCart();renderProducts();toast("Order placed: "+o.id);openOrders()}
+function openAdmin(){let sales=orders.reduce((s,o)=>s+o.total,0);openFeature(`${head("NAS store admin")}<div class="admin-stats"><div class="stat-card">Products<strong>${products.length}</strong></div><div class="stat-card">Orders<strong>${orders.length}</strong></div><div class="stat-card">Demo sales<strong>${money(sales)}</strong></div></div><p><button class="primary" onclick="productForm()">＋ Add product</button> <button class="secondary" onclick="exportOrders()">Export orders CSV</button> <button class="secondary" onclick="exportProducts()">Export products CSV</button></p><h3>Inventory</h3><div style="overflow:auto"><table class="admin-table"><tr><th>Product</th><th>Price</th><th>Stock</th><th>Actions</th></tr>${products.map(p=>`<tr><td>${safe(p.name)}</td><td>${money(p.price)}</td><td><input type="number" min="0" value="${stock(p)}" style="width:65px" onchange="setStock(${p.id},this.value)"></td><td><button onclick="productForm(${p.id})">Edit</button> <button onclick="removeProduct(${p.id})">Delete</button></td></tr>`).join("")}</table></div><small>Admin data is saved in this browser only. Production requires authentication and a server database.</small>`)}
+function setStock(id,v){stockData[id]=Math.max(0,Number(v)||0);localStorage.setItem("nas_stock",JSON.stringify(stockData));renderProducts();toast("Stock saved")}
+function productForm(id){let p=products.find(x=>x.id===id)||{};openFeature(`${head(id?"Edit product":"Add product")}<form id="productForm"><div class="feature-grid"><div><label>Product name</label><input name="name" required value="${safe(p.name||"")}"><label>Category</label><select name="category">${cats.map(c=>`<option ${p.category===c[0]?"selected":""}>${c[0]}</option>`).join("")}</select><label>Brand</label><input name="brand" value="${safe(p.brand||"NAS Fresh")}"><label>Unit</label><input name="unit" required value="${safe(p.unit||"1 pack")}"></div><div><label>Price ₹</label><input name="price" type="number" min="1" required value="${p.price||""}"><label>MRP ₹</label><input name="mrp" type="number" min="1" required value="${p.mrp||""}"><label>Discount %</label><input name="discount" type="number" min="0" max="99" value="${p.discount||0}"><label>Image URL</label><input name="img" type="url" value="${safe(p.img||"")}"></div></div><button class="primary">Save product</button></form>`);document.getElementById("productForm").addEventListener("submit",e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));let item={id:id||Math.max(0,...products.map(x=>x.id))+1,...d,price:+d.price,mrp:+d.mrp,discount:+d.discount};products=id?products.map(x=>x.id===id?item:x):[...products,item];localStorage.setItem("nas_products",JSON.stringify(products));closeFeatureModal();renderProducts();openAdmin();toast("Product saved")})}
+function removeProduct(id){if(!confirm("Delete this product?"))return;products=products.filter(p=>p.id!==id);delete cart[id];wishlist=wishlist.filter(x=>x!==id);localStorage.setItem("nas_products",JSON.stringify(products));localStorage.setItem("nas_cart",JSON.stringify(cart));localStorage.setItem("nas_wishlist",JSON.stringify(wishlist));renderProducts();openAdmin()}
+function csvFile(name,rows){let csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
+function exportOrders(){csvFile("nas-orders.csv",[["Order","Date","Customer","Phone","Address","Total"],...orders.map(o=>[o.id,o.date,o.customer,o.phone,o.address,o.total])])}
+function exportProducts(){csvFile("nas-products.csv",[["ID","Name","Category","Price","MRP","Stock"],...products.map(p=>[p.id,p.name,p.category,p.price,p.mrp,stock(p)])])}
+document.getElementById("sortSelect").addEventListener("change",renderProducts);document.getElementById("inStockOnly").addEventListener("change",renderProducts);
+saveWish();renderProducts();
+
+
+// NEXT VERSION MODULE — browser-based prototype. Cloud services/payment/auth require backend configuration.
+let nasUser = JSON.parse(localStorage.getItem("nas_user") || "null");
+let nasReviews = JSON.parse(localStorage.getItem("nas_reviews") || "[]");
+let nasTickets = JSON.parse(localStorage.getItem("nas_tickets") || "[]");
+let nasDeliveryUpdates = JSON.parse(localStorage.getItem("nas_delivery_updates") || "{}");
+const persist = (key,val)=>localStorage.setItem(key,JSON.stringify(val));
+const safe2 = v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function nextHead(t){return `<div class="feature-head"><h2>${safe2(t)}</h2><button class="feature-close" onclick="closeFeatureModal()">×</button></div>`}
+function openAccount(){
+ const u=nasUser||{};
+ openFeature(`${nextHead("Customer account")}<div class="notice">Prototype account: details are stored only in this browser. This is not secure cloud authentication.</div><form id="nasAccountForm"><div class="field-row"><div><label>Full name</label><input name="name" required value="${safe2(u.name||"")}" placeholder="Your name"></div><div><label>Mobile number</label><input name="phone" required pattern="[0-9]{10}" maxlength="10" value="${safe2(u.phone||"")}" placeholder="10-digit number"></div></div><label>Email address</label><input name="email" type="email" value="${safe2(u.email||"")}" placeholder="you@example.com"><label>Default delivery address</label><textarea name="address" rows="3" placeholder="House, street, area, pincode">${safe2(u.address||"")}</textarea><button class="primary" type="submit">Save customer profile</button>${nasUser?'<button class="secondary" type="button" onclick="logoutCustomer()">Clear profile</button>':""}</form>`);
+ document.getElementById("nasAccountForm").addEventListener("submit",e=>{e.preventDefault();nasUser=Object.fromEntries(new FormData(e.target));persist("nas_user",nasUser);toast("Customer profile saved");closeFeatureModal()});
+}
+function logoutCustomer(){nasUser=null;localStorage.removeItem("nas_user");closeFeatureModal();toast("Local profile cleared")}
+function trackOrderPrompt(){
+ const recent=orders.length?orders[orders.length-1].id:"";
+ openFeature(`${nextHead("Track your order")}<p class="muted">Enter an order ID from your order confirmation.</p><label>Order ID</label><input id="trackId" value="${safe2(recent)}" placeholder="NAS1234567"><button class="primary" onclick="showOrderTracking(document.getElementById('trackId').value)">Track order</button><div id="trackingResult"></div>`);
+ if(recent)showOrderTracking(recent);
+}
+function showOrderTracking(id){
+ const o=orders.find(x=>String(x.id).toLowerCase()===String(id).trim().toLowerCase());
+ const target=document.getElementById("trackingResult");if(!target)return;
+ if(!o){target.innerHTML='<p class="notice">Order not found on this device. Check the ID or use the device where the order was placed.</p>';return}
+ const stages=["Order received","Preparing order","Ready for dispatch","Out for delivery","Delivered"];
+ const current=nasDeliveryUpdates[o.id]||o.status||"Order received";
+ const idx=Math.max(0,stages.indexOf(current));
+ target.innerHTML=`<div class="order-card"><b>${safe2(o.id)}</b> <span class="status-pill">${safe2(current)}</span><p>${safe2(o.date)} · ${money(o.total)}</p><p>Delivery slot: ${safe2(o.slot||"Not specified")}</p><div class="timeline">${stages.map((s,i)=>`<div>${i<=idx?"🟢":"⚪"} ${s}</div>`).join("")}</div><p class="muted">Tracking is simulated locally. Live courier GPS requires a delivery backend.</p></div>`;
+}
+function openReviews(){
+ const list=nasReviews.length?nasReviews.slice().reverse().map(r=>`<div class="review"><b>${safe2(r.name)}</b> <span style="color:#d58a18">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span><p>${safe2(r.message)}</p><small class="muted">${safe2(r.date)}</small></div>`).join(""):'<p class="muted">No reviews yet. Be the first to review NAS Grocery.</p>';
+ openFeature(`${nextHead("Customer reviews")}<form id="reviewForm"><div class="field-row"><div><label>Your name</label><input name="name" required value="${safe2(nasUser?.name||"")}" placeholder="Name"></div><div><label>Rating</label><select name="rating"><option value="5">★★★★★ - Excellent</option><option value="4">★★★★ - Good</option><option value="3">★★★ - Average</option><option value="2">★★ - Poor</option><option value="1">★ - Very poor</option></select></div></div><label>Your feedback</label><textarea name="message" required maxlength="500" rows="3" placeholder="Share your shopping experience"></textarea><button class="primary">Submit review</button></form><h3>What customers say</h3>${list}`);
+ document.getElementById("reviewForm").addEventListener("submit",e=>{e.preventDefault();let r=Object.fromEntries(new FormData(e.target));r.rating=Number(r.rating);r.date=new Date().toLocaleDateString("en-IN");nasReviews.push(r);persist("nas_reviews",nasReviews);openReviews();toast("Thank you for your review")});
+}
+function openSupport(){
+ openFeature(`${nextHead("Help & support")}<p class="muted">Send a support request to the store. In this prototype it is saved locally and is not sent to staff.</p><form id="supportForm"><label>Name</label><input name="name" required value="${safe2(nasUser?.name||"")}"><label>Mobile / email</label><input name="contact" required value="${safe2(nasUser?.phone||nasUser?.email||"")}"><label>Topic</label><select name="topic"><option>Order issue</option><option>Missing or damaged item</option><option>Payment question</option><option>Delivery question</option><option>Product enquiry</option><option>Other</option></select><label>Message</label><textarea name="message" rows="4" required maxlength="1000"></textarea><button class="primary">Create support ticket</button></form><h3>Previous tickets</h3>${nasTickets.slice().reverse().map(t=>`<div class="order-card"><b>${safe2(t.id)}</b> · ${safe2(t.topic)}<p>${safe2(t.message)}</p><small>${safe2(t.date)} · ${safe2(t.status)}</small></div>`).join("")||'<p class="muted">No tickets yet.</p>'}`);
+ document.getElementById("supportForm").addEventListener("submit",e=>{e.preventDefault();let t=Object.fromEntries(new FormData(e.target));t.id="SUP"+Date.now().toString().slice(-6);t.date=new Date().toLocaleString("en-IN");t.status="Open";nasTickets.push(t);persist("nas_tickets",nasTickets);openSupport();toast("Support ticket created: "+t.id)});
+}
+function openAIInsights(){
+ const revenue=orders.reduce((s,o)=>s+Number(o.total||0),0), units=orders.reduce((s,o)=>s+(o.items||[]).reduce((a,i)=>a+Number(i.qty||0),0),0);
+ const frequency={};orders.forEach(o=>(o.items||[]).forEach(i=>frequency[i.name]=(frequency[i.name]||0)+Number(i.qty||0)));
+ const best=Object.entries(frequency).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ const low=products.filter(p=>(stockData[p.id]===undefined?50:Number(stockData[p.id]))<10);
+ const insights=[`You have ${orders.length} locally recorded orders and ${units} units sold.`,`Recorded demo sales total ${money(revenue)}.`,best.length?`Most ordered items: ${best.map(x=>safe2(x[0])+" ("+x[1]+")").join(", ")}.`:"There is not enough order history to identify best sellers.",low.length?`Low-stock watch: ${low.map(p=>safe2(p.name)).join(", ")}.`:"No products are below the demo low-stock threshold of 10 units.","Suggestion: feature popular products, review slow-moving inventory and schedule replenishment."];
+ openFeature(`${nextHead("MarketMate AI – Store insights")}<div class="notice">These are rule-based insights calculated from this browser's demo orders, not a connected AI model or live store database.</div><div class="admin-stats"><div class="stat-card">Orders<strong>${orders.length}</strong></div><div class="stat-card">Units sold<strong>${units}</strong></div><div class="stat-card">Sales<strong>${money(revenue)}</strong></div></div><h3>Business insights</h3>${insights.map(x=>`<div class="order-card">✨ ${x}</div>`).join("")}<button class="secondary" onclick="exportProducts()">Export inventory</button>`);
+}
+function updateOrderStatus(id,status){nasDeliveryUpdates[id]=status;persist("nas_delivery_updates",nasDeliveryUpdates);openAdmin();toast("Order status updated")}
+const previousOpenAdmin=openAdmin;
+openAdmin=function(){
+ const revenue=orders.reduce((s,o)=>s+Number(o.total||0),0),low=products.filter(p=>(stockData[p.id]===undefined?50:Number(stockData[p.id]))<10);
+ const orderRows=orders.slice().reverse().map(o=>`<tr><td>${safe2(o.id)}</td><td>${safe2(o.customer||"Customer")}</td><td>${money(o.total)}</td><td><select onchange="updateOrderStatus('${safe2(o.id)}',this.value)">${["Order received","Preparing order","Ready for dispatch","Out for delivery","Delivered","Cancelled"].map(s=>`<option ${((nasDeliveryUpdates[o.id]||o.status)===s)?"selected":""}>${s}</option>`).join("")}</select></td></tr>`).join("");
+ openFeature(`${nextHead("NAS Grocery – Admin control centre")}<div class="notice">Prototype admin dashboard. It has no secure login and its data exists only in this browser. Do not use it for real customer data or live transactions.</div><div class="admin-stats"><div class="stat-card">Products<strong>${products.length}</strong></div><div class="stat-card">Orders<strong>${orders.length}</strong></div><div class="stat-card">Sales<strong>${money(revenue)}</strong></div></div><div class="feature-actions"><button class="primary" onclick="productForm()">＋ Add product</button><button class="secondary" onclick="exportOrders()">Export orders</button><button class="secondary" onclick="exportProducts()">Export products</button><button class="secondary" onclick="openAIInsights()">AI insights</button></div><h3>Order management</h3><div style="overflow:auto"><table class="admin-table"><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr>${orderRows||'<tr><td colspan="4">No orders yet</td></tr>'}</table></div><h3>Inventory alerts (${low.length})</h3><p>${low.length?low.map(p=>safe2(p.name)+" — "+(stockData[p.id]??50)+" left").join("<br>"):"No low-stock alerts."}</p><h3>Product inventory</h3><div style="overflow:auto"><table class="admin-table"><tr><th>Product</th><th>Price</th><th>Stock</th><th>Actions</th></tr>${products.map(p=>`<tr><td>${safe2(p.name)}</td><td>${money(p.price)}</td><td><input type="number" min="0" value="${stockData[p.id]??50}" style="width:65px" onchange="setStock(${p.id},this.value)"></td><td><button onclick="productForm(${p.id})">Edit</button><button onclick="removeProduct(${p.id})">Delete</button></td></tr>`).join("")}</table></div><h3>Support tickets (${nasTickets.length})</h3>${nasTickets.slice(-5).reverse().map(t=>`<div class="order-card"><b>${safe2(t.id)}</b> · ${safe2(t.topic)}<p>${safe2(t.message)}</p><small>${safe2(t.status)}</small></div>`).join("")||'<p>No support tickets.</p>'}`);
+};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeFeatureModal()});
+
+
+// Checkout refinement: prefill the saved customer profile and preserve delivery details.
+checkout=function(){
+ const entries=products.filter(p=>qty(p.id));
+ if(!entries.length){toast("Your basket is empty");return}
+ const subtotal=entries.reduce((s,p)=>s+p.price*qty(p.id),0),u=nasUser||{};
+ openFeature(`${nextHead("Checkout")}<form id="checkoutForm"><div class="notice">Demo checkout only. No real payment is collected and no order is sent to a store server.</div><div class="field-row"><div><label>Full name</label><input name="name" required value="${safe2(u.name||"")}"></div><div><label>Mobile number</label><input name="phone" required pattern="[0-9]{10}" maxlength="10" value="${safe2(u.phone||"")}"></div></div><label>Email (optional)</label><input name="email" type="email" value="${safe2(u.email||"")}"><label>Delivery address</label><textarea name="address" required rows="3">${safe2(u.address||"")}</textarea><div class="field-row"><div><label>Delivery slot</label><select name="slot"><option>Today, 5–7 PM</option><option>Today, 7–9 PM</option><option>Tomorrow, 8–10 AM</option><option>Tomorrow, 5–7 PM</option></select></div><div><label>Payment method</label><select name="payment"><option>Cash on delivery (demo)</option><option>UPI (demo only)</option><option>Card (demo only)</option></select></div></div><label>Coupon code (NAS10 = 10% off)</label><div class="field-row"><input id="coupon" placeholder="NAS10"><button type="button" class="secondary" onclick="applyCoupon()">Apply coupon</button></div><p id="couponMsg"></p><div class="order-card">Subtotal: <b>${money(subtotal)}</b><br>Discount: <b id="disc">${money(discountValue)}</b><h2>Total: <span id="total">${money(subtotal-discountValue)}</span></h2></div><button class="primary" type="submit">Place demo order</button></form>`);
+ document.getElementById("checkoutForm").addEventListener("submit",placeOrder);
+};
+placeOrder=function(e){
+ e.preventDefault();const f=new FormData(e.target);
+ const items=products.filter(p=>qty(p.id)).map(p=>({name:p.name,qty:qty(p.id),price:p.price}));
+ for(const i of items){const p=products.find(x=>x.name===i.name);if(p&&i.qty>stock(p)){toast("Insufficient stock for "+p.name);return}}
+ const subtotal=items.reduce((s,i)=>s+i.qty*i.price,0);
+ const order={id:"NAS"+Date.now().toString().slice(-7),date:new Date().toLocaleString("en-IN"),status:"Order received",customer:f.get("name"),phone:f.get("phone"),email:f.get("email"),address:f.get("address"),slot:f.get("slot"),payment:f.get("payment"),items,total:Math.max(0,subtotal-discountValue)};
+ orders.push(order);items.forEach(i=>{const p=products.find(x=>x.name===i.name);if(p)stockData[p.id]=Math.max(0,stock(p)-i.qty)});
+ persist("nas_orders",orders);persist("nas_stock",stockData);cart={};persist("nas_cart",cart);discountValue=0;closeFeatureModal();closeCart();renderProducts();toast("Demo order created: "+order.id);openOrders();
+};
+
+
+// Separate customer and owner experiences. Demo owner PIN is 2468; replace with server-side authentication before launch.
+let nasPortalRole=null;
+function showPortalChooser(){
+ document.body.classList.remove("owner-mode");
+ closeFeatureModal();
+ document.getElementById("portalGate").classList.remove("hidden");
+ nasPortalRole=null;
+}
+function enterCustomerPortal(){
+ nasPortalRole="customer";
+ document.body.classList.remove("owner-mode");
+ document.getElementById("portalGate").classList.add("hidden");
+ closeFeatureModal();
+ toast("Welcome to NAS Grocery shopping");
+}
+function showOwnerLogin(){
+ openFeature(`${nextHead("Shop owner sign in")}<div class="portal-login-note">Owner demo access only. Demo PIN: <b>2468</b>. This PIN is not secure authentication.</div><form id="ownerLoginForm"><label>Owner PIN</label><input name="pin" type="password" inputmode="numeric" required placeholder="Enter owner PIN" autofocus><button class="primary" type="submit">Sign in to owner dashboard</button><button class="secondary" type="button" onclick="closeFeatureModal()">Back</button></form>`);
+ document.getElementById("ownerLoginForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(new FormData(e.target).get("pin")!=="2468"){toast("Incorrect demo PIN");return}
+  nasPortalRole="owner";
+  document.getElementById("portalGate").classList.add("hidden");
+  document.body.classList.add("owner-mode");
+  openAdmin();
+ });
+}
+function exitOwnerPortal(){
+ document.body.classList.remove("owner-mode");
+ closeFeatureModal();
+ nasPortalRole=null;
+ document.getElementById("portalGate").classList.remove("hidden");
+}
+const roleOpenAdmin=openAdmin;
+openAdmin=function(){
+ if(nasPortalRole!=="owner"){toast("Please sign in through the Shop Owner Portal");return}
+ roleOpenAdmin();
+ const panel=document.getElementById("featurePanel");
+ if(panel&&!panel.querySelector(".owner-exit")){
+  const head=panel.querySelector(".feature-head");
+  if(head)head.insertAdjacentHTML("beforeend",'<button class="owner-exit" onclick="exitOwnerPortal()">Exit owner portal</button>');
+ }
+};
+// Restrict owner-only actions to owner mode and customer-only actions to customer mode.
+const roleProductForm=productForm;
+productForm=function(id){if(nasPortalRole!=="owner"){toast("Owner access required");return}roleProductForm(id)};
+const roleSetStock=setStock;
+setStock=function(id,v){if(nasPortalRole!=="owner"){toast("Owner access required");return}roleSetStock(id,v)};
+const roleRemoveProduct=removeProduct;
+removeProduct=function(id){if(nasPortalRole!=="owner"){toast("Owner access required");return}roleRemoveProduct(id)};
+const roleUpdateOrderStatus=updateOrderStatus;
+updateOrderStatus=function(id,status){if(nasPortalRole!=="owner"){toast("Owner access required");return}roleUpdateOrderStatus(id,status)};
+const roleCustomerAccount=openAccount;
+openAccount=function(){if(nasPortalRole==="owner"){toast("Use the customer portal for customer accounts");return}roleCustomerAccount()};
+const roleCustomerOrders=openOrders;
+openOrders=function(){if(nasPortalRole==="owner"){toast("Customer order history is available in the owner order dashboard");return}roleCustomerOrders()};
+const roleCheckout=checkout;
+checkout=function(){if(nasPortalRole!=="customer"){toast("Choose the Customer Portal to place an order");return}roleCheckout()};
+const roleReview=openReviews;
+openReviews=function(){if(nasPortalRole!=="customer"){toast("Customer reviews are available in the Customer Portal");return}roleReview()};
+const roleSupport=openSupport;
+openSupport=function(){if(nasPortalRole!=="customer"){toast("Customer support is available in the Customer Portal");return}roleSupport()};
+const roleTrack=trackOrderPrompt;
+trackOrderPrompt=function(){if(nasPortalRole!=="customer"){toast("Order tracking is available in the Customer Portal");return}roleTrack()};
+const roleInsights=openAIInsights;
+openAIInsights=function(){if(nasPortalRole!=="owner"){toast("Owner access required");return}roleInsights()};
+
+
+// Customer registration/login and owner-only portal access (front-end demo).
+const NAS_OWNER_EMAIL = "nas12345@gmail.com";
+const NAS_OWNER_PASSWORD = "nas1234@";
+let nasCustomerSession = JSON.parse(localStorage.getItem("nas_customer_session") || "null");
+let nasCustomerAccounts = JSON.parse(localStorage.getItem("nas_customer_accounts") || "[]");
+
+function authHeader(title){return `<div class="feature-head"><h2>${safe2(title)}</h2><button class="feature-close" onclick="closeFeatureModal()">×</button></div>`}
+function customerAuth(mode="login"){
+ const isRegister=mode==="register";
+ openFeature(`${authHeader(isRegister?"Create customer account":"Customer login")}
+ <div class="notice">Customer accounts in this prototype are saved in this browser only. Use a test password, not a password you use elsewhere.</div>
+ <div class="auth-tabs"><button class="${isRegister?"":"active"}" type="button" onclick="customerAuth('login')">Login</button><button class="${isRegister?"active":""}" type="button" onclick="customerAuth('register')">Register</button></div>
+ <form id="customerAuthForm">
+ ${isRegister?'<label>Full name</label><input name="name" required maxlength="80" placeholder="Your full name">':''}
+ <label>Email address</label><input name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+ ${isRegister?'<label>Mobile number</label><input name="phone" pattern="[0-9]{10}" maxlength="10" required placeholder="10-digit mobile number">':''}
+ <label>Password</label><input name="password" type="password" minlength="6" required autocomplete="${isRegister?"new-password":"current-password"}" placeholder="At least 6 characters">
+ ${isRegister?'<label>Confirm password</label><input name="confirm" type="password" minlength="6" required placeholder="Re-enter password">':''}
+ <button class="primary" type="submit">${isRegister?"Create account":"Login"}</button>
+ <p class="muted">${isRegister?'Already registered? <a href="#" onclick="event.preventDefault();customerAuth(\'login\')">Login</a>':'New to NAS? <a href="#" onclick="event.preventDefault();customerAuth(\'register\')">Create an account</a>'}</p>
+ </form>`);
+ document.getElementById("customerAuthForm").addEventListener("submit",e=>{
+  e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const email=f.email.trim().toLowerCase();
+  if(isRegister){
+   if(f.password!==f.confirm){toast("Passwords do not match");return}
+   if(nasCustomerAccounts.some(a=>a.email===email)){toast("This email is already registered");return}
+   nasCustomerAccounts.push({name:f.name.trim(),email,phone:f.phone,password:f.password});
+   localStorage.setItem("nas_customer_accounts",JSON.stringify(nasCustomerAccounts));
+   nasUser={name:f.name.trim(),email,phone:f.phone,address:""};persist("nas_user",nasUser);
+  }else{
+   const account=nasCustomerAccounts.find(a=>a.email===email&&a.password===f.password);
+   if(!account){toast("Incorrect email or password, or account not registered");return}
+   nasUser={name:account.name,email:account.email,phone:account.phone,address:nasUser?.address||""};persist("nas_user",nasUser);
+  }
+  nasCustomerSession={email};localStorage.setItem("nas_customer_session",JSON.stringify(nasCustomerSession));
+  nasPortalRole="customer";document.body.classList.remove("owner-mode");document.getElementById("portalGate").classList.add("hidden");
+  closeFeatureModal();toast(isRegister?"Customer account created":"Welcome back, "+(nasUser.name||"customer"));
+ });
+}
+function customerLogout(){
+ nasCustomerSession=null;localStorage.removeItem("nas_customer_session");nasUser=null;localStorage.removeItem("nas_user");
+ showPortalChooser();toast("You have logged out");
+}
+function enterCustomerPortal(){
+ nasPortalRole="customer";document.body.classList.remove("owner-mode");document.getElementById("portalGate").classList.add("hidden");
+ customerAuth(nasCustomerSession?"login":"login");
+}
+function showOwnerLogin(){
+ openFeature(`${authHeader("NAS owner sign in")}
+ <div class="portal-login-note">Restricted owner login. Do not share these credentials. This browser-only demo does not provide production-grade security.</div>
+ <form id="ownerLoginForm"><label>Owner email</label><input name="email" type="email" required autocomplete="username" placeholder="Owner email"><label>Password</label><input name="password" type="password" required autocomplete="current-password" placeholder="Owner password"><button class="primary" type="submit">Sign in to admin portal</button><button class="secondary" type="button" onclick="closeFeatureModal()">Back</button></form>`);
+ document.getElementById("ownerLoginForm").addEventListener("submit",e=>{
+  e.preventDefault();const f=new FormData(e.target);
+  if(String(f.get("email")).trim().toLowerCase()!==NAS_OWNER_EMAIL||f.get("password")!==NAS_OWNER_PASSWORD){toast("Invalid owner email or password");return}
+  nasPortalRole="owner";nasCustomerSession=null;document.body.classList.add("owner-mode");document.getElementById("portalGate").classList.add("hidden");
+  openAdmin();
+ });
+}
+function exitOwnerPortal(){document.body.classList.remove("owner-mode");closeFeatureModal();nasPortalRole=null;showPortalChooser()}
+function openAccount(){
+ if(nasPortalRole!=="customer"){toast("Please login as a customer first");return}
+ if(!nasCustomerSession){customerAuth("login");return}
+ const u=nasUser||{};
+ openFeature(`${authHeader("My customer account")}<form id="nasAccountForm"><label>Full name</label><input name="name" required value="${safe2(u.name||"")}"><label>Mobile number</label><input name="phone" required pattern="[0-9]{10}" maxlength="10" value="${safe2(u.phone||"")}"><label>Email</label><input value="${safe2(u.email||"")}" disabled><label>Default delivery address</label><textarea name="address" rows="3">${safe2(u.address||"")}</textarea><button class="primary" type="submit">Save profile</button><button class="secondary" type="button" onclick="customerLogout()">Logout</button></form>`);
+ document.getElementById("nasAccountForm").addEventListener("submit",e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));nasUser={...nasUser,...d};persist("nas_user",nasUser);toast("Profile saved");closeFeatureModal()});
+}
+const previousOpenAdminForAuth=openAdmin;
+openAdmin=function(){if(nasPortalRole!=="owner"){toast("Owner sign-in required");showOwnerLogin();return}previousOpenAdminForAuth();const panel=document.getElementById("featurePanel");if(panel&&!panel.querySelector(".owner-exit")){const h=panel.querySelector(".feature-head");if(h)h.insertAdjacentHTML("beforeend",'<button class="owner-exit" onclick="exitOwnerPortal()">Logout</button>')}};
+const oldCheckoutForAuth=checkout;
+checkout=function(){
+ if(nasPortalRole!=="customer"){toast("Please enter the Customer Portal");showPortalChooser();return}
+ if(!nasCustomerSession){customerAuth("login");return}
+ const entries=products.filter(p=>qty(p.id));if(!entries.length){toast("Your basket is empty");return}
+ const subtotal=entries.reduce((s,p)=>s+p.price*qty(p.id),0),u=nasUser||{};
+ openFeature(`${authHeader("Checkout")}
+ <form id="checkoutForm"><div class="notice">Choose a payment method. Payments are simulated in this prototype; no money will be charged.</div>
+ <div class="field-row"><div><label>Full name</label><input name="name" required value="${safe2(u.name||"")}"></div><div><label>Mobile number</label><input name="phone" required pattern="[0-9]{10}" maxlength="10" value="${safe2(u.phone||"")}"></div></div>
+ <label>Email</label><input name="email" type="email" value="${safe2(u.email||"")}">
+ <label>Delivery address</label><textarea name="address" required rows="3">${safe2(u.address||"")}</textarea>
+ <div class="field-row"><div><label>Delivery slot</label><select name="slot"><option>Today, 5–7 PM</option><option>Today, 7–9 PM</option><option>Tomorrow, 8–10 AM</option><option>Tomorrow, 5–7 PM</option></select></div><div><label>Payment option</label><select name="payment" id="nasPayment"><option value="Cash on Delivery">Cash on Delivery</option><option value="UPI (demo)">UPI</option><option value="Credit/Debit Card (demo)">Credit / Debit Card</option><option value="Net Banking (demo)">Net Banking</option></select></div></div>
+ <label>Coupon code (NAS10 = 10% off)</label><div class="field-row"><input id="coupon" placeholder="NAS10"><button type="button" class="secondary" onclick="applyCoupon()">Apply coupon</button></div><p id="couponMsg"></p>
+ <div class="order-card">Subtotal: <b>${money(subtotal)}</b><br>Discount: <b id="disc">${money(discountValue)}</b><h2>Total: <span id="total">${money(subtotal-discountValue)}</span></h2></div>
+ <button class="primary" type="submit">Place order</button></form>`);
+ document.getElementById("checkoutForm").addEventListener("submit",placeOrder);
+};
+placeOrder=function(e){
+ e.preventDefault();if(!nasCustomerSession){toast("Please login before placing an order");customerAuth("login");return}
+ const f=new FormData(e.target),items=products.filter(p=>qty(p.id)).map(p=>({name:p.name,qty:qty(p.id),price:p.price}));
+ if(!items.length){toast("Basket is empty");return}
+ for(const item of items){const p=products.find(x=>x.name===item.name);if(!p||stock(p)<item.qty){toast("Insufficient stock for "+item.name);return}}
+ const sub=items.reduce((s,i)=>s+i.qty*i.price,0),method=f.get("payment");
+ const o={id:"NAS"+Date.now().toString().slice(-7),date:new Date().toLocaleString("en-IN"),status:"Order received",customer:f.get("name"),email:f.get("email"),phone:f.get("phone"),address:f.get("address"),slot:f.get("slot"),payment:method,paymentStatus:method==="Cash on Delivery"?"Pay on delivery":"Demo payment pending",items,total:Math.max(0,sub-discountValue)};
+ orders.push(o);items.forEach(i=>{const p=products.find(x=>x.name===i.name);stockData[p.id]=Math.max(0,stock(p)-i.qty)});
+ nasUser={...nasUser,name:f.get("name"),phone:f.get("phone"),email:f.get("email"),address:f.get("address")};persist("nas_user",nasUser);
+ persist("nas_orders",orders);persist("nas_stock",stockData);cart={};persist("nas_cart",cart);discountValue=0;closeFeatureModal();closeCart();renderProducts();toast("Order created: "+o.id);openOrders();
+};
+
+
+// Amazon-inspired storefront, customer tools and richer owner operations.
+(function(){
+ const headerAccount=document.querySelector(".header-actions .account");
+ if(headerAccount){headerAccount.textContent=nasCustomerSession?"👤 My account":"👤 Sign in";headerAccount.onclick=()=>nasCustomerSession?openAccount():customerAuth("login")}
+ const search=document.getElementById("searchInput");
+ if(search){
+  const wrap=search.parentElement;wrap.classList.add("search-wrap");
+  const sug=document.createElement("div");sug.id="searchSuggestions";wrap.appendChild(sug);
+  search.addEventListener("input",()=>{
+   const q=search.value.trim().toLowerCase();
+   if(!q){sug.style.display="none";return}
+   const matches=products.filter(p=>(p.name+" "+p.brand+" "+p.category).toLowerCase().includes(q)).slice(0,7);
+   sug.innerHTML=matches.map(p=>`<button class="suggestion-row" onclick="selectSearchSuggestion(${p.id})">🔎 ${safe2(p.name)} <small> · ${safe2(p.category)}</small></button>`).join("")||'<div class="suggestion-row">No matching products</div>';
+   sug.style.display="block";
+  });
+  search.addEventListener("keydown",e=>{if(e.key==="Enter"){sug.style.display="none";searchProducts()}});
+  document.addEventListener("click",e=>{if(!wrap.contains(e.target))sug.style.display="none"});
+ }
+ window.selectSearchSuggestion=function(id){const p=products.find(x=>x.id===id);if(!p)return;document.getElementById("searchInput").value=p.name;document.getElementById("searchSuggestions").style.display="none";query=p.name.toLowerCase();filter="All";renderProducts();productDetails(id)};
+ const title=document.getElementById("productsTitle");
+ if(title&&!document.getElementById("amazonToolbar")){
+  const toolbar=document.createElement("div");toolbar.id="amazonToolbar";toolbar.className="amazon-toolbar";
+  toolbar.innerHTML=`<div class="result-count" id="amazonResultCount">Explore groceries</div><div class="filters"><label>Sort by <select id="amazonSort"><option value="featured">Featured</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option><option value="discount">Biggest discount</option><option value="name">Name</option></select></label><label>Max price <select id="amazonMaxPrice"><option value="all">Any price</option><option value="50">Under ₹50</option><option value="100">Under ₹100</option><option value="250">Under ₹250</option><option value="500">Under ₹500</option></select></label><label><input id="amazonOnlyStock" type="checkbox"> In stock</label></div>`;
+  const quick=document.createElement("div");quick.className="quick-chips";quick.innerHTML=`<button onclick="setFilter('All')">All groceries</button><button onclick="setFilter('Offers')">Today's deals</button><button onclick="setFilter('Fruits & Vegetables')">Fresh produce</button><button onclick="setFilter('Staples')">Staples</button><button onclick="setFilter('Dairy')">Dairy</button><button onclick="setFilter('Snacks')">Snacks</button>`;
+  title.insertAdjacentElement("afterend",toolbar);toolbar.insertAdjacentElement("afterend",quick);
+  ["amazonSort","amazonMaxPrice","amazonOnlyStock"].forEach(id=>document.getElementById(id).addEventListener("change",renderProducts));
+ }
+ const originalProductDetails=productDetails;
+ window.productDetails=function(id){
+  const p=products.find(x=>x.id===id);if(!p)return;
+  let viewed=JSON.parse(localStorage.getItem("nas_recently_viewed")||"[]").filter(x=>x!==id);viewed.unshift(id);localStorage.setItem("nas_recently_viewed",JSON.stringify(viewed.slice(0,8)));
+  openFeature(`${nextHead(safe2(p.name))}<div class="feature-grid"><img src="${safe2(p.img)}" style="width:100%;height:240px;object-fit:contain" onerror="this.onerror=null;this.src=window.NAS_FALLBACK_IMAGE"><div><div class="brand">${safe2(p.brand||"NAS Grocery")}</div><h2>${safe2(p.name)}</h2><div style="color:#b87912">★★★★☆ <small style="color:#68766c">Customer favourite</small></div><h2>${money(p.price)} <small style="font-size:13px;color:#7b877b;text-decoration:line-through">${money(p.mrp)}</small></h2><p>${safe2(p.unit)} · ${Number(p.discount||0)}% off</p><p>Availability: <b>${stock(p)>0?"In stock":"Currently unavailable"}</b></p><p>🚚 Delivery options shown at checkout</p><button class="primary" onclick="changeQty(${id},1);closeFeatureModal()">Add to basket</button> <button class="secondary" onclick="buyNow(${id})">Buy now</button></div></div><div class="notice">Product details and stock are provided by NAS Grocery. Contact the store for product-specific questions.</div>`);
+ };
+ window.buyNow=function(id){if(nasPortalRole!=="customer"){toast("Choose Customer Portal first");showPortalChooser();return}if(!nasCustomerSession){customerAuth("login");return}cart[id]=Math.max(1,qty(id));persist("nas_cart",cart);renderProducts();closeFeatureModal();checkout()};
+ const priorRender=renderProducts;
+ window.renderProducts=function(){
+  const max=document.getElementById("amazonMaxPrice")?.value||"all",sort=document.getElementById("amazonSort")?.value||document.getElementById("sortSelect")?.value||"featured",only=document.getElementById("amazonOnlyStock")?.checked||document.getElementById("inStockOnly")?.checked;
+  let list=products.filter(p=>(filter==="All"||(filter==="Offers"?Number(p.discount)>=15:p.category===filter))&&(p.name+" "+p.category+" "+p.brand).toLowerCase().includes(query));
+  if(typeof wishlistMode!=="undefined"&&wishlistMode)list=list.filter(p=>wishlist.includes(p.id));
+  if(max!=="all")list=list.filter(p=>Number(p.price)<=Number(max));
+  if(only)list=list.filter(p=>stock(p)>0);
+  if(sort==="price-low")list.sort((a,b)=>a.price-b.price);else if(sort==="price-high")list.sort((a,b)=>b.price-a.price);else if(sort==="discount")list.sort((a,b)=>b.discount-a.discount);else if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
+  const heading=document.getElementById("productHeading");if(heading)heading.textContent=filter==="All"?"Recommended for your home":filter==="Offers"?"Today's best deals":filter;
+  const count=document.getElementById("amazonResultCount");if(count)count.textContent=`${list.length} products${query?" matching your search":""}`;
+  const grid=document.getElementById("productGrid");if(!grid)return;
+  grid.innerHTML=list.length?list.map(p=>`<article class="product"><button class="wish-btn" aria-label="Add to wishlist" onclick="toggleWish(${p.id})">${wishlist.includes(p.id)?"♥":"♡"}</button><span class="discount">${Number(p.discount||0)}% OFF</span><img src="${safe2(p.img)}" alt="${safe2(p.name)}" loading="lazy" onclick="productDetails(${p.id})" onerror="this.onerror=null;this.src=window.NAS_FALLBACK_IMAGE"><div class="brand">${safe2(p.brand||"NAS Grocery")}</div><h3 onclick="productDetails(${p.id})">${safe2(p.name)}</h3><div class="weight">${safe2(p.unit||"")}</div><div class="amazon-rating">★★★★☆ <span style="color:#657166">Customer favourite</span></div><div class="price-row"><span class="price">${money(p.price)}</span><span class="old">${money(p.mrp)}</span></div><div class="delivery-line">${stock(p)>0?"✓ In stock · Delivery slot at checkout":"Currently unavailable"}</div><div class="add-row">${qty(p.id)?`<div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><span>${qty(p.id)}</span><button onclick="changeQty(${p.id},1)">+</button></div>`:`<button class="add" ${stock(p)<=0?"disabled":""} onclick="changeQty(${p.id},1)">${stock(p)<=0?"OUT OF STOCK":"Add to basket"}</button>`}<button class="buy-now" ${stock(p)<=0?"disabled":""} onclick="buyNow(${p.id})">Buy now</button></div><button class="details-link" onclick="productDetails(${p.id})">View product details</button></article>`).join(""):'<div class="empty" style="grid-column:1/-1">No products found. Try another search, category or price range.</div>';
+  renderBasketCount();if(typeof saveWish==="function")saveWish();
+ };
+ // A customer only sees their own orders in the order-history screen.
+ window.openOrders=function(){
+  if(!nasCustomerSession){customerAuth("login");return}
+  const mine=orders.filter(o=>(o.email||"").toLowerCase()===nasCustomerSession.email.toLowerCase());
+  openFeature(`${nextHead("Your orders")}<div class="customer-summary">Signed in as <b>${safe2(nasUser?.name||nasCustomerSession.email)}</b> · ${mine.length} order(s)</div>${mine.length?mine.slice().reverse().map(o=>`<div class="order-card"><b>${safe2(o.id)}</b><span class="status-pill">${safe2(nasDeliveryUpdates[o.id]||o.status)}</span><p>${safe2(o.date)} · ${safe2(o.slot||"Delivery slot pending")}</p><p>${o.items.map(i=>safe2(i.name)+" × "+i.qty).join(", ")}</p><p>Payment: ${safe2(o.payment||"Not specified")} · ${safe2(o.paymentStatus||"")}</p><h3>${money(o.total)}</h3><button class="secondary" onclick="reorderNAS('${safe2(o.id)}')">Buy these items again</button><button class="secondary" onclick="showOrderTracking('${safe2(o.id)}')">Track order</button></div>`).join(""):'<p>You have not placed an order yet.</p>'}`);
+ };
+ window.reorderNAS=function(id){const o=orders.find(x=>x.id===id);if(!o)return;o.items.forEach(i=>{const p=products.find(x=>x.name===i.name);if(p&&stock(p)>0)cart[p.id]=Math.min(stock(p),qty(p.id)+i.qty)});persist("nas_cart",cart);renderProducts();closeFeatureModal();openCart();toast("Previous order items added to basket")};
+ // Keep the header sign-in state in sync after successful login or registration.
+ const originalCustomerAuth=customerAuth;
+ window.customerAuth=function(mode){originalCustomerAuth(mode);const f=document.getElementById("customerAuthForm");if(f)f.addEventListener("submit",()=>setTimeout(()=>{const b=document.querySelector(".header-actions .account");if(b&&nasCustomerSession){b.textContent="👤 My account";b.onclick=openAccount}},0))};
+ // Ensure owner portal actions stay gated by the owner session.
+ const protectedAdmin=openAdmin;
+ window.openAdmin=function(){if(nasPortalRole!=="owner"){showOwnerLogin();return}protectedAdmin()};
+ const adminButton=document.querySelector(".nav .admin-link");if(adminButton){adminButton.textContent="✦ Owner portal";adminButton.onclick=showPortalChooser}
+ // Customer account shortcut in tools area.
+ const tools=document.getElementById("nextVersionTools");
+ if(tools){const b=document.createElement("button");b.textContent="🔐 Login / Register";b.onclick=()=>nasCustomerSession?openAccount():customerAuth("login");tools.prepend(b)}
+ renderProducts();
+})();
+
+
+// Combined application: storefront + owner marketing workspace.
+const MARKETMATE_MARKETING_APP = "PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9ImVuIj4KPGhlYWQ+CjxtZXRhIGNoYXJzZXQ9IlVURi04Ij4KPG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9IndpZHRoPWRldmljZS13aWR0aCwgaW5pdGlhbC1zY2FsZT0xLjAiPgo8dGl0bGU+TWFya2V0TWF0ZSBBSSDigJQgU21hcnQgTWFya2V0aW5nIEFzc2lzdGFudDwvdGl0bGU+CjxzdHlsZT4KOnJvb3R7LS1uYXZ5OiMxMDJhNDM7LS10ZWFsOiMwODdmNzM7LS10ZWFsMjojMGRhODk1Oy0tbWludDojZThmN2YzOy0taW5rOiMxNzJiNGQ7LS1tdXRlZDojNzE4MDk2Oy0tbGluZTojZTVlZGYyOy0tYmc6I2Y1ZjhmYTstLXdoaXRlOiNmZmY7LS1nb2xkOiNmNmM0NTM7LS1yZWQ6I2Q5NTM0ZjstLXNoYWRvdzowIDEycHggMzJweCByZ2JhKDE2LDQyLDY3LC4wNyl9Cip7Ym94LXNpemluZzpib3JkZXItYm94fWJvZHl7bWFyZ2luOjA7Zm9udC1mYW1pbHk6SW50ZXIsdWktc2Fucy1zZXJpZixzeXN0ZW0tdWksLWFwcGxlLXN5c3RlbSwiU2Vnb2UgVUkiLHNhbnMtc2VyaWY7YmFja2dyb3VuZDp2YXIoLS1iZyk7Y29sb3I6dmFyKC0taW5rKX1idXR0b24saW5wdXQsc2VsZWN0LHRleHRhcmVhe2ZvbnQ6aW5oZXJpdH1idXR0b257Y3Vyc29yOnBvaW50ZXJ9LmFwcHtkaXNwbGF5OmZsZXg7bWluLWhlaWdodDoxMDB2aH0uc2lkZWJhcnt3aWR0aDoyNTBweDtiYWNrZ3JvdW5kOiMxMDJhNDM7Y29sb3I6I2RiZTdlZjtwYWRkaW5nOjI0cHggMTZweDtwb3NpdGlvbjpmaXhlZDtpbnNldDowIGF1dG8gMCAwO2Rpc3BsYXk6ZmxleDtmbGV4LWRpcmVjdGlvbjpjb2x1bW47ei1pbmRleDo1fS5icmFuZHtkaXNwbGF5OmZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2dhcDoxMXB4O3BhZGRpbmc6MCAxMHB4IDI4cHh9LmJyYW5kbWFya3t3aWR0aDozOXB4O2hlaWdodDozOXB4O2JvcmRlci1yYWRpdXM6MTNweDtiYWNrZ3JvdW5kOmxpbmVhci1ncmFkaWVudCgxMzVkZWcsIzE1Yjg5YSwjMDg3ZjczKTtkaXNwbGF5OmdyaWQ7cGxhY2UtaXRlbXM6Y2VudGVyO2NvbG9yOndoaXRlO2ZvbnQtc2l6ZToyMXB4O2ZvbnQtd2VpZ2h0OjkwMH0uYnJhbmQgc3Ryb25ne2ZvbnQtc2l6ZToxOHB4O2NvbG9yOndoaXRlO2xldHRlci1zcGFjaW5nOi0uNHB4fS5icmFuZCBzbWFsbHtkaXNwbGF5OmJsb2NrO2NvbG9yOiM5ZmI0YzQ7Zm9udC1zaXplOjEwcHg7bGV0dGVyLXNwYWNpbmc6MS40cHg7bWFyZ2luLXRvcDoycHh9Lm5hdmxhYmVse2ZvbnQtc2l6ZToxMHB4O2xldHRlci1zcGFjaW5nOjEuNXB4O2NvbG9yOiM3ZjlhYWQ7cGFkZGluZzoxMnB4IDEycHggOHB4fS5uYXZ7ZGlzcGxheTpncmlkO2dhcDo1cHh9Lm5hdiBidXR0b257Ym9yZGVyOjA7YmFja2dyb3VuZDp0cmFuc3BhcmVudDtjb2xvcjojYzJkMmRlO3RleHQtYWxpZ246bGVmdDtwYWRkaW5nOjEycHg7Ym9yZGVyLXJhZGl1czoxMHB4O2Rpc3BsYXk6ZmxleDtnYXA6MTJweDthbGlnbi1pdGVtczpjZW50ZXI7Zm9udC1zaXplOjEzcHh9Lm5hdiBidXR0b24gc3Bhbnt3aWR0aDoyMHB4O3RleHQtYWxpZ246Y2VudGVyO2ZvbnQtc2l6ZToxNnB4fS5uYXYgYnV0dG9uOmhvdmVyLC5uYXYgYnV0dG9uLmFjdGl2ZXtiYWNrZ3JvdW5kOiMxZDQzNWI7Y29sb3I6d2hpdGV9Lm5hdiBidXR0b24uYWN0aXZle2JveC1zaGFkb3c6aW5zZXQgM3B4IDAgIzIwYzZhNn0uc2lkZWJvdHRvbXttYXJnaW4tdG9wOmF1dG87Ym9yZGVyLXRvcDoxcHggc29saWQgIzI5NDc1YztwYWRkaW5nOjE4cHggMTBweCAwO2ZvbnQtc2l6ZToxMXB4O2NvbG9yOiM5ZmI0YzQ7bGluZS1oZWlnaHQ6MS42fS5zaWRlYm90dG9tIGJ7Y29sb3I6I2U2ZjBmNX0ubWFpbnttYXJnaW4tbGVmdDoyNTBweDt3aWR0aDpjYWxjKDEwMCUgLSAyNTBweCk7bWluLXdpZHRoOjB9LnRvcGJhcntoZWlnaHQ6NzJweDtiYWNrZ3JvdW5kOiNmZmY7Ym9yZGVyLWJvdHRvbToxcHggc29saWQgdmFyKC0tbGluZSk7ZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtqdXN0aWZ5LWNvbnRlbnQ6c3BhY2UtYmV0d2VlbjtwYWRkaW5nOjAgMzRweDtwb3NpdGlvbjpzdGlja3k7dG9wOjA7ei1pbmRleDo0fS5jcnVtYntmb250LXNpemU6MTNweDtjb2xvcjp2YXIoLS1tdXRlZCl9LmNydW1iIGJ7Y29sb3I6dmFyKC0taW5rKX0udG9wcmlnaHR7ZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtnYXA6MTRweH0uc3RhdHVze2ZvbnQtc2l6ZToxMXB4O2JhY2tncm91bmQ6I2U3ZjdmMTtjb2xvcjojMDg3ZjczO3BhZGRpbmc6N3B4IDExcHg7Ym9yZGVyLXJhZGl1czozMHB4O2ZvbnQtd2VpZ2h0OjcwMH0uYXZhdGFye3dpZHRoOjM1cHg7aGVpZ2h0OjM1cHg7Ym9yZGVyLXJhZGl1czo1MCU7YmFja2dyb3VuZDojZDhmMWViO2NvbG9yOiMwODdmNzM7ZGlzcGxheTpncmlkO3BsYWNlLWl0ZW1zOmNlbnRlcjtmb250LXdlaWdodDo4MDB9LmNvbnRlbnR7bWF4LXdpZHRoOjE0NDBweDttYXJnaW46YXV0bztwYWRkaW5nOjMwcHggMzRweCA2MHB4fS5wYWdle2Rpc3BsYXk6bm9uZX0ucGFnZS5hY3RpdmV7ZGlzcGxheTpibG9ja30uaGVhZGluZ3tkaXNwbGF5OmZsZXg7YWxpZ24taXRlbXM6ZmxleC1zdGFydDtqdXN0aWZ5LWNvbnRlbnQ6c3BhY2UtYmV0d2VlbjtnYXA6MjBweDttYXJnaW4tYm90dG9tOjI0cHh9LmV5ZWJyb3d7Zm9udC1zaXplOjEwcHg7bGV0dGVyLXNwYWNpbmc6MS43cHg7Y29sb3I6dmFyKC0tdGVhbCk7Zm9udC13ZWlnaHQ6ODAwO3RleHQtdHJhbnNmb3JtOnVwcGVyY2FzZX0uaGVhZGluZyBoMXttYXJnaW46NnB4IDAgN3B4O2ZvbnQtc2l6ZToyN3B4O2xldHRlci1zcGFjaW5nOi0uOHB4O2NvbG9yOnZhcigtLW5hdnkpfS5oZWFkaW5nIHB7bWFyZ2luOjA7Y29sb3I6dmFyKC0tbXV0ZWQpO2ZvbnQtc2l6ZToxM3B4O2xpbmUtaGVpZ2h0OjEuNn0uYnRue2JvcmRlcjowO2JvcmRlci1yYWRpdXM6OXB4O3BhZGRpbmc6MTBweCAxNXB4O2ZvbnQtc2l6ZToxMnB4O2ZvbnQtd2VpZ2h0Ojc1MDtkaXNwbGF5OmlubGluZS1mbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtnYXA6N3B4fS5wcmltYXJ5e2JhY2tncm91bmQ6dmFyKC0tdGVhbCk7Y29sb3I6d2hpdGV9LnByaW1hcnk6aG92ZXJ7YmFja2dyb3VuZDojMDY2ZDYzfS5zZWNvbmRhcnl7YmFja2dyb3VuZDojZWFmNWYyO2NvbG9yOnZhcigtLXRlYWwpfS5saWdodHtiYWNrZ3JvdW5kOiNmMWY1Zjg7Y29sb3I6IzQwNTY2Yn0uZGFuZ2Vye2JhY2tncm91bmQ6I2ZmZjBlZjtjb2xvcjp2YXIoLS1yZWQpfS5jYXJke2JhY2tncm91bmQ6d2hpdGU7Ym9yZGVyOjFweCBzb2xpZCB2YXIoLS1saW5lKTtib3JkZXItcmFkaXVzOjE0cHg7cGFkZGluZzoyMHB4O2JveC1zaGFkb3c6MCAzcHggMTJweCByZ2JhKDE2LDQyLDY3LC4wMjUpfS5ncmlke2Rpc3BsYXk6Z3JpZDtnYXA6MTZweH0uc3RhdHN7Z3JpZC10ZW1wbGF0ZS1jb2x1bW5zOnJlcGVhdCg0LG1pbm1heCgwLDFmcikpO21hcmdpbi1ib3R0b206MThweH0uc3RhdHtwYWRkaW5nOjE4cHggMTlweH0uc3RhdGhlYWR7ZGlzcGxheTpmbGV4O2p1c3RpZnktY29udGVudDpzcGFjZS1iZXR3ZWVuO2NvbG9yOnZhcigtLW11dGVkKTtmb250LXNpemU6MTFweH0uc3RhdGljb257d2lkdGg6MzFweDtoZWlnaHQ6MzFweDtiYWNrZ3JvdW5kOnZhcigtLW1pbnQpO2NvbG9yOnZhcigtLXRlYWwpO2JvcmRlci1yYWRpdXM6OXB4O2Rpc3BsYXk6Z3JpZDtwbGFjZS1pdGVtczpjZW50ZXI7Zm9udC1zaXplOjE2cHh9LnN0YXR2YWx1ZXtmb250LXNpemU6MjVweDtmb250LXdlaWdodDo4NTA7Y29sb3I6dmFyKC0tbmF2eSk7bWFyZ2luOjEycHggMCA0cHg7bGV0dGVyLXNwYWNpbmc6LS44cHh9LnN0YXRmb290e2ZvbnQtc2l6ZToxMHB4O2NvbG9yOiM4MTkzYTN9LnBvc2l0aXZle2NvbG9yOiMwNzgzNmY7Zm9udC13ZWlnaHQ6NzUwfS50d297Z3JpZC10ZW1wbGF0ZS1jb2x1bW5zOjEuNDVmciAxZnJ9LnRocmVle2dyaWQtdGVtcGxhdGUtY29sdW1uczpyZXBlYXQoMyxtaW5tYXgoMCwxZnIpKX0uY2FyZHRpdGxle2Rpc3BsYXk6ZmxleDthbGlnbi1pdGVtczpjZW50ZXI7anVzdGlmeS1jb250ZW50OnNwYWNlLWJldHdlZW47bWFyZ2luLWJvdHRvbToxNnB4fS5jYXJkdGl0bGUgaDN7Zm9udC1zaXplOjE0cHg7bWFyZ2luOjA7Y29sb3I6dmFyKC0tbmF2eSl9LmNhcmR0aXRsZSBzbWFsbHtjb2xvcjp2YXIoLS1tdXRlZCk7Zm9udC1zaXplOjEwcHh9LmJhcmxpc3R7ZGlzcGxheTpncmlkO2dhcDoxNXB4fS5iYXJyb3d7ZGlzcGxheTpncmlkO2dyaWQtdGVtcGxhdGUtY29sdW1uczoxMDBweCAxZnIgNDJweDtnYXA6MTBweDthbGlnbi1pdGVtczpjZW50ZXI7Zm9udC1zaXplOjExcHh9LmJhcnRyYWNre2hlaWdodDo4cHg7YmFja2dyb3VuZDojZWRmMmY1O2JvcmRlci1yYWRpdXM6MjBweDtvdmVyZmxvdzpoaWRkZW59LmJhcmZpbGx7aGVpZ2h0OjEwMCU7YmFja2dyb3VuZDpsaW5lYXItZ3JhZGllbnQoOTBkZWcsIzBiOGI3ZCwjNDBjOGE4KTtib3JkZXItcmFkaXVzOjIwcHh9LmJhcnJvdyBie3RleHQtYWxpZ246cmlnaHQ7Zm9udC1zaXplOjExcHh9Lmluc2lnaHR7YmFja2dyb3VuZDpsaW5lYXItZ3JhZGllbnQoMTIwZGVnLCNlOGY4ZjMsI2YzZmJmOCk7Ym9yZGVyOjFweCBzb2xpZCAjY2NlYmUyO2JvcmRlci1yYWRpdXM6MTJweDtwYWRkaW5nOjE1cHg7ZGlzcGxheTpmbGV4O2dhcDoxMnB4O21hcmdpbi10b3A6MTVweH0uaW5zaWdodCAuYnVsYntmb250LXNpemU6MjFweH0uaW5zaWdodCBie2ZvbnQtc2l6ZToxMnB4O2NvbG9yOiMxMjY3NWR9Lmluc2lnaHQgcHtmb250LXNpemU6MTFweDtjb2xvcjojNTc3NDZlO21hcmdpbjo0cHggMCAwO2xpbmUtaGVpZ2h0OjEuNTV9LnF1aWNrZ3JpZHtncmlkLXRlbXBsYXRlLWNvbHVtbnM6cmVwZWF0KDMsbWlubWF4KDAsMWZyKSk7bWFyZ2luLXRvcDoxNnB4fS5xdWlja3tib3JkZXI6MXB4IHNvbGlkIHZhcigtLWxpbmUpO2JvcmRlci1yYWRpdXM6MTJweDtwYWRkaW5nOjE1cHg7YmFja2dyb3VuZDp3aGl0ZTt0ZXh0LWFsaWduOmxlZnR9LnF1aWNrOmhvdmVye2JvcmRlci1jb2xvcjojOGFkNmM1O3RyYW5zZm9ybTp0cmFuc2xhdGVZKC0xcHgpfS5xdWljayAucWljb257Zm9udC1zaXplOjIwcHh9LnF1aWNrIGJ7ZGlzcGxheTpibG9jaztmb250LXNpemU6MTJweDttYXJnaW46OXB4IDAgNHB4fS5xdWljayBzbWFsbHtjb2xvcjp2YXIoLS1tdXRlZCk7Zm9udC1zaXplOjEwcHh9LmZvcm1ncmlke2Rpc3BsYXk6Z3JpZDtncmlkLXRlbXBsYXRlLWNvbHVtbnM6cmVwZWF0KDIsbWlubWF4KDAsMWZyKSk7Z2FwOjE0cHh9LmZpZWxke2Rpc3BsYXk6Z3JpZDtnYXA6NnB4fS5maWVsZC5mdWxse2dyaWQtY29sdW1uOjEvLTF9LmZpZWxkIGxhYmVse2ZvbnQtc2l6ZToxMXB4O2ZvbnQtd2VpZ2h0Ojc1MDtjb2xvcjojNGE2MDc0fS5maWVsZCBpbnB1dCwuZmllbGQgc2VsZWN0LC5maWVsZCB0ZXh0YXJlYXt3aWR0aDoxMDAlO2JvcmRlcjoxcHggc29saWQgI2RjZTZlYztib3JkZXItcmFkaXVzOjlweDtwYWRkaW5nOjExcHggMTJweDtiYWNrZ3JvdW5kOiNmZmY7Y29sb3I6dmFyKC0taW5rKTtvdXRsaW5lOm5vbmU7Zm9udC1zaXplOjEycHh9LmZpZWxkIHRleHRhcmVhe21pbi1oZWlnaHQ6OTBweDtyZXNpemU6dmVydGljYWx9LmZpZWxkIGlucHV0OmZvY3VzLC5maWVsZCB0ZXh0YXJlYTpmb2N1cywuZmllbGQgc2VsZWN0OmZvY3Vze2JvcmRlci1jb2xvcjojMjBhOTk1O2JveC1zaGFkb3c6MCAwIDAgM3B4ICNlM2Y2ZjF9LmhlbHBlcntmb250LXNpemU6MTBweDtjb2xvcjp2YXIoLS1tdXRlZCl9LmFjdGlvbnN7ZGlzcGxheTpmbGV4O2dhcDo4cHg7ZmxleC13cmFwOndyYXA7bWFyZ2luLXRvcDoxNnB4fS5vdXRwdXR7YmFja2dyb3VuZDojZjhmYmZjO2JvcmRlcjoxcHggc29saWQgdmFyKC0tbGluZSk7Ym9yZGVyLXJhZGl1czoxMXB4O3BhZGRpbmc6MTVweDttaW4taGVpZ2h0OjEyMHB4O3doaXRlLXNwYWNlOnByZS13cmFwO2ZvbnQtc2l6ZToxMnB4O2xpbmUtaGVpZ2h0OjEuNztjb2xvcjojMjk0NjVhfS5vdXRwdXQuZW1wdHl7Y29sb3I6IzkxYTBhYztkaXNwbGF5OmdyaWQ7cGxhY2UtaXRlbXM6Y2VudGVyO3RleHQtYWxpZ246Y2VudGVyfS5waWxse2ZvbnQtc2l6ZToxMHB4O3BhZGRpbmc6NXB4IDhweDtib3JkZXItcmFkaXVzOjIwcHg7YmFja2dyb3VuZDojZWFmNWYyO2NvbG9yOiMwODdmNzM7Zm9udC13ZWlnaHQ6NzUwfS50YWJsZXdyYXB7b3ZlcmZsb3c6YXV0b310YWJsZXt3aWR0aDoxMDAlO2JvcmRlci1jb2xsYXBzZTpjb2xsYXBzZTtmb250LXNpemU6MTFweH10aHt0ZXh0LWFsaWduOmxlZnQ7Y29sb3I6IzdiOGQ5Yjtmb250LXNpemU6MTBweDtmb250LXdlaWdodDo3MDA7cGFkZGluZzoxMXB4IDlweDtib3JkZXItYm90dG9tOjFweCBzb2xpZCB2YXIoLS1saW5lKTt3aGl0ZS1zcGFjZTpub3dyYXB9dGR7cGFkZGluZzoxMnB4IDlweDtib3JkZXItYm90dG9tOjFweCBzb2xpZCAjZWVmMmY1O2NvbG9yOiM0MjU5NmR9dGQgYntjb2xvcjojMWMzODUwfS50YWd7ZGlzcGxheTppbmxpbmUtYmxvY2s7cGFkZGluZzo1cHggOHB4O2JvcmRlci1yYWRpdXM6MjBweDtiYWNrZ3JvdW5kOiNlZGY3ZjQ7Y29sb3I6IzA4N2Y3Mztmb250LXNpemU6OXB4O2ZvbnQtd2VpZ2h0Ojc1MH0udGFnLmFtYmVye2JhY2tncm91bmQ6I2ZmZjZlMjtjb2xvcjojOWI2YTBhfS50YWcuZ3JheXtiYWNrZ3JvdW5kOiNmMGYzZjY7Y29sb3I6IzY4N2M4Y30uc2VnbWVudHtwYWRkaW5nOjE2cHh9LnNlZ21lbnQgaDR7Zm9udC1zaXplOjEzcHg7bWFyZ2luOjAgMCA1cHh9LnNlZ21lbnQgcHtmb250LXNpemU6MTBweDtjb2xvcjp2YXIoLS1tdXRlZCk7bGluZS1oZWlnaHQ6MS41O21hcmdpbjowIDAgMTJweH0uc2VnbWVudCBzdHJvbmd7Zm9udC1zaXplOjIycHg7Y29sb3I6dmFyKC0tdGVhbCl9LnNlZ21lbnQgc21hbGx7ZGlzcGxheTpibG9jaztjb2xvcjp2YXIoLS1tdXRlZCk7Zm9udC1zaXplOjEwcHg7bWFyZ2luLXRvcDozcHh9LnByb2dyZXNze2hlaWdodDo2cHg7YmFja2dyb3VuZDojZWRmMmY1O2JvcmRlci1yYWRpdXM6MjBweDttYXJnaW4tdG9wOjEycHg7b3ZlcmZsb3c6aGlkZGVufS5wcm9ncmVzcyBpe2Rpc3BsYXk6YmxvY2s7aGVpZ2h0OjEwMCU7YmFja2dyb3VuZDojMThhODhmO2JvcmRlci1yYWRpdXM6MjBweH0ub2ZmZXJ7Ym9yZGVyOjFweCBzb2xpZCB2YXIoLS1saW5lKTtib3JkZXItcmFkaXVzOjEycHg7cGFkZGluZzoxNnB4fS5vZmZlciAuZGlzY291bnR7Zm9udC1zaXplOjIycHg7Zm9udC13ZWlnaHQ6ODUwO2NvbG9yOnZhcigtLXRlYWwpfS5vZmZlciBoNHttYXJnaW46N3B4IDA7Zm9udC1zaXplOjEzcHh9Lm9mZmVyIHB7Zm9udC1zaXplOjEwcHg7Y29sb3I6dmFyKC0tbXV0ZWQpO2xpbmUtaGVpZ2h0OjEuNX0ubm90aWNle2ZvbnQtc2l6ZToxMXB4O2xpbmUtaGVpZ2h0OjEuNjtwYWRkaW5nOjEycHggMTRweDtib3JkZXItcmFkaXVzOjEwcHg7YmFja2dyb3VuZDojZmZmOGU5O2JvcmRlcjoxcHggc29saWQgI2Y2ZTRiODtjb2xvcjojODA2MTFjO21hcmdpbi1ib3R0b206MTZweH0udG9hc3R7cG9zaXRpb246Zml4ZWQ7Ym90dG9tOjIycHg7cmlnaHQ6MjRweDtiYWNrZ3JvdW5kOiMxMDJhNDM7Y29sb3I6d2hpdGU7cGFkZGluZzoxMnB4IDE3cHg7Ym9yZGVyLXJhZGl1czoxMHB4O2ZvbnQtc2l6ZToxMnB4O2JveC1zaGFkb3c6dmFyKC0tc2hhZG93KTtvcGFjaXR5OjA7dHJhbnNmb3JtOnRyYW5zbGF0ZVkoMTBweCk7dHJhbnNpdGlvbjouMjVzO3otaW5kZXg6MjA7cG9pbnRlci1ldmVudHM6bm9uZX0udG9hc3Quc2hvd3tvcGFjaXR5OjE7dHJhbnNmb3JtOnRyYW5zbGF0ZVkoMCl9Lm1vYmlsZW1lbnV7ZGlzcGxheTpub25lfS5lbXB0eWhpbnR7cGFkZGluZzoyMHB4O3RleHQtYWxpZ246Y2VudGVyO2NvbG9yOnZhcigtLW11dGVkKTtmb250LXNpemU6MTFweH0uZm9vdGVyaGludHtmb250LXNpemU6MTBweDtjb2xvcjojODc5N2E0O21hcmdpbi10b3A6MThweH0uY2hhcnR7aGVpZ2h0OjE4MHB4O2Rpc3BsYXk6ZmxleDthbGlnbi1pdGVtczplbmQ7Z2FwOjEycHg7cGFkZGluZzoxNXB4IDVweCAwO2JvcmRlci1ib3R0b206MXB4IHNvbGlkIHZhcigtLWxpbmUpfS5jaGFydGNvbHtmbGV4OjE7ZGlzcGxheTpmbGV4O2ZsZXgtZGlyZWN0aW9uOmNvbHVtbjthbGlnbi1pdGVtczpjZW50ZXI7anVzdGlmeS1jb250ZW50OmVuZDtoZWlnaHQ6MTAwJTtnYXA6N3B4fS5jaGFydGJhcnt3aWR0aDptaW4oMzRweCw3NSUpO2JhY2tncm91bmQ6bGluZWFyLWdyYWRpZW50KDE4MGRlZywjMzZjM2E2LCMwODdmNzMpO2JvcmRlci1yYWRpdXM6NnB4IDZweCAwIDA7bWluLWhlaWdodDo1cHh9LmNoYXJ0Y29sIHNtYWxse2ZvbnQtc2l6ZTo5cHg7Y29sb3I6dmFyKC0tbXV0ZWQpfS5jaGFydGNvbCBie2ZvbnQtc2l6ZTo5cHg7Y29sb3I6IzQ4NjE3NH0KQG1lZGlhKG1heC13aWR0aDoxMDAwcHgpey5zaWRlYmFye3dpZHRoOjIxNXB4fS5tYWlue21hcmdpbi1sZWZ0OjIxNXB4O3dpZHRoOmNhbGMoMTAwJSAtIDIxNXB4KX0uc3RhdHN7Z3JpZC10ZW1wbGF0ZS1jb2x1bW5zOnJlcGVhdCgyLDFmcil9LnR3b3tncmlkLXRlbXBsYXRlLWNvbHVtbnM6MWZyfS5jb250ZW50e3BhZGRpbmc6MjRweH0udG9wYmFye3BhZGRpbmc6MCAyNHB4fX0KQG1lZGlhKG1heC13aWR0aDo3MDBweCl7LnNpZGViYXJ7d2lkdGg6MjUwcHg7dHJhbnNmb3JtOnRyYW5zbGF0ZVgoLTEwMCUpO3RyYW5zaXRpb246LjI1c30uc2lkZWJhci5vcGVue3RyYW5zZm9ybTp0cmFuc2xhdGVYKDApfS5tYWlue21hcmdpbi1sZWZ0OjA7d2lkdGg6MTAwJX0ubW9iaWxlbWVudXtkaXNwbGF5OmlubGluZS1mbGV4fS50b3BiYXJ7aGVpZ2h0OjYycHg7cGFkZGluZzowIDE2cHh9LmNvbnRlbnR7cGFkZGluZzoyMnB4IDE1cHggNDVweH0uaGVhZGluZ3tmbGV4LWRpcmVjdGlvbjpjb2x1bW59LmhlYWRpbmcgaDF7Zm9udC1zaXplOjIzcHh9LnN0YXRze2dhcDoxMHB4fS5zdGF0e3BhZGRpbmc6MTRweH0uc3RhdHZhbHVle2ZvbnQtc2l6ZToyMXB4fS5xdWlja2dyaWQsLnRocmVle2dyaWQtdGVtcGxhdGUtY29sdW1uczoxZnIgMWZyfS5mb3JtZ3JpZHtncmlkLXRlbXBsYXRlLWNvbHVtbnM6MWZyfS5maWVsZC5mdWxse2dyaWQtY29sdW1uOmF1dG99LnRvcHJpZ2h0IC5zdGF0dXN7ZGlzcGxheTpub25lfX0KQG1lZGlhKG1heC13aWR0aDo0MjBweCl7LnF1aWNrZ3JpZCwudGhyZWV7Z3JpZC10ZW1wbGF0ZS1jb2x1bW5zOjFmcn0uc3RhdHN7Z3JpZC10ZW1wbGF0ZS1jb2x1bW5zOjFmciAxZnJ9LmJhcnJvd3tncmlkLXRlbXBsYXRlLWNvbHVtbnM6NzhweCAxZnIgMzRweH19Cjwvc3R5bGU+CjwvaGVhZD4KPGJvZHk+CjxkaXYgY2xhc3M9ImFwcCI+Cjxhc2lkZSBjbGFzcz0ic2lkZWJhciIgaWQ9InNpZGViYXIiPgogPGRpdiBjbGFzcz0iYnJhbmQiPjxkaXYgY2xhc3M9ImJyYW5kbWFyayI+TTwvZGl2PjxkaXY+PHN0cm9uZz5NYXJrZXRNYXRlIEFJPC9zdHJvbmc+PHNtYWxsPlNNQVJUIE1BUktFVElORyBBU1NJU1RBTlQ8L3NtYWxsPjwvZGl2PjwvZGl2PgogPGRpdiBjbGFzcz0ibmF2bGFiZWwiPldPUktTUEFDRTwvZGl2PgogPG5hdiBjbGFzcz0ibmF2Ij4KICA8YnV0dG9uIGNsYXNzPSJhY3RpdmUiIGRhdGEtcGFnZT0iZGFzaGJvYXJkIj48c3Bhbj7ijII8L3NwYW4+T3ZlcnZpZXc8L2J1dHRvbj4KICA8YnV0dG9uIGRhdGEtcGFnZT0icHJvZmlsZSI+PHNwYW4+4pajPC9zcGFuPkJ1c2luZXNzIFByb2ZpbGU8L2J1dHRvbj4KICA8YnV0dG9uIGRhdGEtcGFnZT0iY29udGVudCI+PHNwYW4+4pymPC9zcGFuPkFJIENvbnRlbnQgU3R1ZGlvPC9idXR0b24+CiAgPGJ1dHRvbiBkYXRhLXBhZ2U9ImNhbXBhaWducyI+PHNwYW4+4peJPC9zcGFuPkNhbXBhaWduIFBsYW5uZXI8L2J1dHRvbj4KICA8YnV0dG9uIGRhdGEtcGFnZT0ic2VnbWVudHMiPjxzcGFuPuKXjjwvc3Bhbj5DdXN0b21lciBTZWdtZW50czwvYnV0dG9uPgogIDxidXR0b24gZGF0YS1wYWdlPSJvZmZlcnMiPjxzcGFuPu+8hTwvc3Bhbj5PZmZlcnMgJiBEaXNjb3VudHM8L2J1dHRvbj4KICA8YnV0dG9uIGRhdGEtcGFnZT0iYW5hbHl0aWNzIj48c3Bhbj7ilqU8L3NwYW4+TWFya2V0aW5nIEFuYWx5dGljczwvYnV0dG9uPgogIDxidXR0b24gZGF0YS1wYWdlPSJpbXByb3ZlIj48c3Bhbj7ihpc8L3NwYW4+QUkgUmVjb21tZW5kYXRpb25zPC9idXR0b24+CiA8L25hdj4KIDxkaXYgY2xhc3M9InNpZGVib3R0b20iPjxiIGlkPSJzaWRlQnVzaW5lc3MiPk5BUyBHcm9jZXJ5IFN0b3JlPC9iPjxicj5Mb2NhbCBidXNpbmVzcyB3b3Jrc3BhY2U8YnI+PHNwYW4gc3R5bGU9ImNvbG9yOiM2ZjkxYTUiPlByb3RvdHlwZSDCtyBEZW1vIEFJIG1vZGU8L3NwYW4+PC9kaXY+CjwvYXNpZGU+CjxtYWluIGNsYXNzPSJtYWluIj4KPGhlYWRlciBjbGFzcz0idG9wYmFyIj48ZGl2IHN0eWxlPSJkaXNwbGF5OmZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2dhcDoxMnB4Ij48YnV0dG9uIGNsYXNzPSJidG4gbGlnaHQgbW9iaWxlbWVudSIgb25jbGljaz0idG9nZ2xlTWVudSgpIj7imLA8L2J1dHRvbj48ZGl2IGNsYXNzPSJjcnVtYiI+V29ya3NwYWNlJm5ic3A7IC8gJm5ic3A7PGIgaWQ9ImNydW1iIj5PdmVydmlldzwvYj48L2Rpdj48L2Rpdj48ZGl2IGNsYXNzPSJ0b3ByaWdodCI+PHNwYW4gY2xhc3M9InN0YXR1cyI+4pePIERlbW8gbW9kZSBhY3RpdmU8L3NwYW4+PGRpdiBjbGFzcz0iYXZhdGFyIj5OPC9kaXY+PC9kaXY+PC9oZWFkZXI+CjxkaXYgY2xhc3M9ImNvbnRlbnQiPgo8c2VjdGlvbiBjbGFzcz0icGFnZSBhY3RpdmUiIGlkPSJwYWdlLWRhc2hib2FyZCI+CiA8ZGl2IGNsYXNzPSJoZWFkaW5nIj48ZGl2PjxkaXYgY2xhc3M9ImV5ZWJyb3ciPllvdXIgbWFya2V0aW5nIGNvbW1hbmQgY2VudHJlPC9kaXY+PGgxPkdvb2QgbW9ybmluZywgTkFTIPCfkYs8L2gxPjxwPlBsYW4gc21hcnRlciBwcm9tb3Rpb25zLCByZWFjaCB0aGUgcmlnaHQgc2hvcHBlcnMgYW5kIGdyb3cgeW91ciBsb2NhbCBidXNpbmVzcy48L3A+PC9kaXY+PGJ1dHRvbiBjbGFzcz0iYnRuIHByaW1hcnkiIG9uY2xpY2s9ImdvKCdjb250ZW50JykiPuKcpiBDcmVhdGUgbWFya2V0aW5nIGNvbnRlbnQ8L2J1dHRvbj48L2Rpdj4KIDxkaXYgY2xhc3M9ImdyaWQgc3RhdHMiPgogIDxkaXYgY2xhc3M9ImNhcmQgc3RhdCI+PGRpdiBjbGFzcz0ic3RhdGhlYWQiPkNhbXBhaWducyBjcmVhdGVkIDxzcGFuIGNsYXNzPSJzdGF0aWNvbiI+4peJPC9zcGFuPjwvZGl2PjxkaXYgY2xhc3M9InN0YXR2YWx1ZSIgaWQ9InN0YXRDYW1wYWlnbnMiPjM8L2Rpdj48ZGl2IGNsYXNzPSJzdGF0Zm9vdCI+PHNwYW4gY2xhc3M9InBvc2l0aXZlIj4rMTwvc3Bhbj4gdGhpcyBtb250aDwvZGl2PjwvZGl2PgogIDxkaXYgY2xhc3M9ImNhcmQgc3RhdCI+PGRpdiBjbGFzcz0ic3RhdGhlYWQiPkVzdGltYXRlZCByZWFjaCA8c3BhbiBjbGFzcz0ic3RhdGljb24iPuKXjjwvc3Bhbj48L2Rpdj48ZGl2IGNsYXNzPSJzdGF0dmFsdWUiIGlkPSJzdGF0UmVhY2giPjIsNDUwPC9kaXY+PGRpdiBjbGFzcz0ic3RhdGZvb3QiPkFjcm9zcyB5b3VyIGRlbW8gY2FtcGFpZ25zPC9kaXY+PC9kaXY+CiAgPGRpdiBjbGFzcz0iY2FyZCBzdGF0Ij48ZGl2IGNsYXNzPSJzdGF0aGVhZCI+RW5nYWdlbWVudCByYXRlIDxzcGFuIGNsYXNzPSJzdGF0aWNvbiI+4oaXPC9zcGFuPjwvZGl2PjxkaXYgY2xhc3M9InN0YXR2YWx1ZSIgaWQ9InN0YXRFbmdhZ2UiPjUuOCU8L2Rpdj48ZGl2IGNsYXNzPSJzdGF0Zm9vdCI+U2FtcGxlIHByb3RvdHlwZSBtZXRyaWM8L2Rpdj48L2Rpdj4KICA8ZGl2IGNsYXNzPSJjYXJkIHN0YXQiPjxkaXYgY2xhc3M9InN0YXRoZWFkIj5BY3RpdmUgb2ZmZXJzIDxzcGFuIGNsYXNzPSJzdGF0aWNvbiI+77yFPC9zcGFuPjwvZGl2PjxkaXYgY2xhc3M9InN0YXR2YWx1ZSIgaWQ9InN0YXRPZmZlcnMiPjI8L2Rpdj48ZGl2IGNsYXNzPSJzdGF0Zm9vdCI+UmVhZHkgdG8gcHJvbW90ZTwvZGl2PjwvZGl2PgogPC9kaXY+CiA8ZGl2IGNsYXNzPSJncmlkIHR3byI+CiAgPGRpdiBjbGFzcz0iY2FyZCI+PGRpdiBjbGFzcz0iY2FyZHRpdGxlIj48aDM+Q2FtcGFpZ24gcGVyZm9ybWFuY2Ugc25hcHNob3Q8L2gzPjxzbWFsbD5JbGx1c3RyYXRpdmUgZGVtbyBkYXRhPC9zbWFsbD48L2Rpdj48ZGl2IGNsYXNzPSJjaGFydCIgaWQ9Im92ZXJ2aWV3Q2hhcnQiPjwvZGl2PjxkaXYgY2xhc3M9Imluc2lnaHQiPjxkaXYgY2xhc3M9ImJ1bGIiPuKcpjwvZGl2PjxkaXY+PGI+TWFya2V0aW5nIGluc2lnaHQ8L2I+PHA+V2Vla2VuZCBncm9jZXJ5IGJ1bmRsZXMgYXJlIGEgdXNlZnVsIGNhbXBhaWduIHRvIHRlc3QuIFByb21vdGUgZnJlc2ggcHJvZHVjZSBhbmQgZmFtaWx5IGVzc2VudGlhbHMgdG9nZXRoZXIsIHRoZW4gY29tcGFyZSBlbmdhZ2VtZW50IHdpdGggeW91ciB1c3VhbCBwb3N0cy48L3A+PC9kaXY+PC9kaXY+PC9kaXY+CiAgPGRpdiBjbGFzcz0iY2FyZCI+PGRpdiBjbGFzcz0iY2FyZHRpdGxlIj48aDM+QXVkaWVuY2Ugb3ZlcnZpZXc8L2gzPjxzbWFsbD5TdWdnZXN0ZWQgY3VzdG9tZXIgZ3JvdXBzPC9zbWFsbD48L2Rpdj48ZGl2IGNsYXNzPSJiYXJsaXN0Ij48ZGl2IGNsYXNzPSJiYXJyb3ciPjxzcGFuPkZhbWlsaWVzPC9zcGFuPjxkaXYgY2xhc3M9ImJhcnRyYWNrIj48ZGl2IGNsYXNzPSJiYXJmaWxsIiBzdHlsZT0id2lkdGg6ODIlIj48L2Rpdj48L2Rpdj48Yj40MCU8L2I+PC9kaXY+PGRpdiBjbGFzcz0iYmFycm93Ij48c3Bhbj5Xb3JraW5nIHByb3M8L3NwYW4+PGRpdiBjbGFzcz0iYmFydHJhY2siPjxkaXYgY2xhc3M9ImJhcmZpbGwiIHN0eWxlPSJ3aWR0aDo2MiUiPjwvZGl2PjwvZGl2PjxiPjMwJTwvYj48L2Rpdj48ZGl2IGNsYXNzPSJiYXJyb3ciPjxzcGFuPlN0dWRlbnRzPC9zcGFuPjxkaXYgY2xhc3M9ImJhcnRyYWNrIj48ZGl2IGNsYXNzPSJiYXJmaWxsIiBzdHlsZT0id2lkdGg6NDIlIj48L2Rpdj48L2Rpdj48Yj4yMCU8L2I+PC9kaXY+PGRpdiBjbGFzcz0iYmFycm93Ij48c3Bhbj5PdGhlcjwvc3Bhbj48ZGl2IGNsYXNzPSJiYXJ0cmFjayI+PGRpdiBjbGFzcz0iYmFyZmlsbCIgc3R5bGU9IndpZHRoOjIwJSI+PC9kaXY+PC9kaXY+PGI+MTAlPC9iPjwvZGl2PjwvZGl2PjxkaXYgY2xhc3M9ImZvb3RlcmhpbnQiPkF1ZGllbmNlIG1peCBpcyBhIHN0YXJ0aW5nIGh5cG90aGVzaXMuIFJlcGxhY2UgaXQgd2l0aCB5b3VyIGFjdHVhbCBjdXN0b21lciBkYXRhLjwvZGl2PjwvZGl2PgogPC9kaXY+CiA8ZGl2IGNsYXNzPSJncmlkIHF1aWNrZ3JpZCI+CiAgPGJ1dHRvbiBjbGFzcz0icXVpY2siIG9uY2xpY2s9ImdvKCdwcm9maWxlJykiPjxzcGFuIGNsYXNzPSJxaWNvbiI+4pajPC9zcGFuPjxiPkNvbXBsZXRlIGJ1c2luZXNzIHByb2ZpbGU8L2I+PHNtYWxsPlNldCB5b3VyIHN0b3JlIGRldGFpbHMgYW5kIGF1ZGllbmNlPC9zbWFsbD48L2J1dHRvbj4KICA8YnV0dG9uIGNsYXNzPSJxdWljayIgb25jbGljaz0iZ28oJ2NhbXBhaWducycpIj48c3BhbiBjbGFzcz0icWljb24iPuKXiTwvc3Bhbj48Yj5QbGFuIGEgY2FtcGFpZ248L2I+PHNtYWxsPkJ1aWxkIGEgcHJvbW90aW9uIGluIGEgZmV3IHN0ZXBzPC9zbWFsbD48L2J1dHRvbj4KICA8YnV0dG9uIGNsYXNzPSJxdWljayIgb25jbGljaz0iZ28oJ2ltcHJvdmUnKSI+PHNwYW4gY2xhc3M9InFpY29uIj7ihpc8L3NwYW4+PGI+SW1wcm92ZSByZXN1bHRzPC9iPjxzbWFsbD5HZXQgcHJhY3RpY2FsIG5leHQtc3RlcCBzdWdnZXN0aW9uczwvc21hbGw+PC9idXR0b24+CiA8L2Rpdj4KIDxkaXYgY2xhc3M9ImZvb3RlcmhpbnQiPk5vdGU6IFRoZSBmaWd1cmVzIGFuZCBjYW1wYWlnbiByZXN1bHRzIGluIHRoaXMgcHJvdG90eXBlIGFyZSBzYW1wbGUgZGF0YSwgbm90IGxpdmUgc29jaWFsLW1lZGlhIG9yIHNhbGVzIGludGVncmF0aW9ucy48L2Rpdj4KPC9zZWN0aW9uPgoKPHNlY3Rpb24gY2xhc3M9InBhZ2UiIGlkPSJwYWdlLXByb2ZpbGUiPgogPGRpdiBjbGFzcz0iaGVhZGluZyI+PGRpdj48ZGl2IGNsYXNzPSJleWVicm93Ij5TZXQgdXAgeW91ciB3b3Jrc3BhY2U8L2Rpdj48aDE+QnVzaW5lc3MgUHJvZmlsZTwvaDE+PHA+VGVsbCBNYXJrZXRNYXRlIGFib3V0IHlvdXIgYnVzaW5lc3Mgc28gY2FtcGFpZ24gaWRlYXMgbWF0Y2ggeW91ciBwcm9kdWN0cyBhbmQgY3VzdG9tZXJzLjwvcD48L2Rpdj48c3BhbiBjbGFzcz0icGlsbCI+U3RlcCAxIMK3IEJ1c2luZXNzIHNldHVwPC9zcGFuPjwvZGl2PgogPGRpdiBjbGFzcz0iY2FyZCI+PGRpdiBjbGFzcz0iY2FyZHRpdGxlIj48aDM+QnVzaW5lc3MgaW5mb3JtYXRpb248L2gzPjxzbWFsbD5TYXZlZCBpbiB0aGlzIGJyb3dzZXI8L3NtYWxsPjwvZGl2PgogPGRpdiBjbGFzcz0iZm9ybWdyaWQiPgogIDxkaXYgY2xhc3M9ImZpZWxkIj48bGFiZWw+QnVzaW5lc3MgLyBzdG9yZSBuYW1lPC9sYWJlbD48aW5wdXQgaWQ9ImJ1c2luZXNzTmFtZSIgdmFsdWU9Ik5BUyI+PC9kaXY+CiAgPGRpdiBjbGFzcz0iZmllbGQiPjxsYWJlbD5CdXNpbmVzcyB0eXBlPC9sYWJlbD48c2VsZWN0IGlkPSJidXNpbmVzc1R5cGUiPjxvcHRpb24+R3JvY2VyeSBzdG9yZTwvb3B0aW9uPjxvcHRpb24+U3VwZXJtYXJrZXQ8L29wdGlvbj48b3B0aW9uPkNvbnZlbmllbmNlIHN0b3JlPC9vcHRpb24+PG9wdGlvbj5DYWbDqSAvIFJlc3RhdXJhbnQ8L29wdGlvbj48b3B0aW9uPk90aGVyIHJldGFpbDwvb3B0aW9uPjwvc2VsZWN0PjwvZGl2PgogIDxkaXYgY2xhc3M9ImZpZWxkIj48bGFiZWw+QnVzaW5lc3MgbG9jYXRpb248L2xhYmVsPjxpbnB1dCBpZD0iYnVzaW5lc3NMb2NhdGlvbiIgdmFsdWU9IkxvY2FsIG5laWdoYm91cmhvb2QsIEh5ZGVyYWJhZCI+PC9kaXY+CiAgPGRpdiBjbGFzcz0iZmllbGQiPjxsYWJlbD5DdXJyZW5jeTwvbGFiZWw+PHNlbGVjdCBpZD0iY3VycmVuY3kiPjxvcHRpb24gdmFsdWU9IklOUiI+SU5SIOKAlCBJbmRpYW4gUnVwZWUgKOKCuSk8L29wdGlvbj48b3B0aW9uIHZhbHVlPSJVU0QiPlVTRCDigJQgVVMgRG9sbGFyICgkKTwvb3B0aW9uPjwvc2VsZWN0PjwvZGl2PgogIDxkaXYgY2xhc3M9ImZpZWxkIj48bGFiZWw+TWFpbiBwcm9kdWN0cyAvIHNlcnZpY2VzPC9sYWJlbD48aW5wdXQgaWQ9ImJ1c2luZXNzUHJvZHVjdHMiIHZhbHVlPSJGcmVzaCB2ZWdldGFibGVzLCBmcnVpdHMsIHJpY2UsIHB1bHNlcywgZGFpcnksIHNuYWNrcyBhbmQgaG91c2Vob2xkIGVzc2VudGlhbHMiPjwvZGl2PgogIDxkaXYgY2xhc3M9ImZpZWxkIj48bGFiZWw+UHJpbWFyeSB0YXJnZXQgYXVkaWVuY2U8L2xhYmVsPjxpbnB1dCBpZD0iYnVzaW5lc3NBdWRpZW5jZSIgdmFsdWU9Ik5lYXJieSBmYW1pbGllcywgd29ya2luZyBwcm9mZXNzaW9uYWxzIGFuZCBzdHVkZW50cyI+PC9kaXY+CiAgPGRpdiBjbGFzcz0iZmllbGQgZnVsbCI+PGxhYmVsPldoYXQgbWFrZXMgeW91ciBidXNpbmVzcyBzcGVjaWFsPzwvbGFiZWw+PHRleHRhcmVhIGlkPSJidXNpbmVzc1VTUCI+Q29udmVuaWVudCBuZWlnaGJvdXJob29kIGdyb2Nlcnkgc2hvcHBpbmcsIGRhaWx5IGVzc2VudGlhbHMgYW5kIGZyaWVuZGx5IGxvY2FsIHNlcnZpY2UuPC90ZXh0YXJlYT48c3BhbiBjbGFzcz0iaGVscGVyIj5BIHNob3J0IGRlc2NyaXB0aW9uIGhlbHBzIGdlbmVyYXRlIG1vcmUgcmVsZXZhbnQgcHJvbW90aW9uYWwgbWVzc2FnZXMuPC9zcGFuPjwvZGl2PgogIDxkaXYgY2xhc3M9ImZpZWxkIj48bGFiZWw+UHJlZmVycmVkIG1hcmtldGluZyBjaGFubmVsczwvbGFiZWw+PHNlbGVjdCBpZD0iYnVzaW5lc3NDaGFubmVsIj48b3B0aW9uPkluc3RhZ3JhbSArIFdoYXRzQXBwPC9vcHRpb24+PG9wdGlvbj5XaGF0c0FwcDwvb3B0aW9uPjxvcHRpb24+SW5zdGFncmFtICsgRmFjZWJvb2s8L29wdGlvbj48b3B0aW9uPkZhY2Vib29rPC9vcHRpb24+PG9wdGlvbj5Jbi1zdG9yZSBwb3N0ZXJzICsgV2hhdHNBcHA8L29wdGlvbj48L3NlbGVjdD48L2Rpdj4KICA8ZGl2IGNsYXNzPSJmaWVsZCI+PGxhYmVsPlR5cGljYWwgcHJvbW90aW9uIGJ1ZGdldCAo4oK5IC8gbW9udGgpPC9sYWJlbD48aW5wdXQgaWQ9ImJ1c2luZXNzQnVkZ2V0IiB0eXBlPSJudW1iZXIiIG1pbj0iMCIgdmFsdWU9IjMwMDAiPjwvZGl2PgogPC9kaXY+PGRpdiBjbGFzcz0iYWN0aW9ucyI+PGJ1dHRvbiBjbGFzcz0iYnRuIHByaW1hcnkiIG9uY2xpY2s9InNhdmVQcm9maWxlKCkiPlNhdmUgYnVzaW5lc3MgcHJvZmlsZTwvYnV0dG9uPjxidXR0b24gY2xhc3M9ImJ0biBsaWdodCIgb25jbGljaz0ibG9hZFByb2ZpbGUoKSI+UmVzZXQgY2hhbmdlczwvYnV0dG9uPjwvZGl2PjwvZGl2Pgo8L3NlY3Rpb24+Cgo8c2VjdGlvbiBjbGFzcz0icGFnZSIgaWQ9InBhZ2UtY29udGVudCI+CiA8ZGl2IGNsYXNzPSJoZWFkaW5nIj48ZGl2PjxkaXYgY2xhc3M9ImV5ZWJyb3ciPkNyZWF0ZSBwb3N0cyB0aGF0IGNvbm5lY3Q8L2Rpdj48aDE+QUkgQ29udGVudCBTdHVkaW88L2gxPjxwPkdlbmVyYXRlIHJlYWR5LXRvLWVkaXQgY2FwdGlvbnMsIHByb21vdGlvbmFsIG1lc3NhZ2VzIGFuZCBzb2NpYWwgcG9zdCBpZGVhcyBmb3IgeW91ciBzdG9yZS48L3A+PC9kaXY+PHNwYW4gY2xhc3M9InBpbGwiPkRlbW8gQUkgZ2VuZXJhdG9yPC9zcGFuPjwvZGl2PgogPGRpdiBjbGFzcz0ibm90aWNlIj5UaGlzIHByb3RvdHlwZSB1c2VzIGEgYnVpbHQtaW4gdGVtcGxhdGUtYmFzZWQgZ2VuZXJhdG9yIHRvIGRlbW9uc3RyYXRlIHRoZSBBSSB3b3JrZmxvdy4gQ29ubmVjdCBhbiBhcHByb3ZlZCBBSSBBUEkgb24gYSBzZWN1cmUgYmFja2VuZCBmb3IgcmVhbCBBSS1nZW5lcmF0ZWQgY29udGVudC48L2Rpdj4KIDxkaXYgY2xhc3M9ImdyaWQgdHdvIj4KICA8ZGl2IGNsYXNzPSJjYXJkIj48ZGl2IGNsYXNzPSJjYXJkdGl0bGUiPjxoMz5Db250ZW50IGJyaWVmPC9oMz48c21hbGw+RGVzY3JpYmUgd2hhdCB5b3Ugd2FudCB0byBwcm9tb3RlPC9zbWFsbD48L2Rpdj4KICAgPGRpdiBjbGFzcz0iZm9ybWdyaWQiPgogICAgPGRpdiBjbGFzcz0iZmllbGQgZnVsbCI+PGxhYmVsPlByb2R1Y3QgLyBzZXJ2aWNlPC9sYWJlbD48aW5wdXQgaWQ9ImNvbnRlbnRQcm9kdWN0IiBsaXN0PSJuYXNQcm9kdWN0T3B0aW9ucyIgcGxhY2Vob2xkZXI9ImUuZy4gRnJlc2ggbWFuZ29lcywgbW9udGhseSBncm9jZXJ5IGNvbWJvIiB2YWx1ZT0iV2Vla2VuZCBmcmVzaCB2ZWdldGFibGUgY29tYm8iPjxkYXRhbGlzdCBpZD0ibmFzUHJvZHVjdE9wdGlvbnMiPjwvZGF0YWxpc3Q+PC9kaXY+CiAgICA8ZGl2IGNsYXNzPSJmaWVsZCI+PGxhYmVsPlRhcmdldCBhdWRpZW5jZTwvbGFiZWw+PHNlbGVjdCBpZD0iY29udGVudEF1ZGllbmNlIj48b3B0aW9uPk5lYXJieSBmYW1pbGllczwvb3B0aW9uPjxvcHRpb24+V29ya2luZyBwcm9mZXNzaW9uYWxzPC9vcHRpb24+PG9wdGlvbj5Db2xsZWdlIHN0dWRlbnRzPC9vcHRpb24+PG9wdGlvbj5CdWRnZXQtY29uc2Npb3VzIHNob3BwZXJzPC9vcHRpb24+PG9wdGlvbj5BbGwgbG9jYWwgY3VzdG9tZXJzPC9vcHRpb24+PC9zZWxlY3Q+PC9kaXY+CiAgICA8ZGl2IGNsYXNzPSJmaWVsZCI+PGxhYmVsPlBsYXRmb3JtPC9sYWJlbD48c2VsZWN0IGlkPSJjb250ZW50UGxhdGZvcm0iPjxvcHRpb24+SW5zdGFncmFtPC9vcHRpb24+PG9wdGlvbj5XaGF0c0FwcDwvb3B0aW9uPjxvcHRpb24+RmFjZWJvb2s8L29wdGlvbj48b3B0aW9uPkluLXN0b3JlIHBvc3Rlcjwvb3B0aW9uPjwvc2VsZWN0PjwvZGl2PgogICAgPGRpdiBjbGFzcz0iZmllbGQiPjxsYWJlbD5Ub25lPC9sYWJlbD48c2VsZWN0IGlkPSJjb250ZW50VG9uZSI+PG9wdGlvbj5GcmllbmRseSBhbmQgbG9jYWw8L29wdGlvbj48b3B0aW9uPkV4Y2l0aW5nIGFuZCBlbmVyZ2V0aWM8L29wdGlvbj48b3B0aW9uPlByb2Zlc3Npb25hbDwvb3B0aW9uPjxvcHRpb24+U2ltcGxlIGFuZCBpbmZvcm1hdGl2ZTwvb3B0aW9uPjwvc2VsZWN0PjwvZGl2PgogICAgPGRpdiBjbGFzcz0iZmllbGQiPjxsYWJlbD5PZmZlciAvIGNhbGwgdG8gYWN0aW9uPC9sYWJlbD48aW5wdXQgaWQ9ImNvbnRlbnRPZmZlciIgdmFsdWU9IlZpc2l0IE5BUyB0aGlzIHdlZWtlbmQiPjwvZGl2PgogICA8L2Rpdj4KICAgPGRpdiBjbGFzcz0iYWN0aW9ucyI+PGJ1dHRvbiBjbGFzcz0iYnRuIHByaW1hcnkiIG9uY2xpY2s9ImdlbmVyYXRlQ29udGVudCgpIj7inKYgR2VuZXJhdGUgY29udGVudDwvYnV0dG9uPjxidXR0b24gY2xhc3M9ImJ0biBsaWdodCIgb25jbGljaz0iY2xlYXJDb250ZW50KCkiPkNsZWFyPC9idXR0b24+PC9kaXY+CiAgPC9kaXY+CiAgPGRpdiBjbGFzcz0iY2FyZCI+PGRpdiBjbGFzcz0iY2FyZHRpdGxlIj48aDM+WW91ciBnZW5lcmF0ZWQgY29udGVudDwvaDM+PGJ1dHRvbiBjbGFzcz0iYnRuIGxpZ2h0IiBvbmNsaWNrPSJjb3B5T3V0cHV0KCdjb250ZW50T3V0cHV0JykiPkNvcHkgdGV4dDwvYnV0dG9uPjwvZGl2PjxkaXYgY2xhc3M9Im91dHB1dCBlbXB0eSIgaWQ9ImNvbnRlbnRPdXRwdXQiPllvdXIgY2FwdGlvbiBhbmQgcHJvbW90aW9uYWwgbWVzc2FnZSB3aWxsIGFwcGVhciBoZXJlLjwvZGl2PjxkaXYgY2xhc3M9ImFjdGlvbnMiPjxidXR0b24gY2xhc3M9ImJ0biBzZWNvbmRhcnkiIG9uY2xpY2s9InNhdmVDb250ZW50KCkiPlNhdmUgdG8gY29udGVudCBpZGVhczwvYnV0dG9uPjwvZGl2PjwvZGl2PgogPC9kaXY+CiA8ZGl2IGNsYXNzPSJjYXJkIiBzdHlsZT0ibWFyZ2luLXRvcDoxNnB4Ij48ZGl2IGNsYXNzPSJjYXJkdGl0bGUiPjxoMz5TYXZlZCBjb250ZW50IGlkZWFzPC9oMz48c21hbGwgaWQ9InNhdmVkQ29udGVudENvdW50Ij4wIHNhdmVkPC9zbWFsbD48L2Rpdj48ZGl2IGlkPSJzYXZlZENvbnRlbnRMaXN0IiBjbGFzcz0iZW1wdHloaW50Ij5HZW5lcmF0ZWQgY29udGVudCB5b3Ugc2F2ZSB3aWxsIGFwcGVhciBoZXJlLjwvZGl2PjwvZGl2Pgo8L3NlY3Rpb24+Cgo8c2VjdGlvbiBjbGFzcz0icGFnZSIgaWQ9InBhZ2UtY2FtcGFpZ25zIj4KIDxkaXYgY2xhc3M9ImhlYWRpbmciPjxkaXY+PGRpdiBjbGFzcz0iZXllYnJvdyI+RnJvbSBpZGVhIHRvIHByb21vdGlvbjwvZGl2PjxoMT5DYW1wYWlnbiBQbGFubmVyPC9oMT48cD5DcmVhdGUgYSBzaW1wbGUgY2FtcGFpZ24gd2l0aCBhIGNsZWFyIGF1ZGllbmNlLCBvZmZlciwgY2hhbm5lbCBhbmQgZ29hbC48L3A+PC9kaXY+PGJ1dHRvbiBjbGFzcz0iYnRuIHByaW1hcnkiIG9uY2xpY2s9ImRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdjYW1wYWlnbk5hbWUnKS5mb2N1cygpIj7vvIsgTmV3IGNhbXBhaWduPC9idXR0b24+PC9kaXY+CiA8ZGl2IGNsYXNzPSJncmlkIHR3byI+CiAgPGRpdiBjbGFzcz0iY2FyZCI+PGRpdiBjbGFzcz0iY2FyZHRpdGxlIj48aDM+QnVpbGQgYSBjYW1wYWlnbjwvaDM+PHNtYWxsPkNhbXBhaWduIGRldGFpbHM8L3NtYWxsPjwvZGl2PgogICA8ZGl2IGNsYXNzPSJmb3JtZ3JpZCI+CiAgICA8ZGl2IGNsYXNzPSJmaWVsZCBmdWxsIj48bGFiZWw+Q2FtcGFpZ24gbmFtZTwvbGFiZWw+PGlucHV0IGlkPSJjYW1wYWlnbk5hbWUiIHBsYWNlaG9sZGVyPSJlLmcuIE5BUyBXZWVrZW5kIFNhdmluZ3MiPjwvZGl2PgogICAgPGRpdiBjbGFzcz0iZmllbGQiPjxsYWJlbD5Qcm9tb3RlZCBwcm9kdWN0PC9sYWJlbD48aW5wdXQgaWQ9ImNhbXBhaWduUHJvZHVjdCIgbGlzdD0ibmFzQ2FtcGFpZ25Qcm9kdWN0T3B0aW9ucyIgcGxhY2Vob2xkZXI9ImUuZy4gRmFtaWx5IGdyb2NlcnkgYnVuZGxlIj48ZGF0YWxpc3QgaWQ9Im5hc0NhbXBhaWduUHJvZHVjdE9wdGlvbnMiPjwvZGF0YWxpc3Q+PC9kaXY+CiAgICA8ZGl2IGNsYXNzPSJmaWVsZCI+PGxhYmVsPlRhcmdldCBhdWRpZW5jZTwvbGFiZWw+PHNlbGVjdCBpZD0iY2FtcGFpZ25UYXJnZXQiPjxvcHRpb24+TmVhcmJ5IGZhbWlsaWVzPC9vcHRpb24+PG9wdGlvbj5Xb3JraW5nIHByb2Zlc3Npb25hbHM8L29wdGlvbj48b3B0aW9uPkNvbGxlZ2Ugc3R1ZGVudHM8L29wdGlvbj48b3B0aW9uPkJ1ZGdldC1jb25zY2lvdXMgc2hvcHBlcnM8L29wdGlvbj48b3B0aW9uPkFsbCBsb2NhbCBjdXN0b21lcnM8L29wdGlvbj48L3NlbGVjdD48L2Rpdj4KICAgIDxkaXYgY2xhc3M9ImZpZWxkIj48bGFiZWw+TWFya2V0aW5nIGNoYW5uZWw8L2xhYmVsPjxzZWxlY3QgaWQ9ImNhbXBhaWduQ2hhbm5lbCI+PG9wdGlvbj5XaGF0c0FwcDwvb3B0aW9uPjxvcHRpb24+SW5zdGFncmFtPC9vcHRpb24+PG9wdGlvbj5GYWNlYm9vazwvb3B0aW9uPjxvcHRpb24+SW4tc3RvcmUgcHJvbW90aW9uPC9vcHRpb24+PG9wdGlvbj5XaGF0c0FwcCArIEluc3RhZ3JhbTwvb3B0aW9uPjwvc2VsZWN0PjwvZGl2PgogICAgPGRpdiBjbGFzcz0iZmllbGQiPjxsYWJlbD5DYW1wYWlnbiBnb2FsPC9sYWJlbD48c2VsZWN0IGlkPSJjYW1wYWlnbkdvYWwiPjxvcHRpb24+SW5jcmVhc2Ugc3RvcmUgdmlzaXRzPC9vcHRpb24+PG9wdGlvbj5Qcm9tb3RlIGEgbmV3IHByb2R1Y3Q8L29wdGlvbj48b3B0aW9uPkluY3JlYXNlIHJlcGVhdCBwdXJjaGFzZXM8L29wdGlvbj48b3B0aW9uPkNsZWFyIHNsb3ctbW92aW5nIHN0b2NrPC9vcHRpb24+PG9wdGlvbj5CdWlsZCBicmFuZCBhd2FyZW5lc3M8L29wdGlvbj48L3NlbGVjdD48L2Rpdj4KICAgIDxkaXYgY2xhc3M9ImZpZWxkIj48bGFiZWw+U3RhcnQgZGF0ZTwvbGFiZWw+PGlucHV0IGlkPSJjYW1wYWlnblN0YXJ0IiB0eXBlPSJkYXRlIj48L2Rpdj4KICAgIDxkaXYgY2xhc3M9ImZpZWxkIj48bGFiZWw+RW5kIGRhdGU8L2xhYmVsPjxpbnB1dCBpZD0iY2FtcGFpZ25FbmQiIHR5cGU9ImRhdGUiPjwvZGl2PgogICAgPGRpdiBjbGFzcz0iZmllbGQiPjxsYWJlbD5CdWRnZXQgKOKCuSk8L2xhYmVsPjxpbnB1dCBpZD0iY2FtcGFpZ25CdWRnZXQiIHR5cGU9Im51bWJlciIgbWluPSIwIiB2YWx1ZT0iNTAwIj48L2Rpdj4KICAgIDxkaXYgY2xhc3M9ImZpZWxkIj48bGFiZWw+T2ZmZXIgLyBkaXNjb3VudDwvbGFiZWw+PGlucHV0IGlkPSJjYW1wYWlnbkRpc2NvdW50IiBwbGFjZWhvbGRlcj0iZS5nLiAxMCUgb2ZmIG9yIGZyZWUgZGVsaXZlcnkiPjwvZGl2PgogICA8L2Rpdj48ZGl2IGNsYXNzPSJhY3Rpb25zIj48YnV0dG9uIGNsYXNzPSJidG4gcHJpbWFyeSIgb25jbGljaz0iY3JlYXRlQ2FtcGFpZ24oKSI+U2F2ZSBjYW1wYWlnbjwvYnV0dG9uPjxidXR0b24gY2xhc3M9ImJ0biBsaWdodCIgb25jbGljaz0ic3VnZ2VzdENhbXBhaWduKCkiPlN1Z2dlc3QgY2FtcGFpZ24gaWRlYTwvYnV0dG9uPjwvZGl2PgogIDwvZGl2PgogIDxkaXYgY2xhc3M9ImNhcmQiPjxkaXYgY2xhc3M9ImNhcmR0aXRsZSI+PGgzPkNhbXBhaWduIGlkZWEgYXNzaXN0YW50PC9oMz48c21hbGw+QmFzZWQgb24geW91ciBidXNpbmVzcyB0eXBlPC9zbWFsbD48L2Rpdj48ZGl2IGNsYXNzPSJvdXRwdXQiIGlkPSJjYW1wYWlnbklkZWEiPlRyeSBhIOKAnFdlZWtlbmQgRmFtaWx5IEJhc2tldOKAnSBjYW1wYWlnbjogYnVuZGxlIGV2ZXJ5ZGF5IHZlZ2V0YWJsZXMsIGZydWl0cyBhbmQgcGFudHJ5IHN0YXBsZXMuIFNoYXJlIGEgV2hhdHNBcHAgb2ZmZXIgb24gRnJpZGF5IGV2ZW5pbmcgYW5kIHJlbWluZCBjdXN0b21lcnMgb24gU2F0dXJkYXkgbW9ybmluZy4gVHJhY2sgZW5xdWlyaWVzIGFuZCBzdG9yZSB2aXNpdHMuPC9kaXY+PGRpdiBjbGFzcz0iaW5zaWdodCI+PGRpdiBjbGFzcz0iYnVsYiI+4pymPC9kaXY+PGRpdj48Yj5DYW1wYWlnbiB0aXA8L2I+PHA+S2VlcCBvbmUgcHJpbWFyeSBnb2FsIGZvciBlYWNoIGNhbXBhaWduLiBVc2UgYSB1bmlxdWUgb2ZmZXIgY29kZSBvciBhc2sgY3VzdG9tZXJzIGhvdyB0aGV5IGhlYXJkIGFib3V0IHRoZSBwcm9tb3Rpb24gdG8gZXN0aW1hdGUgcmVzdWx0cy48L3A+PC9kaXY+PC9kaXY+PC9kaXY+CiA8L2Rpdj4KIDxkaXYgY2xhc3M9ImNhcmQiIHN0eWxlPSJtYXJnaW4tdG9wOjE2cHgiPjxkaXYgY2xhc3M9ImNhcmR0aXRsZSI+PGgzPllvdXIgY2FtcGFpZ25zPC9oMz48c21hbGwgaWQ9ImNhbXBhaWduQ291bnQiPjAgY2FtcGFpZ25zPC9zbWFsbD48L2Rpdj48ZGl2IGNsYXNzPSJ0YWJsZXdyYXAiPjx0YWJsZT48dGhlYWQ+PHRyPjx0aD5DQU1QQUlHTjwvdGg+PHRoPkFVRElFTkNFPC90aD48dGg+Q0hBTk5FTDwvdGg+PHRoPkJVREdFVDwvdGg+PHRoPlNUQVRVUzwvdGg+PHRoPkFDVElPTjwvdGg+PC90cj48L3RoZWFkPjx0Ym9keSBpZD0iY2FtcGFpZ25Sb3dzIj48L3Rib2R5PjwvdGFibGU+PC9kaXY+PC9kaXY+Cjwvc2VjdGlvbj4KCjxzZWN0aW9uIGNsYXNzPSJwYWdlIiBpZD0icGFnZS1zZWdtZW50cyI+CiA8ZGl2IGNsYXNzPSJoZWFkaW5nIj48ZGl2PjxkaXYgY2xhc3M9ImV5ZWJyb3ciPktub3cgd2hvIHlvdSBhcmUgdGFsa2luZyB0bzwvZGl2PjxoMT5DdXN0b21lciBTZWdtZW50czwvaDE+PHA+SWRlbnRpZnkgcG90ZW50aWFsIGN1c3RvbWVyIGdyb3VwcyBhbmQgdGFpbG9yIG1lc3NhZ2VzIHRvIHRoZWlyIG5lZWRzLjwvcD48L2Rpdj48c3BhbiBjbGFzcz0icGlsbCI+QXVkaWVuY2Ugc3VnZ2VzdGlvbnM8L3NwYW4+PC9kaXY+CiA8ZGl2IGNsYXNzPSJub3RpY2UiPlRoZXNlIGFyZSBzdWdnZXN0ZWQgYXVkaWVuY2UgcGVyc29uYXMgZm9yIGEgbmVpZ2hib3VyaG9vZCBncm9jZXJ5IHN0b3JlLCBub3QgdmVyaWZpZWQgY3VzdG9tZXIgcmVjb3Jkcy4gVmFsaWRhdGUgdGhlbSB3aXRoIGN1c3RvbWVyIGZlZWRiYWNrIGFuZCBwdXJjaGFzZSBkYXRhLjwvZGl2PgogPGRpdiBjbGFzcz0iZ3JpZCB0aHJlZSI+CiAgPGRpdiBjbGFzcz0iY2FyZCBzZWdtZW50Ij48c3BhbiBjbGFzcz0icGlsbCI+SGlnaCBwb3RlbnRpYWw8L3NwYW4+PGg0IHN0eWxlPSJtYXJnaW4tdG9wOjEzcHgiPk5lYXJieSBmYW1pbGllczwvaDQ+PHA+SG91c2Vob2xkcyBidXlpbmcgcmVndWxhciBncm9jZXJpZXMsIGZyZXNoIHByb2R1Y2UgYW5kIG1vbnRobHkgZXNzZW50aWFscy48L3A+PHN0cm9uZz40MCU8L3N0cm9uZz48c21hbGw+SWxsdXN0cmF0aXZlIGF1ZGllbmNlIHNoYXJlPC9zbWFsbD48ZGl2IGNsYXNzPSJwcm9ncmVzcyI+PGkgc3R5bGU9IndpZHRoOjQwJSI+PC9pPjwvZGl2PjxwIHN0eWxlPSJtYXJnaW4tdG9wOjEycHgiPjxiPk1lc3NhZ2U6PC9iPiBGYW1pbHkgc2F2ZXIgcGFja3MsIG1vbnRobHkgZXNzZW50aWFscyBhbmQgZnJlc2huZXNzLjwvcD48L2Rpdj4KICA8ZGl2IGNsYXNzPSJjYXJkIHNlZ21lbnQiPjxzcGFuIGNsYXNzPSJwaWxsIj5Db252ZW5pZW5jZS1sZWQ8L3NwYW4+PGg0IHN0eWxlPSJtYXJnaW4tdG9wOjEzcHgiPldvcmtpbmcgcHJvZmVzc2lvbmFsczwvaDQ+PHA+QnVzeSBsb2NhbCByZXNpZGVudHMgd2hvIHZhbHVlIHF1aWNrIHNob3BwaW5nIGFuZCBjb252ZW5pZW50IGVzc2VudGlhbHMuPC9wPjxzdHJvbmc+MzAlPC9zdHJvbmc+PHNtYWxsPklsbHVzdHJhdGl2ZSBhdWRpZW5jZSBzaGFyZTwvc21hbGw+PGRpdiBjbGFzcz0icHJvZ3Jlc3MiPjxpIHN0eWxlPSJ3aWR0aDozMCUiPjwvaT48L2Rpdj48cCBzdHlsZT0ibWFyZ2luLXRvcDoxMnB4Ij48Yj5NZXNzYWdlOjwvYj4gUXVpY2stcGljayBidW5kbGVzIGFuZCBlYXN5IFdoYXRzQXBwIG9yZGVyaW5nLjwvcD48L2Rpdj4KICA8ZGl2IGNsYXNzPSJjYXJkIHNlZ21lbnQiPjxzcGFuIGNsYXNzPSJwaWxsIj5WYWx1ZS1sZWQ8L3NwYW4+PGg0IHN0eWxlPSJtYXJnaW4tdG9wOjEzcHgiPkNvbGxlZ2Ugc3R1ZGVudHM8L2g0PjxwPlN0dWRlbnRzIGxvb2tpbmcgZm9yIGFmZm9yZGFibGUgc25hY2tzLCBiZXZlcmFnZXMgYW5kIHNtYWxsIHBhY2tzLjwvcD48c3Ryb25nPjIwJTwvc3Ryb25nPjxzbWFsbD5JbGx1c3RyYXRpdmUgYXVkaWVuY2Ugc2hhcmU8L3NtYWxsPjxkaXYgY2xhc3M9InByb2dyZXNzIj48aSBzdHlsZT0id2lkdGg6MjAlIj48L2k+PC9kaXY+PHAgc3R5bGU9Im1hcmdpbi10b3A6MTJweCI+PGI+TWVzc2FnZTo8L2I+IFN0dWRlbnQgY29tYm9zLCBzbmFjayBkZWFscyBhbmQgYnVkZ2V0IHBpY2tzLjwvcD48L2Rpdj4KICA8ZGl2IGNsYXNzPSJjYXJkIHNlZ21lbnQiPjxzcGFuIGNsYXNzPSJwaWxsIj5TZWFzb25hbDwvc3Bhbj48aDQgc3R5bGU9Im1hcmdpbi10b3A6MTNweCI+RmVzdGl2YWwgc2hvcHBlcnM8L2g0PjxwPkN1c3RvbWVycyB3aG8gbWF5IG5lZWQgaW5ncmVkaWVudHMgYW5kIGhvdXNlaG9sZCBzdXBwbGllcyBkdXJpbmcgZmVzdGl2YWxzLjwvcD48c3Ryb25nPjEwJTwvc3Ryb25nPjxzbWFsbD5JbGx1c3RyYXRpdmUgYXVkaWVuY2Ugc2hhcmU8L3NtYWxsPjxkaXYgY2xhc3M9InByb2dyZXNzIj48aSBzdHlsZT0id2lkdGg6MTAlIj48L2k+PC9kaXY+PHAgc3R5bGU9Im1hcmdpbi10b3A6MTJweCI+PGI+TWVzc2FnZTo8L2I+IEZlc3RpdmFsIGluZ3JlZGllbnQga2l0cyBhbmQgbGltaXRlZC10aW1lIGJ1bmRsZXMuPC9wPjwvZGl2PgogPC9kaXY+CiA8ZGl2IGNsYXNzPSJjYXJkIiBzdHlsZT0ibWFyZ2luLXRvcDoxNnB4Ij48ZGl2IGNsYXNzPSJjYXJkdGl0bGUiPjxoMz5TZWdtZW50LXRvLWNhbXBhaWduIHN1Z2dlc3Rpb25zPC9oMz48c21hbGw+UmVjb21tZW5kZWQgc3RhcnRpbmcgcG9pbnRzPC9zbWFsbD48L2Rpdj48ZGl2IGNsYXNzPSJ0YWJsZXdyYXAiPjx0YWJsZT48dGhlYWQ+PHRyPjx0aD5DVVNUT01FUiBHUk9VUDwvdGg+PHRoPlBST0RVQ1QgRk9DVVM8L3RoPjx0aD5DSEFOTkVMPC90aD48dGg+Q0FNUEFJR04gSURFQTwvdGg+PC90cj48L3RoZWFkPjx0Ym9keT48dHI+PHRkPjxiPk5lYXJieSBmYW1pbGllczwvYj48L3RkPjx0ZD5Nb250aGx5IGVzc2VudGlhbHM8L3RkPjx0ZD5XaGF0c0FwcDwvdGQ+PHRkPkZhbWlseSBiYXNrZXQgc2F2aW5nczwvdGQ+PC90cj48dHI+PHRkPjxiPldvcmtpbmcgcHJvZmVzc2lvbmFsczwvYj48L3RkPjx0ZD5SZWFkeS10by11c2UgZXNzZW50aWFsczwvdGQ+PHRkPkluc3RhZ3JhbTwvdGQ+PHRkPlF1aWNrIHdlZWtkYXkgcGlja3M8L3RkPjwvdHI+PHRyPjx0ZD48Yj5Db2xsZWdlIHN0dWRlbnRzPC9iPjwvdGQ+PHRkPlNuYWNrcyBhbmQgYmV2ZXJhZ2VzPC90ZD48dGQ+SW5zdGFncmFtPC90ZD48dGQ+U3R1ZGVudCBzbmFjayBjb21ibzwvdGQ+PC90cj48dHI+PHRkPjxiPkZlc3RpdmFsIHNob3BwZXJzPC9iPjwvdGQ+PHRkPkZlc3RpdmFsIGluZ3JlZGllbnRzPC90ZD48dGQ+V2hhdHNBcHAgKyBpbi1zdG9yZTwvdGQ+PHRkPkZlc3RpdmFsLXJlYWR5IGtpdDwvdGQ+PC90cj48L3Rib2R5PjwvdGFibGU+PC9kaXY+PC9kaXY+Cjwvc2VjdGlvbj4KCjxzZWN0aW9uIGNsYXNzPSJwYWdlIiBpZD0icGFnZS1vZmZlcnMiPgogPGRpdiBjbGFzcz0iaGVhZGluZyI+PGRpdj48ZGl2IGNsYXNzPSJleWVicm93Ij5HaXZlIGN1c3RvbWVycyBhIHJlYXNvbiB0byBhY3Q8L2Rpdj48aDE+T2ZmZXJzICYgRGlzY291bnRzPC9oMT48cD5FeHBsb3JlIHByb21vdGlvbmFsIG9mZmVycyB0aGF0IGZpdCB5b3VyIHByb2R1Y3RzLCBhdWRpZW5jZSBhbmQgYnVkZ2V0LjwvcD48L2Rpdj48c3BhbiBjbGFzcz0icGlsbCI+T2ZmZXIgcmVjb21tZW5kYXRpb25zPC9zcGFuPjwvZGl2PgogPGRpdiBjbGFzcz0iZ3JpZCB0aHJlZSI+CiAgPGRpdiBjbGFzcz0iY2FyZCBvZmZlciI+PHNwYW4gY2xhc3M9InRhZyI+QmFza2V0IGJ1aWxkaW5nPC9zcGFuPjxkaXYgY2xhc3M9ImRpc2NvdW50Ij414oCTMTAlIG9mZjwvZGl2PjxoND5GYW1pbHkgQmFza2V0IE9mZmVyPC9oND48cD5PZmZlciBhIHNtYWxsIGRpc2NvdW50IHdoZW4gY3VzdG9tZXJzIHB1cmNoYXNlIGEgc2VsZWN0ZWQgY29tYmluYXRpb24gb2YgbW9udGhseSBlc3NlbnRpYWxzLjwvcD48cD48Yj5CZXN0IGZvcjo8L2I+IE5lYXJieSBmYW1pbGllczwvcD48YnV0dG9uIGNsYXNzPSJidG4gc2Vjb25kYXJ5IiBvbmNsaWNrPSJ1c2VPZmZlcignRmFtaWx5IEJhc2tldCBPZmZlcicsJzXigJMxMCUgb2ZmJykiPlVzZSBpbiBjYW1wYWlnbjwvYnV0dG9uPjwvZGl2PgogIDxkaXYgY2xhc3M9ImNhcmQgb2ZmZXIiPjxzcGFuIGNsYXNzPSJ0YWciPlJlcGVhdCB2aXNpdHM8L3NwYW4+PGRpdiBjbGFzcz0iZGlzY291bnQiPkJ1eSA1LCBzYXZlPC9kaXY+PGg0PkxveWFsdHkgU3RhbXAgT2ZmZXI8L2g0PjxwPlJld2FyZCByZXBlYXQgcHVyY2hhc2VzIHdpdGggYSBkaXNjb3VudCBvciBzbWFsbCBmcmVlIGl0ZW0gYWZ0ZXIgYSBzZXQgbnVtYmVyIG9mIHZpc2l0cy48L3A+PHA+PGI+QmVzdCBmb3I6PC9iPiBSZWd1bGFyIGN1c3RvbWVyczwvcD48YnV0dG9uIGNsYXNzPSJidG4gc2Vjb25kYXJ5IiBvbmNsaWNrPSJ1c2VPZmZlcignTG95YWx0eSBTdGFtcCBPZmZlcicsJ0J1eSA1LCBzYXZlJykiPlVzZSBpbiBjYW1wYWlnbjwvYnV0dG9uPjwvZGl2PgogIDxkaXYgY2xhc3M9ImNhcmQgb2ZmZXIiPjxzcGFuIGNsYXNzPSJ0YWcgYW1iZXIiPlNsb3cgc3RvY2s8L3NwYW4+PGRpdiBjbGFzcz0iZGlzY291bnQiPkJ1bmRsZSBkZWFsPC9kaXY+PGg0PlNtYXJ0IENvbWJvIERlYWw8L2g0PjxwPlBhaXIgYSBzbG93ZXItbW92aW5nIGl0ZW0gd2l0aCBhIHBvcHVsYXIgcHJvZHVjdCB3aGlsZSBwcm90ZWN0aW5nIHlvdXIgb3ZlcmFsbCBtYXJnaW4uPC9wPjxwPjxiPkJlc3QgZm9yOjwvYj4gU3RvY2sgcm90YXRpb248L3A+PGJ1dHRvbiBjbGFzcz0iYnRuIHNlY29uZGFyeSIgb25jbGljaz0idXNlT2ZmZXIoJ1NtYXJ0IENvbWJvIERlYWwnLCdCdW5kbGUgZGVhbCcpIj5Vc2UgaW4gY2FtcGFpZ248L2J1dHRvbj48L2Rpdj4KICA8ZGl2IGNsYXNzPSJjYXJkIG9mZmVyIj48c3BhbiBjbGFzcz0idGFnIj5OZXcgY3VzdG9tZXJzPC9zcGFuPjxkaXYgY2xhc3M9ImRpc2NvdW50Ij7igrkgb2ZmPC9kaXY+PGg0PkZpcnN0IFZpc2l0IFJld2FyZDwvaDQ+PHA+R2l2ZSBhIG1vZGVzdCBmaXJzdC1wdXJjaGFzZSBiZW5lZml0IHdpdGggYSBtaW5pbXVtIGJhc2tldCB2YWx1ZS48L3A+PHA+PGI+QmVzdCBmb3I6PC9iPiBOZWFyYnkgbmV3IHNob3BwZXJzPC9wPjxidXR0b24gY2xhc3M9ImJ0biBzZWNvbmRhcnkiIG9uY2xpY2s9InVzZU9mZmVyKCdGaXJzdCBWaXNpdCBSZXdhcmQnLCfigrkgb2ZmJykiPlVzZSBpbiBjYW1wYWlnbjwvYnV0dG9uPjwvZGl2PgogIDxkaXYgY2xhc3M9ImNhcmQgb2ZmZXIiPjxzcGFuIGNsYXNzPSJ0YWciPldlZWtlbmQgdHJhZmZpYzwvc3Bhbj48ZGl2IGNsYXNzPSJkaXNjb3VudCI+V2Vla2VuZCBjb21ibzwvZGl2PjxoND5GcmVzaCBXZWVrZW5kIFBhY2s8L2g0PjxwPkJ1bmRsZSBzZWFzb25hbCB2ZWdldGFibGVzIGFuZCBmcnVpdHMgZm9yIGEgY29udmVuaWVudCB3ZWVrZW5kIHNob3BwaW5nIHRyaXAuPC9wPjxwPjxiPkJlc3QgZm9yOjwvYj4gRmFtaWxpZXMgYW5kIHByb2Zlc3Npb25hbHM8L3A+PGJ1dHRvbiBjbGFzcz0iYnRuIHNlY29uZGFyeSIgb25jbGljaz0idXNlT2ZmZXIoJ0ZyZXNoIFdlZWtlbmQgUGFjaycsJ1dlZWtlbmQgY29tYm8nKSI+VXNlIGluIGNhbXBhaWduPC9idXR0b24+PC9kaXY+CiAgPGRpdiBjbGFzcz0iY2FyZCBvZmZlciI+PHNwYW4gY2xhc3M9InRhZyBhbWJlciI+Q2F1dGlvbjwvc3Bhbj48ZGl2IGNsYXNzPSJkaXNjb3VudCI+RnJlZSBhZGQtb248L2Rpdj48aDQ+VmFsdWUgQWRkLW9uPC9oND48cD5BZGQgYSBsb3ctY29zdCBpdGVtIHRvIHF1YWxpZnlpbmcgYmFza2V0cyBpbnN0ZWFkIG9mIGRpc2NvdW50aW5nIHRoZSBlbnRpcmUgcHVyY2hhc2UuPC9wPjxwPjxiPkJlc3QgZm9yOjwvYj4gUHJvdGVjdGluZyBtYXJnaW5zPC9wPjxidXR0b24gY2xhc3M9ImJ0biBzZWNvbmRhcnkiIG9uY2xpY2s9InVzZU9mZmVyKCdWYWx1ZSBBZGQtb24nLCdGcmVlIGFkZC1vbicpIj5Vc2UgaW4gY2FtcGFpZ248L2J1dHRvbj48L2Rpdj4KIDwvZGl2PgogPGRpdiBjbGFzcz0iaW5zaWdodCI+PGRpdiBjbGFzcz0iYnVsYiI+8J+SoTwvZGl2PjxkaXY+PGI+QmVmb3JlIHB1Ymxpc2hpbmcgYW4gb2ZmZXI8L2I+PHA+Q2hlY2sgcHJvZHVjdCBjb3N0LCBncm9zcyBtYXJnaW4sIHN0b2NrIGF2YWlsYWJpbGl0eSBhbmQgbWluaW11bSBiYXNrZXQgdmFsdWUuIFRoZSBkaXNjb3VudCBleGFtcGxlcyBhcmUgc3VnZ2VzdGlvbnMgb25seTsgY29uZmlybSB0aGF0IGVhY2ggb2ZmZXIgaXMgcHJvZml0YWJsZSBmb3IgTkFTLjwvcD48L2Rpdj48L2Rpdj4KPC9zZWN0aW9uPgoKPHNlY3Rpb24gY2xhc3M9InBhZ2UiIGlkPSJwYWdlLWFuYWx5dGljcyI+CiA8ZGl2IGNsYXNzPSJoZWFkaW5nIj48ZGl2PjxkaXYgY2xhc3M9ImV5ZWJyb3ciPk1lYXN1cmUgd2hhdCBtYXR0ZXJzPC9kaXY+PGgxPk1hcmtldGluZyBBbmFseXRpY3M8L2gxPjxwPlJldmlldyBiYXNpYyBjYW1wYWlnbiBwZXJmb3JtYW5jZSBhbmQgbGVhcm4gd2hpY2ggbWVzc2FnZXMgZGVzZXJ2ZSBhbm90aGVyIHRlc3QuPC9wPjwvZGl2PjxzcGFuIGNsYXNzPSJwaWxsIj5TYW1wbGUgYW5hbHl0aWNzPC9zcGFuPjwvZGl2PgogPGRpdiBjbGFzcz0ibm90aWNlIj5UaGUgZGFzaGJvYXJkIGJlbG93IHVzZXMgaWxsdXN0cmF0aXZlIHNhbXBsZSBtZXRyaWNzLiBJdCBkb2VzIG5vdCBjb25uZWN0IHRvIEluc3RhZ3JhbSwgV2hhdHNBcHAsIEZhY2Vib29rLCBQT1Mgb3IgcGF5bWVudCBzeXN0ZW1zLiBFbnRlciBhY3R1YWwgY2FtcGFpZ24gcmVzdWx0cyB0byBtYWtlIHRoZSBhbmFseXNpcyBtZWFuaW5nZnVsLjwvZGl2PgogPGRpdiBjbGFzcz0iZ3JpZCBzdGF0cyI+CiAgPGRpdiBjbGFzcz0iY2FyZCBzdGF0Ij48ZGl2IGNsYXNzPSJzdGF0aGVhZCI+Q2FtcGFpZ24gcmVhY2ggPHNwYW4gY2xhc3M9InN0YXRpY29uIj7il448L3NwYW4+PC9kaXY+PGRpdiBjbGFzcz0ic3RhdHZhbHVlIiBpZD0iYVJlYWNoIj4yLDQ1MDwvZGl2PjxkaXYgY2xhc3M9InN0YXRmb290Ij5TYW1wbGUgLyBlbnRlcmVkIHJlc3VsdHM8L2Rpdj48L2Rpdj4KICA8ZGl2IGNsYXNzPSJjYXJkIHN0YXQiPjxkaXYgY2xhc3M9InN0YXRoZWFkIj5JbnRlcmFjdGlvbnMgPHNwYW4gY2xhc3M9InN0YXRpY29uIj7imaE8L3NwYW4+PC9kaXY+PGRpdiBjbGFzcz0ic3RhdHZhbHVlIiBpZD0iYUludGVyYWN0aW9ucyI+MTQyPC9kaXY+PGRpdiBjbGFzcz0ic3RhdGZvb3QiPkxpa2VzLCByZXBsaWVzIGFuZCBlbnF1aXJpZXM8L2Rpdj48L2Rpdj4KICA8ZGl2IGNsYXNzPSJjYXJkIHN0YXQiPjxkaXYgY2xhc3M9InN0YXRoZWFkIj5FbmdhZ2VtZW50IHJhdGUgPHNwYW4gY2xhc3M9InN0YXRpY29uIj7ihpc8L3NwYW4+PC9kaXY+PGRpdiBjbGFzcz0ic3RhdHZhbHVlIiBpZD0iYVJhdGUiPjUuOCU8L2Rpdj48ZGl2IGNsYXNzPSJzdGF0Zm9vdCI+SW50ZXJhY3Rpb25zIMO3IHJlYWNoPC9kaXY+PC9kaXY+CiAgPGRpdiBjbGFzcz0iY2FyZCBzdGF0Ij48ZGl2IGNsYXNzPSJzdGF0aGVhZCI+U3BlbmQgPHNwYW4gY2xhc3M9InN0YXRpY29uIj7igrk8L3NwYW4+PC9kaXY+PGRpdiBjbGFzcz0ic3RhdHZhbHVlIiBpZD0iYVNwZW5kIj7igrkxLDIwMDwvZGl2PjxkaXYgY2xhc3M9InN0YXRmb290Ij5DYW1wYWlnbiBzcGVuZCBlbnRlcmVkPC9kaXY+PC9kaXY+CiA8L2Rpdj4KIDxkaXYgY2xhc3M9ImdyaWQgdHdvIj4KICA8ZGl2IGNsYXNzPSJjYXJkIj48ZGl2IGNsYXNzPSJjYXJkdGl0bGUiPjxoMz5XZWVrbHkgZW5nYWdlbWVudCB0cmVuZDwvaDM+PHNtYWxsPklsbHVzdHJhdGl2ZSBzYW1wbGUgZGF0YTwvc21hbGw+PC9kaXY+PGRpdiBjbGFzcz0iY2hhcnQiIGlkPSJhbmFseXRpY3NDaGFydCI+PC9kaXY+PC9kaXY+CiAgPGRpdiBjbGFzcz0iY2FyZCI+PGRpdiBjbGFzcz0iY2FyZHRpdGxlIj48aDM+UmVjb3JkIGNhbXBhaWduIHJlc3VsdHM8L2gzPjxzbWFsbD5FbnRlciB5b3VyIHJlYWwgbnVtYmVyczwvc21hbGw+PC9kaXY+CiAgIDxkaXYgY2xhc3M9ImZvcm1ncmlkIj4KICAgIDxkaXYgY2xhc3M9ImZpZWxkIj48bGFiZWw+Q2FtcGFpZ248L2xhYmVsPjxzZWxlY3QgaWQ9InJlc3VsdENhbXBhaWduIj48b3B0aW9uIHZhbHVlPSIiPlNlbGVjdCBjYW1wYWlnbjwvb3B0aW9uPjwvc2VsZWN0PjwvZGl2PgogICAgPGRpdiBjbGFzcz0iZmllbGQiPjxsYWJlbD5SZWFjaDwvbGFiZWw+PGlucHV0IHR5cGU9Im51bWJlciIgaWQ9InJlc3VsdFJlYWNoIiBtaW49IjAiIHZhbHVlPSI1MDAiPjwvZGl2PgogICAgPGRpdiBjbGFzcz0iZmllbGQiPjxsYWJlbD5JbnRlcmFjdGlvbnMgLyBlbnF1aXJpZXM8L2xhYmVsPjxpbnB1dCB0eXBlPSJudW1iZXIiIGlkPSJyZXN1bHRJbnRlcmFjdGlvbnMiIG1pbj0iMCIgdmFsdWU9IjM1Ij48L2Rpdj4KICAgIDxkaXYgY2xhc3M9ImZpZWxkIj48bGFiZWw+U3BlbmQgKOKCuSk8L2xhYmVsPjxpbnB1dCB0eXBlPSJudW1iZXIiIGlkPSJyZXN1bHRTcGVuZCIgbWluPSIwIiB2YWx1ZT0iMjUwIj48L2Rpdj4KICAgIDxkaXYgY2xhc3M9ImZpZWxkIj48bGFiZWw+U2FsZXMgLyB2aXNpdHMgYXR0cmlidXRlZDwvbGFiZWw+PGlucHV0IHR5cGU9Im51bWJlciIgaWQ9InJlc3VsdENvbnZlcnNpb25zIiBtaW49IjAiIHZhbHVlPSIxMiI+PC9kaXY+CiAgIDwvZGl2PjxkaXYgY2xhc3M9ImFjdGlvbnMiPjxidXR0b24gY2xhc3M9ImJ0biBwcmltYXJ5IiBvbmNsaWNrPSJzYXZlUmVzdWx0cygpIj5TYXZlIHJlc3VsdHM8L2J1dHRvbj48L2Rpdj4KICA8L2Rpdj4KIDwvZGl2PgogPGRpdiBjbGFzcz0iY2FyZCIgc3R5bGU9Im1hcmdpbi10b3A6MTZweCI+PGRpdiBjbGFzcz0iY2FyZHRpdGxlIj48aDM+UmVjb3JkZWQgY2FtcGFpZ24gcmVzdWx0czwvaDM+PHNtYWxsPlN0b3JlZCBsb2NhbGx5IGluIHRoaXMgYnJvd3Nlcjwvc21hbGw+PC9kaXY+PGRpdiBjbGFzcz0idGFibGV3cmFwIj48dGFibGU+PHRoZWFkPjx0cj48dGg+Q0FNUEFJR048L3RoPjx0aD5SRUFDSDwvdGg+PHRoPklOVEVSQUNUSU9OUzwvdGg+PHRoPkVOR0FHRU1FTlQ8L3RoPjx0aD5TUEVORDwvdGg+PHRoPkNPTlZFUlNJT05TPC90aD48L3RyPjwvdGhlYWQ+PHRib2R5IGlkPSJyZXN1bHRSb3dzIj48L3Rib2R5PjwvdGFibGU+PC9kaXY+PC9kaXY+Cjwvc2VjdGlvbj4KCjxzZWN0aW9uIGNsYXNzPSJwYWdlIiBpZD0icGFnZS1pbXByb3ZlIj4KIDxkaXYgY2xhc3M9ImhlYWRpbmciPjxkaXY+PGRpdiBjbGFzcz0iZXllYnJvdyI+VHVybiByZXN1bHRzIGludG8gYWN0aW9uPC9kaXY+PGgxPkFJIFJlY29tbWVuZGF0aW9uczwvaDE+PHA+VXNlIGNhbXBhaWduIHJlc3VsdHMgdG8gZGVjaWRlIHdoYXQgdG8gaW1wcm92ZSwgcmVwZWF0IG9yIHRlc3QgbmV4dC48L3A+PC9kaXY+PGJ1dHRvbiBjbGFzcz0iYnRuIHByaW1hcnkiIG9uY2xpY2s9Im1ha2VSZWNvbW1lbmRhdGlvbnMoKSI+4pymIEFuYWx5c2UgY2FtcGFpZ24gcmVzdWx0czwvYnV0dG9uPjwvZGl2PgogPGRpdiBjbGFzcz0ibm90aWNlIj5SZWNvbW1lbmRhdGlvbnMgYXJlIHJ1bGUtYmFzZWQgZXhhbXBsZXMgaW4gdGhpcyBkZW1vLiBUaGV5IGJlY29tZSBtb3JlIHVzZWZ1bCB3aGVuIHlvdSByZWNvcmQgYWNjdXJhdGUgcmVhY2gsIGludGVyYWN0aW9ucywgc3BlbmQgYW5kIGNvbnZlcnNpb25zIGluIE1hcmtldGluZyBBbmFseXRpY3MuPC9kaXY+CiA8ZGl2IGNsYXNzPSJncmlkIHR3byI+CiAgPGRpdiBjbGFzcz0iY2FyZCI+PGRpdiBjbGFzcz0iY2FyZHRpdGxlIj48aDM+UmVjb21tZW5kZWQgbmV4dCBzdGVwczwvaDM+PHNtYWxsPkJhc2VkIG9uIGN1cnJlbnQgZGVtbyBkYXRhPC9zbWFsbD48L2Rpdj48ZGl2IGlkPSJyZWNvbW1lbmRhdGlvbnMiIGNsYXNzPSJiYXJsaXN0Ij4KICAgPGRpdiBjbGFzcz0iaW5zaWdodCIgc3R5bGU9Im1hcmdpbi10b3A6MCI+PGRpdiBjbGFzcz0iYnVsYiI+4pGgPC9kaXY+PGRpdj48Yj5UZXN0IGEgd2Vla2VuZCBmYW1pbHkgYnVuZGxlPC9iPjxwPlVzZSBhIFdoYXRzQXBwIG1lc3NhZ2Ugd2l0aCBhIGNsZWFyIHByb2R1Y3QgcGhvdG8gYW5kIG9uZSBzaW1wbGUgY2FsbCB0byBhY3Rpb24uPC9wPjwvZGl2PjwvZGl2PgogICA8ZGl2IGNsYXNzPSJpbnNpZ2h0Ij48ZGl2IGNsYXNzPSJidWxiIj7ikaE8L2Rpdj48ZGl2PjxiPkNvbXBhcmUgdHdvIG1lc3NhZ2Ugc3R5bGVzPC9iPjxwPlRlc3QgYSBzYXZpbmdzLWZvY3VzZWQgY2FwdGlvbiBhZ2FpbnN0IGEgZnJlc2huZXNzLWZvY3VzZWQgY2FwdGlvbiBmb3Igc2ltaWxhciBwcm9kdWN0cy48L3A+PC9kaXY+PC9kaXY+CiAgIDxkaXYgY2xhc3M9Imluc2lnaHQiPjxkaXYgY2xhc3M9ImJ1bGIiPuKRojwvZGl2PjxkaXY+PGI+VHJhY2sgc3RvcmUgdmlzaXRzPC9iPjxwPkFzayBjdXN0b21lcnMgdG8gbWVudGlvbiBhIGNhbXBhaWduIGNvZGUgYXQgY2hlY2tvdXQgc28geW91IGNhbiBlc3RpbWF0ZSBvZmZsaW5lIGNvbnZlcnNpb25zLjwvcD48L2Rpdj48L2Rpdj4KICA8L2Rpdj48L2Rpdj4KICA8ZGl2IGNsYXNzPSJjYXJkIj48ZGl2IGNsYXNzPSJjYXJkdGl0bGUiPjxoMz5DYW1wYWlnbiBoZWFsdGggY2hlY2tsaXN0PC9oMz48c21hbGw+QmVmb3JlIHlvdXIgbmV4dCBwcm9tb3Rpb248L3NtYWxsPjwvZGl2PgogICA8ZGl2IHN0eWxlPSJkaXNwbGF5OmdyaWQ7Z2FwOjEzcHg7Zm9udC1zaXplOjEycHgiIGlkPSJjaGVja2xpc3QiPgogICAgPGxhYmVsIHN0eWxlPSJkaXNwbGF5OmZsZXg7Z2FwOjEwcHg7YWxpZ24taXRlbXM6Y2VudGVyIj48aW5wdXQgdHlwZT0iY2hlY2tib3giPiBDYW1wYWlnbiBoYXMgb25lIGNsZWFyIGdvYWw8L2xhYmVsPgogICAgPGxhYmVsIHN0eWxlPSJkaXNwbGF5OmZsZXg7Z2FwOjEwcHg7YWxpZ24taXRlbXM6Y2VudGVyIj48aW5wdXQgdHlwZT0iY2hlY2tib3giPiBBdWRpZW5jZSBpcyBjbGVhcmx5IGRlZmluZWQ8L2xhYmVsPgogICAgPGxhYmVsIHN0eWxlPSJkaXNwbGF5OmZsZXg7Z2FwOjEwcHg7YWxpZ24taXRlbXM6Y2VudGVyIj48aW5wdXQgdHlwZT0iY2hlY2tib3giPiBPZmZlciBpcyBwcm9maXRhYmxlIGFmdGVyIGNvc3RzPC9sYWJlbD4KICAgIDxsYWJlbCBzdHlsZT0iZGlzcGxheTpmbGV4O2dhcDoxMHB4O2FsaWduLWl0ZW1zOmNlbnRlciI+PGlucHV0IHR5cGU9ImNoZWNrYm94Ij4gUHJvZHVjdCBzdG9jayBpcyBhdmFpbGFibGU8L2xhYmVsPgogICAgPGxhYmVsIHN0eWxlPSJkaXNwbGF5OmZsZXg7Z2FwOjEwcHg7YWxpZ24taXRlbXM6Y2VudGVyIj48aW5wdXQgdHlwZT0iY2hlY2tib3giPiBSZXN1bHRzIHdpbGwgYmUgcmVjb3JkZWQ8L2xhYmVsPgogICA8L2Rpdj4KICAgPGRpdiBjbGFzcz0iaW5zaWdodCI+PGRpdiBjbGFzcz0iYnVsYiI+4pyTPC9kaXY+PGRpdj48Yj5TbWFsbCBpbXByb3ZlbWVudCwgZXZlcnkgY2FtcGFpZ248L2I+PHA+Q2hhbmdlIG9uZSBtYWpvciBlbGVtZW50IGF0IGEgdGltZeKAlGF1ZGllbmNlLCBvZmZlciwgY3JlYXRpdmUgb3IgY2hhbm5lbOKAlHNvIHlvdSBjYW4gbGVhcm4gd2hhdCBtYWRlIGEgZGlmZmVyZW5jZS48L3A+PC9kaXY+PC9kaXY+CiAgPC9kaXY+CiA8L2Rpdj4KIDxkaXYgY2xhc3M9ImNhcmQiIHN0eWxlPSJtYXJnaW4tdG9wOjE2cHgiPjxkaXYgY2xhc3M9ImNhcmR0aXRsZSI+PGgzPkJ1c2luZXNzIG1vZGVsICYgZ3Jvd3RoIHBsYW48L2gzPjxzbWFsbD5Qcm9ibGVtIGJyaWVmIHJlcXVpcmVtZW50PC9zbWFsbD48L2Rpdj48ZGl2IGNsYXNzPSJncmlkIHRocmVlIj4KICA8ZGl2PjxiIHN0eWxlPSJmb250LXNpemU6MTJweCI+VGFyZ2V0IGN1c3RvbWVyczwvYj48cCBzdHlsZT0iZm9udC1zaXplOjExcHg7Y29sb3I6dmFyKC0tbXV0ZWQpO2xpbmUtaGVpZ2h0OjEuNiI+TG9jYWwgc2hvcHMsIGdyb2Nlcnkgc3RvcmVzLCBjYWbDqXMsIHJlc3RhdXJhbnRzIGFuZCBob21lLWJhc2VkIGJ1c2luZXNzZXMgdGhhdCBuZWVkIGFmZm9yZGFibGUgbWFya2V0aW5nIHN1cHBvcnQuPC9wPjwvZGl2PgogIDxkaXY+PGIgc3R5bGU9ImZvbnQtc2l6ZToxMnB4Ij5Qb3NzaWJsZSByZXZlbnVlIG1vZGVsPC9iPjxwIHN0eWxlPSJmb250LXNpemU6MTFweDtjb2xvcjp2YXIoLS1tdXRlZCk7bGluZS1oZWlnaHQ6MS42Ij5GcmVlbWl1bSBhY2Nlc3MsIHBhaWQgbW9udGhseSBwbGFucyBmb3IgYWR2YW5jZWQgY2FtcGFpZ25zIGFuZCBhbmFseXRpY3MsIHBsdXMgb3B0aW9uYWwgc2V0dXAgb3IgY29uc3VsdGluZyBzZXJ2aWNlcy48L3A+PC9kaXY+CiAgPGRpdj48YiBzdHlsZT0iZm9udC1zaXplOjEycHgiPkV4cGFuc2lvbiBhcHByb2FjaDwvYj48cCBzdHlsZT0iZm9udC1zaXplOjExcHg7Y29sb3I6dmFyKC0tbXV0ZWQpO2xpbmUtaGVpZ2h0OjEuNiI+U3RhcnQgd2l0aCBvbmUgYnVzaW5lc3MgcHJvZmlsZSwgdGhlbiBzdXBwb3J0IG11bHRpcGxlIGJ1c2luZXNzIGFjY291bnRzLCBpbmR1c3RyeSB0ZW1wbGF0ZXMsIHRlYW0gYWNjZXNzIGFuZCBpbnRlZ3JhdGVkIGFuYWx5dGljcy48L3A+PC9kaXY+CiA8L2Rpdj48ZGl2IGNsYXNzPSJkaXZpZGVyIj48L2Rpdj48YiBzdHlsZT0iZm9udC1zaXplOjEycHgiPkNvbXBldGl0b3IgcG9zaXRpb25pbmcgKGhpZ2gtbGV2ZWwpPC9iPjxkaXYgY2xhc3M9InRhYmxld3JhcCIgc3R5bGU9Im1hcmdpbi10b3A6OHB4Ij48dGFibGU+PHRoZWFkPjx0cj48dGg+T1BUSU9OPC90aD48dGg+TUFJTiBTVFJFTkdUSDwvdGg+PHRoPk1BUktFVE1BVEUgT1BQT1JUVU5JVFk8L3RoPjwvdHI+PC90aGVhZD48dGJvZHk+PHRyPjx0ZD48Yj5HZW5lcmFsIGRlc2lnbiB0b29sczwvYj48L3RkPjx0ZD5WaXN1YWwgY29udGVudCBjcmVhdGlvbjwvdGQ+PHRkPkNvbm5lY3QgY29udGVudCB3aXRoIGNhbXBhaWduIHBsYW5uaW5nIGFuZCBhdWRpZW5jZSBzdWdnZXN0aW9uczwvdGQ+PC90cj48dHI+PHRkPjxiPlNvY2lhbCBtZWRpYSBzY2hlZHVsZXJzPC9iPjwvdGQ+PHRkPlBvc3Qgc2NoZWR1bGluZyBhbmQgcmVwb3J0aW5nPC90ZD48dGQ+T2ZmZXIgc2ltcGxlIGd1aWRhbmNlIGZvciBsb2NhbCBzbWFsbC1idXNpbmVzcyBwcm9tb3Rpb25zPC90ZD48L3RyPjx0cj48dGQ+PGI+TWFya2V0aW5nIGFnZW5jaWVzPC9iPjwvdGQ+PHRkPkV4cGVydCBzdHJhdGVneSBhbmQgZXhlY3V0aW9uPC90ZD48dGQ+UHJvdmlkZSBhIGxvd2VyLWNvc3Qgc2VsZi1zZXJ2aWNlIHN0YXJ0aW5nIHBvaW50PC90ZD48L3RyPjwvdGJvZHk+PC90YWJsZT48L2Rpdj48cCBjbGFzcz0iZm9vdGVyaGludCI+VGhpcyBpcyBhIGNvbmNlcHR1YWwgY29tcGFyaXNvbiwgbm90IGEgdmVyaWZpZWQgZmVhdHVyZS1ieS1mZWF0dXJlIGNvbXBldGl0b3IgYXVkaXQuPC9wPjwvZGl2Pgo8L3NlY3Rpb24+CjwvZGl2PjwvbWFpbj48L2Rpdj4KPGRpdiBjbGFzcz0idG9hc3QiIGlkPSJ0b2FzdCI+PC9kaXY+CjxzY3JpcHQ+CmNvbnN0IEtFWT0nbWFya2V0bWF0ZV9uYXNfdjEnOwpsZXQgc3RhdGU9e3Byb2ZpbGU6e30sY2FtcGFpZ25zOltdLGNvbnRlbnRzOltdLHJlc3VsdHM6W119OwpmdW5jdGlvbiBsb2FkU3RhdGUoKXt0cnl7Y29uc3Qgcz1KU09OLnBhcnNlKGxvY2FsU3RvcmFnZS5nZXRJdGVtKEtFWSl8fCd7fScpO3N0YXRlPXsuLi5zdGF0ZSwuLi5zfTt9Y2F0Y2goZSl7fX0KZnVuY3Rpb24gcGVyc2lzdCgpe2xvY2FsU3RvcmFnZS5zZXRJdGVtKEtFWSxKU09OLnN0cmluZ2lmeShzdGF0ZSkpO30KZnVuY3Rpb24gbW9uZXkobil7cmV0dXJuICfigrknK051bWJlcihufHwwKS50b0xvY2FsZVN0cmluZygnZW4tSU4nKX0KZnVuY3Rpb24gdG9hc3QobXNnKXtjb25zdCB0PWRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCd0b2FzdCcpO3QudGV4dENvbnRlbnQ9bXNnO3QuY2xhc3NMaXN0LmFkZCgnc2hvdycpO3NldFRpbWVvdXQoKCk9PnQuY2xhc3NMaXN0LnJlbW92ZSgnc2hvdycpLDIzMDApfQpmdW5jdGlvbiB0b2dnbGVNZW51KCl7ZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3NpZGViYXInKS5jbGFzc0xpc3QudG9nZ2xlKCdvcGVuJyl9CmZ1bmN0aW9uIGdvKHBhZ2Upe2RvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoJy5wYWdlJykuZm9yRWFjaChwPT5wLmNsYXNzTGlzdC5yZW1vdmUoJ2FjdGl2ZScpKTtkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgncGFnZS0nK3BhZ2UpLmNsYXNzTGlzdC5hZGQoJ2FjdGl2ZScpO2RvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoJy5uYXYgYnV0dG9uJykuZm9yRWFjaChiPT5iLmNsYXNzTGlzdC50b2dnbGUoJ2FjdGl2ZScsYi5kYXRhc2V0LnBhZ2U9PT1wYWdlKSk7Y29uc3QgbGFiZWxzPXtkYXNoYm9hcmQ6J092ZXJ2aWV3Jyxwcm9maWxlOidCdXNpbmVzcyBQcm9maWxlJyxjb250ZW50OidBSSBDb250ZW50IFN0dWRpbycsY2FtcGFpZ25zOidDYW1wYWlnbiBQbGFubmVyJyxzZWdtZW50czonQ3VzdG9tZXIgU2VnbWVudHMnLG9mZmVyczonT2ZmZXJzICYgRGlzY291bnRzJyxhbmFseXRpY3M6J01hcmtldGluZyBBbmFseXRpY3MnLGltcHJvdmU6J0FJIFJlY29tbWVuZGF0aW9ucyd9O2RvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdjcnVtYicpLnRleHRDb250ZW50PWxhYmVsc1twYWdlXTtkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnc2lkZWJhcicpLmNsYXNzTGlzdC5yZW1vdmUoJ29wZW4nKTtpZihwYWdlPT09J2FuYWx5dGljcycpcmVuZGVyQW5hbHl0aWNzKCk7aWYocGFnZT09PSdjYW1wYWlnbnMnKXJlbmRlckNhbXBhaWducygpfQpkb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKCcubmF2IGJ1dHRvbicpLmZvckVhY2goYj0+Yi5hZGRFdmVudExpc3RlbmVyKCdjbGljaycsKCk9PmdvKGIuZGF0YXNldC5wYWdlKSkpOwpmdW5jdGlvbiBzYXZlUHJvZmlsZSgpe3N0YXRlLnByb2ZpbGU9e25hbWU6dmFsKCdidXNpbmVzc05hbWUnKSx0eXBlOnZhbCgnYnVzaW5lc3NUeXBlJyksbG9jYXRpb246dmFsKCdidXNpbmVzc0xvY2F0aW9uJyksY3VycmVuY3k6dmFsKCdjdXJyZW5jeScpLHByb2R1Y3RzOnZhbCgnYnVzaW5lc3NQcm9kdWN0cycpLGF1ZGllbmNlOnZhbCgnYnVzaW5lc3NBdWRpZW5jZScpLHVzcDp2YWwoJ2J1c2luZXNzVVNQJyksY2hhbm5lbDp2YWwoJ2J1c2luZXNzQ2hhbm5lbCcpLGJ1ZGdldDp2YWwoJ2J1c2luZXNzQnVkZ2V0Jyl9O3BlcnNpc3QoKTtkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnc2lkZUJ1c2luZXNzJykudGV4dENvbnRlbnQ9c3RhdGUucHJvZmlsZS5uYW1lKycgwrcgJytzdGF0ZS5wcm9maWxlLnR5cGU7dG9hc3QoJ0J1c2luZXNzIHByb2ZpbGUgc2F2ZWQnKX0KZnVuY3Rpb24gdmFsKGlkKXtyZXR1cm4gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoaWQpLnZhbHVlLnRyaW0oKX0KZnVuY3Rpb24gbG9hZFByb2ZpbGUoKXtjb25zdCBwPXN0YXRlLnByb2ZpbGV8fHt9O2NvbnN0IG1hcD17YnVzaW5lc3NOYW1lOiduYW1lJyxidXNpbmVzc1R5cGU6J3R5cGUnLGJ1c2luZXNzTG9jYXRpb246J2xvY2F0aW9uJyxjdXJyZW5jeTonY3VycmVuY3knLGJ1c2luZXNzUHJvZHVjdHM6J3Byb2R1Y3RzJyxidXNpbmVzc0F1ZGllbmNlOidhdWRpZW5jZScsYnVzaW5lc3NVU1A6J3VzcCcsYnVzaW5lc3NDaGFubmVsOidjaGFubmVsJyxidXNpbmVzc0J1ZGdldDonYnVkZ2V0J307T2JqZWN0LmtleXMobWFwKS5mb3JFYWNoKGlkPT57aWYocFttYXBbaWRdXSE9PXVuZGVmaW5lZClkb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCkudmFsdWU9cFttYXBbaWRdXX0pO30KZnVuY3Rpb24gZ2VuZXJhdGVDb250ZW50KCl7Y29uc3QgcHJvZHVjdD12YWwoJ2NvbnRlbnRQcm9kdWN0Jyl8fCdvdXIgbGF0ZXN0IGdyb2NlcnkgcGlja3MnLGF1ZD12YWwoJ2NvbnRlbnRBdWRpZW5jZScpLHBsYXRmb3JtPXZhbCgnY29udGVudFBsYXRmb3JtJyksdG9uZT12YWwoJ2NvbnRlbnRUb25lJyksb2ZmZXI9dmFsKCdjb250ZW50T2ZmZXInKXx8J1Zpc2l0IHVzIHRvZGF5Jztjb25zdCBzdG9yZT1zdGF0ZS5wcm9maWxlLm5hbWV8fCdOQVMnO2xldCBvcGVuZXI9dG9uZS5pbmNsdWRlcygnZW5lcmdldGljJyk/J0dvb2QgbmV3cywgc2hvcHBlcnMhIPCfjoknOnRvbmUuaW5jbHVkZXMoJ1Byb2Zlc3Npb25hbCcpPydBIHNwZWNpYWwgdXBkYXRlIGZyb20nOnRvbmUuaW5jbHVkZXMoJ2luZm9ybWF0aXZlJyk/J0xvb2tpbmcgZm9yIHF1YWxpdHkgZXZlcnlkYXkgZXNzZW50aWFscz8nOidIZWxsbywgbmVpZ2hib3VycyEg8J+bkic7bGV0IHRleHQ9YCR7b3BlbmVyfSAke3N0b3JlfSFcblxuJHtwcm9kdWN0fSBhcmUgcmVhZHkgZm9yIHlvdS4gV2UgaGF2ZSBzb21ldGhpbmcgdXNlZnVsIGZvciAke2F1ZC50b0xvd2VyQ2FzZSgpfeKAlHdpdGggdGhlIGZyaWVuZGx5IGxvY2FsIHNlcnZpY2UgeW91IGtub3cgYW5kIHRydXN0LlxuXG7inKggJHtvZmZlcn1cblxuRHJvcCBieSAke3N0YXRlLnByb2ZpbGUubG9jYXRpb258fCd5b3VyIG5laWdoYm91cmhvb2QgTkFTIHN0b3JlJ30gYW5kIHNob3AgeW91ciBldmVyeWRheSBmYXZvdXJpdGVzLlxuXG4jJHtzdG9yZS5yZXBsYWNlKC9bXmEtejAtOV0vZ2ksJycpfSAjTG9jYWxTaG9wcGluZyAjR3JvY2VyeURlYWxzICNTaG9wTG9jYWxgO2lmKHBsYXRmb3JtPT09J1doYXRzQXBwJyl0ZXh0PWDwn5uSICoke3N0b3JlfSDigJQgJHtwcm9kdWN0fSpcblxuJHtvZmZlcn0hXG5cbkEgY29udmVuaWVudCBwaWNrIGZvciAke2F1ZC50b0xvd2VyQ2FzZSgpfS4gTWVzc2FnZSB1cyBvciB2aXNpdCB0aGUgc3RvcmUgdG8ga25vdyBtb3JlLlxuXG5UaGFuayB5b3UgZm9yIHN1cHBvcnRpbmcgeW91ciBsb2NhbCBzdG9yZSFgO2lmKHBsYXRmb3JtPT09J0luLXN0b3JlIHBvc3RlcicpdGV4dD1gJHtzdG9yZX1cbiR7cHJvZHVjdC50b1VwcGVyQ2FzZSgpfVxuXG4ke29mZmVyfVxuXG5GcmVzaCBwaWNrcyDigKIgRXZlcnlkYXkgZXNzZW50aWFscyDigKIgRnJpZW5kbHkgbG9jYWwgc2VydmljZVxuVmlzaXQgdXMgdG9kYXkhYDtkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnY29udGVudE91dHB1dCcpLnRleHRDb250ZW50PXRleHQ7ZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2NvbnRlbnRPdXRwdXQnKS5jbGFzc0xpc3QucmVtb3ZlKCdlbXB0eScpO30KZnVuY3Rpb24gY2xlYXJDb250ZW50KCl7ZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2NvbnRlbnRPdXRwdXQnKS50ZXh0Q29udGVudD0nWW91ciBjYXB0aW9uIGFuZCBwcm9tb3Rpb25hbCBtZXNzYWdlIHdpbGwgYXBwZWFyIGhlcmUuJztkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnY29udGVudE91dHB1dCcpLmNsYXNzTGlzdC5hZGQoJ2VtcHR5Jyl9CmZ1bmN0aW9uIGNvcHlPdXRwdXQoaWQpe2NvbnN0IHQ9ZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoaWQpLnRleHRDb250ZW50O2lmKCF0fHx0LmluY2x1ZGVzKCd3aWxsIGFwcGVhcicpKXJldHVybiB0b2FzdCgnR2VuZXJhdGUgY29udGVudCBmaXJzdCcpO25hdmlnYXRvci5jbGlwYm9hcmQ/LndyaXRlVGV4dCh0KS50aGVuKCgpPT50b2FzdCgnQ29waWVkIHRvIGNsaXBib2FyZCcpKS5jYXRjaCgoKT0+dG9hc3QoJ0NsaXBib2FyZCBhY2Nlc3MgdW5hdmFpbGFibGUnKSl9CmZ1bmN0aW9uIHNhdmVDb250ZW50KCl7Y29uc3QgdGV4dD1kb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnY29udGVudE91dHB1dCcpLnRleHRDb250ZW50O2lmKCF0ZXh0fHx0ZXh0LmluY2x1ZGVzKCd3aWxsIGFwcGVhcicpKXJldHVybiB0b2FzdCgnR2VuZXJhdGUgY29udGVudCBmaXJzdCcpO3N0YXRlLmNvbnRlbnRzLnVuc2hpZnQoe3RleHQsZGF0ZTpuZXcgRGF0ZSgpLnRvTG9jYWxlRGF0ZVN0cmluZygpfSk7cGVyc2lzdCgpO3JlbmRlckNvbnRlbnRzKCk7dG9hc3QoJ0NvbnRlbnQgaWRlYSBzYXZlZCcpfQpmdW5jdGlvbiByZW5kZXJDb250ZW50cygpe2NvbnN0IGJveD1kb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnc2F2ZWRDb250ZW50TGlzdCcpO2RvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdzYXZlZENvbnRlbnRDb3VudCcpLnRleHRDb250ZW50PXN0YXRlLmNvbnRlbnRzLmxlbmd0aCsnIHNhdmVkJztpZighc3RhdGUuY29udGVudHMubGVuZ3RoKXtib3guY2xhc3NOYW1lPSdlbXB0eWhpbnQnO2JveC50ZXh0Q29udGVudD0nR2VuZXJhdGVkIGNvbnRlbnQgeW91IHNhdmUgd2lsbCBhcHBlYXIgaGVyZS4nO3JldHVybn1ib3guY2xhc3NOYW1lPScnO2JveC5pbm5lckhUTUw9c3RhdGUuY29udGVudHMubWFwKChjLGkpPT5gPGRpdiBzdHlsZT0icGFkZGluZzoxMnB4IDA7Ym9yZGVyLWJvdHRvbToxcHggc29saWQgI2VkZjFmNCI+PGRpdiBzdHlsZT0iZGlzcGxheTpmbGV4O2p1c3RpZnktY29udGVudDpzcGFjZS1iZXR3ZWVuO2dhcDoxMHB4Ij48YiBzdHlsZT0iZm9udC1zaXplOjExcHgiPlNhdmVkIGlkZWEgwrcgJHtjLmRhdGV9PC9iPjxidXR0b24gY2xhc3M9ImJ0biBsaWdodCIgb25jbGljaz0iY29weVNhdmVkKCR7aX0pIj5Db3B5PC9idXR0b24+PC9kaXY+PHAgc3R5bGU9IndoaXRlLXNwYWNlOnByZS13cmFwO2ZvbnQtc2l6ZToxMXB4O2NvbG9yOiM1MzZiN2Q7bGluZS1oZWlnaHQ6MS42Ij4ke2VzYyhjLnRleHQpfTwvcD48L2Rpdj5gKS5qb2luKCcnKX0KZnVuY3Rpb24gY29weVNhdmVkKGkpe25hdmlnYXRvci5jbGlwYm9hcmQ/LndyaXRlVGV4dChzdGF0ZS5jb250ZW50c1tpXS50ZXh0KS50aGVuKCgpPT50b2FzdCgnQ29waWVkJykpLmNhdGNoKCgpPT50b2FzdCgnQ2xpcGJvYXJkIHVuYXZhaWxhYmxlJykpfQpmdW5jdGlvbiBlc2Mocyl7cmV0dXJuIFN0cmluZyhzKS5yZXBsYWNlKC9bJjw+IiddL2csYz0+KHsnJic6JyZhbXA7JywnPCc6JyZsdDsnLCc+JzonJmd0OycsJyInOicmcXVvdDsnLCInIjonJiMzOTsnfVtjXSkpfQpmdW5jdGlvbiBzdWdnZXN0Q2FtcGFpZ24oKXtkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnY2FtcGFpZ25OYW1lJykudmFsdWU9J05BUyBXZWVrZW5kIEZhbWlseSBCYXNrZXQnO2RvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdjYW1wYWlnblByb2R1Y3QnKS52YWx1ZT0nVmVnZXRhYmxlcywgZnJ1aXRzIGFuZCBwYW50cnkgZXNzZW50aWFscyc7ZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2NhbXBhaWduVGFyZ2V0JykudmFsdWU9J05lYXJieSBmYW1pbGllcyc7ZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2NhbXBhaWduQ2hhbm5lbCcpLnZhbHVlPSdXaGF0c0FwcCArIEluc3RhZ3JhbSc7ZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2NhbXBhaWduR29hbCcpLnZhbHVlPSdJbmNyZWFzZSBzdG9yZSB2aXNpdHMnO2RvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdjYW1wYWlnbkJ1ZGdldCcpLnZhbHVlPSc1MDAnO2RvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdjYW1wYWlnbkRpc2NvdW50JykudmFsdWU9J0J1bmRsZSBwcmljZSc7ZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2NhbXBhaWduSWRlYScpLnRleHRDb250ZW50PSdXZWVrZW5kIEZhbWlseSBCYXNrZXQ6IGNvbWJpbmUgc2VsZWN0ZWQgdmVnZXRhYmxlcywgc2Vhc29uYWwgZnJ1aXQgYW5kIHBhbnRyeSBlc3NlbnRpYWxzLiBTaGFyZSB0aGUgYnVuZGxlIG9uIFdoYXRzQXBwIG9uIEZyaWRheSBldmVuaW5nLCBwb3N0IGEgcHJvZHVjdCBpbWFnZSBvbiBJbnN0YWdyYW0sIGFuZCBhc2sgY3VzdG9tZXJzIHRvIG1lbnRpb24g4oCcV0VFS0VOROKAnSBhdCBjaGVja291dC4gVHJhY2sgZW5xdWlyaWVzIGFuZCBzdG9yZSB2aXNpdHMuJzt0b2FzdCgnQ2FtcGFpZ24gaWRlYSBhZGRlZCB0byB0aGUgZm9ybScpfQpmdW5jdGlvbiBjcmVhdGVDYW1wYWlnbigpe2NvbnN0IGM9e2lkOkRhdGUubm93KCksbmFtZTp2YWwoJ2NhbXBhaWduTmFtZScpLHByb2R1Y3Q6dmFsKCdjYW1wYWlnblByb2R1Y3QnKSx0YXJnZXQ6dmFsKCdjYW1wYWlnblRhcmdldCcpLGNoYW5uZWw6dmFsKCdjYW1wYWlnbkNoYW5uZWwnKSxnb2FsOnZhbCgnY2FtcGFpZ25Hb2FsJyksc3RhcnQ6dmFsKCdjYW1wYWlnblN0YXJ0JyksZW5kOnZhbCgnY2FtcGFpZ25FbmQnKSxidWRnZXQ6TnVtYmVyKHZhbCgnY2FtcGFpZ25CdWRnZXQnKXx8MCksZGlzY291bnQ6dmFsKCdjYW1wYWlnbkRpc2NvdW50Jyksc3RhdHVzOidQbGFubmVkJ307aWYoIWMubmFtZXx8IWMucHJvZHVjdClyZXR1cm4gdG9hc3QoJ0VudGVyIGEgY2FtcGFpZ24gbmFtZSBhbmQgcHJvZHVjdCcpO3N0YXRlLmNhbXBhaWducy51bnNoaWZ0KGMpO3BlcnNpc3QoKTtyZW5kZXJDYW1wYWlnbnMoKTt0b2FzdCgnQ2FtcGFpZ24gc2F2ZWQnKX0KZnVuY3Rpb24gcmVuZGVyQ2FtcGFpZ25zKCl7Y29uc3Qgcm93cz1kb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnY2FtcGFpZ25Sb3dzJyk7ZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2NhbXBhaWduQ291bnQnKS50ZXh0Q29udGVudD1zdGF0ZS5jYW1wYWlnbnMubGVuZ3RoKycgY2FtcGFpZ25zJztpZighc3RhdGUuY2FtcGFpZ25zLmxlbmd0aCl7cm93cy5pbm5lckhUTUw9Jzx0cj48dGQgY29sc3Bhbj0iNiIgY2xhc3M9ImVtcHR5aGludCI+Tm8gY2FtcGFpZ25zIHlldC4gQ3JlYXRlIHlvdXIgZmlyc3QgY2FtcGFpZ24gYWJvdmUuPC90ZD48L3RyPid9ZWxzZXtyb3dzLmlubmVySFRNTD1zdGF0ZS5jYW1wYWlnbnMubWFwKGM9PmA8dHI+PHRkPjxiPiR7ZXNjKGMubmFtZSl9PC9iPjxicj48c3BhbiBzdHlsZT0iY29sb3I6IzhhOWFhNyI+JHtlc2MoYy5wcm9kdWN0KX08L3NwYW4+PC90ZD48dGQ+JHtlc2MoYy50YXJnZXQpfTwvdGQ+PHRkPiR7ZXNjKGMuY2hhbm5lbCl9PC90ZD48dGQ+JHttb25leShjLmJ1ZGdldCl9PC90ZD48dGQ+PHNwYW4gY2xhc3M9InRhZyI+JHtjLnN0YXR1c308L3NwYW4+PC90ZD48dGQ+PGJ1dHRvbiBjbGFzcz0iYnRuIGxpZ2h0IiBvbmNsaWNrPSJkZWxldGVDYW1wYWlnbigke2MuaWR9KSI+RGVsZXRlPC9idXR0b24+PC90ZD48L3RyPmApLmpvaW4oJycpfWNvbnN0IHNlbD1kb2N1bWVudC5nZXRFbGVtZW50QnlJZCgncmVzdWx0Q2FtcGFpZ24nKTtpZihzZWwpc2VsLmlubmVySFRNTD0nPG9wdGlvbiB2YWx1ZT0iIj5TZWxlY3QgY2FtcGFpZ248L29wdGlvbj4nK3N0YXRlLmNhbXBhaWducy5tYXAoYz0+YDxvcHRpb24gdmFsdWU9IiR7Yy5pZH0iPiR7ZXNjKGMubmFtZSl9PC9vcHRpb24+YCkuam9pbignJyk7dXBkYXRlU3RhdHMoKX0KZnVuY3Rpb24gZGVsZXRlQ2FtcGFpZ24oaWQpe3N0YXRlLmNhbXBhaWducz1zdGF0ZS5jYW1wYWlnbnMuZmlsdGVyKGM9PmMuaWQhPT1pZCk7cGVyc2lzdCgpO3JlbmRlckNhbXBhaWducygpO3RvYXN0KCdDYW1wYWlnbiBkZWxldGVkJyl9CmZ1bmN0aW9uIHVzZU9mZmVyKG5hbWUsZGlzY291bnQpe2dvKCdjYW1wYWlnbnMnKTtkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnY2FtcGFpZ25OYW1lJykudmFsdWU9J05BUyAnK25hbWU7ZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2NhbXBhaWduRGlzY291bnQnKS52YWx1ZT1kaXNjb3VudDt0b2FzdCgnT2ZmZXIgYWRkZWQgdG8gY2FtcGFpZ24gcGxhbm5lcicpfQpmdW5jdGlvbiBzYXZlUmVzdWx0cygpe2NvbnN0IGlkPU51bWJlcih2YWwoJ3Jlc3VsdENhbXBhaWduJykpO2lmKCFpZClyZXR1cm4gdG9hc3QoJ1NlbGVjdCBhIGNhbXBhaWduJyk7Y29uc3QgcmVhY2g9TnVtYmVyKHZhbCgncmVzdWx0UmVhY2gnKXx8MCksaW50ZXI9TnVtYmVyKHZhbCgncmVzdWx0SW50ZXJhY3Rpb25zJyl8fDApO2lmKGludGVyPnJlYWNoJiZyZWFjaD4wKXJldHVybiB0b2FzdCgnSW50ZXJhY3Rpb25zIGNhbm5vdCBleGNlZWQgcmVhY2gnKTtzdGF0ZS5yZXN1bHRzLnVuc2hpZnQoe2lkLHJlYWNoLGludGVyLHNwZW5kOk51bWJlcih2YWwoJ3Jlc3VsdFNwZW5kJyl8fDApLGNvbnZlcnNpb25zOk51bWJlcih2YWwoJ3Jlc3VsdENvbnZlcnNpb25zJyl8fDApLGRhdGU6bmV3IERhdGUoKS50b0xvY2FsZURhdGVTdHJpbmcoKX0pO3BlcnNpc3QoKTtyZW5kZXJBbmFseXRpY3MoKTt0b2FzdCgnQ2FtcGFpZ24gcmVzdWx0cyBzYXZlZCcpfQpmdW5jdGlvbiByZW5kZXJBbmFseXRpY3MoKXtjb25zdCB0b3RhbD1zdGF0ZS5yZXN1bHRzLnJlZHVjZSgoYSxyKT0+KHtyZWFjaDphLnJlYWNoK3IucmVhY2gsaW50ZXI6YS5pbnRlcityLmludGVyLHNwZW5kOmEuc3BlbmQrci5zcGVuZCxjb252OmEuY29udityLmNvbnZlcnNpb25zfSkse3JlYWNoOjI0NTAsaW50ZXI6MTQyLHNwZW5kOjEyMDAsY29udjowfSk7Y29uc3QgcmF0ZT10b3RhbC5yZWFjaD90b3RhbC5pbnRlci90b3RhbC5yZWFjaCoxMDA6MDtkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnYVJlYWNoJykudGV4dENvbnRlbnQ9dG90YWwucmVhY2gudG9Mb2NhbGVTdHJpbmcoJ2VuLUlOJyk7ZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2FJbnRlcmFjdGlvbnMnKS50ZXh0Q29udGVudD10b3RhbC5pbnRlci50b0xvY2FsZVN0cmluZygnZW4tSU4nKTtkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnYVJhdGUnKS50ZXh0Q29udGVudD1yYXRlLnRvRml4ZWQoMSkrJyUnO2RvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdhU3BlbmQnKS50ZXh0Q29udGVudD1tb25leSh0b3RhbC5zcGVuZCk7Y29uc3Qgcm93cz1kb2N1bWVudC5nZXRFbGVtZW50QnlJZCgncmVzdWx0Um93cycpO3Jvd3MuaW5uZXJIVE1MPXN0YXRlLnJlc3VsdHMubGVuZ3RoP3N0YXRlLnJlc3VsdHMubWFwKHI9Pntjb25zdCBjPXN0YXRlLmNhbXBhaWducy5maW5kKHg9PnguaWQ9PT1yLmlkKTtyZXR1cm4gYDx0cj48dGQ+PGI+JHtlc2MoYz8ubmFtZXx8J0RlbGV0ZWQgY2FtcGFpZ24nKX08L2I+PC90ZD48dGQ+JHtyLnJlYWNofTwvdGQ+PHRkPiR7ci5pbnRlcn08L3RkPjx0ZD4ke3IucmVhY2g/KHIuaW50ZXIvci5yZWFjaCoxMDApLnRvRml4ZWQoMSk6MH0lPC90ZD48dGQ+JHttb25leShyLnNwZW5kKX08L3RkPjx0ZD4ke3IuY29udmVyc2lvbnN9PC90ZD48L3RyPmB9KS5qb2luKCcnKTonPHRyPjx0ZCBjb2xzcGFuPSI2IiBjbGFzcz0iZW1wdHloaW50Ij5ObyBlbnRlcmVkIHJlc3VsdHMgeWV0LiBTYW1wbGUgbWV0cmljcyBhYm92ZSBhcmUgaWxsdXN0cmF0aXZlLjwvdGQ+PC90cj4nO2RyYXdDaGFydCgnYW5hbHl0aWNzQ2hhcnQnLFsxMiwxOCwxNSwyNSwyMSwzNCwyOV0pO30KZnVuY3Rpb24gZHJhd0NoYXJ0KGlkLGFycil7Y29uc3QgZWw9ZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoaWQpO2lmKCFlbClyZXR1cm47Y29uc3QgbWF4PU1hdGgubWF4KC4uLmFycik7ZWwuaW5uZXJIVE1MPWFyci5tYXAoKHYsaSk9PmA8ZGl2IGNsYXNzPSJjaGFydGNvbCI+PGI+JHt2fTwvYj48ZGl2IGNsYXNzPSJjaGFydGJhciIgc3R5bGU9ImhlaWdodDoke01hdGgubWF4KDgsdi9tYXgqMTE1KX1weCI+PC9kaXY+PHNtYWxsPiR7WydNb24nLCdUdWUnLCdXZWQnLCdUaHUnLCdGcmknLCdTYXQnLCdTdW4nXVtpXX08L3NtYWxsPjwvZGl2PmApLmpvaW4oJycpfQpmdW5jdGlvbiBtYWtlUmVjb21tZW5kYXRpb25zKCl7Y29uc3Qgcj1kb2N1bWVudC5nZXRFbGVtZW50QnlJZCgncmVjb21tZW5kYXRpb25zJyk7aWYoIXN0YXRlLnJlc3VsdHMubGVuZ3RoKXtyLmlubmVySFRNTD0nPGRpdiBjbGFzcz0iaW5zaWdodCIgc3R5bGU9Im1hcmdpbi10b3A6MCI+PGRpdiBjbGFzcz0iYnVsYiI+4pGgPC9kaXY+PGRpdj48Yj5TdGFydCBieSByZWNvcmRpbmcgY2FtcGFpZ24gcmVzdWx0czwvYj48cD5BZGQgcmVhY2gsIGludGVyYWN0aW9ucywgc3BlbmQgYW5kIGNvbnZlcnNpb25zIGluIE1hcmtldGluZyBBbmFseXRpY3MuIFRoZW4gY29tcGFyZSBjYW1wYWlnbnMgdG8gc2VlIHdoYXQgd29ya3MuPC9wPjwvZGl2PjwvZGl2PjxkaXYgY2xhc3M9Imluc2lnaHQiPjxkaXYgY2xhc3M9ImJ1bGIiPuKRoTwvZGl2PjxkaXY+PGI+VHJ5IGEgc2ltcGxlIGxvY2FsIG9mZmVyPC9iPjxwPlRlc3QgYSBmYW1pbHkgYmFza2V0IGJ1bmRsZSBhbmQgcHJvbW90ZSBpdCB0aHJvdWdoIHRoZSBjaGFubmVsIHlvdXIgY3VzdG9tZXJzIHVzZSBtb3N0LjwvcD48L2Rpdj48L2Rpdj4nO3JldHVybn1jb25zdCBiZXN0PVsuLi5zdGF0ZS5yZXN1bHRzXS5zb3J0KChhLGIpPT4oYi5yZWFjaD9iLmludGVyL2IucmVhY2g6MCktKGEucmVhY2g/YS5pbnRlci9hLnJlYWNoOjApKVswXTtjb25zdCBjPXN0YXRlLmNhbXBhaWducy5maW5kKHg9PnguaWQ9PT1iZXN0LmlkKTtjb25zdCByYXRlPWJlc3QucmVhY2g/YmVzdC5pbnRlci9iZXN0LnJlYWNoKjEwMDowO2xldCBhZHZpY2U9cmF0ZT49Nj8nVGhpcyBjYW1wYWlnbiBoYXMgYSByZWxhdGl2ZWx5IHN0cm9uZyBlbmdhZ2VtZW50IHJhdGUgaW4gdGhlIHJlY29yZGVkIHJlc3VsdHMuIFJlcGVhdCB0aGUgZm9ybWF0IHdpdGggYSBzaW1pbGFyIGF1ZGllbmNlIGFuZCB0ZXN0IGEgbmV3IHByb2R1Y3QuJzonRW5nYWdlbWVudCBpcyBtb2Rlc3QgaW4gdGhlIHJlY29yZGVkIHJlc3VsdHMuIFRyeSBhIGNsZWFyZXIgb3BlbmluZyBsaW5lLCBhIHN0cm9uZ2VyIHByb2R1Y3QgcGhvdG8gYW5kIGEgc2luZ2xlIGNhbGwgdG8gYWN0aW9uLic7ci5pbm5lckhUTUw9YDxkaXYgY2xhc3M9Imluc2lnaHQiIHN0eWxlPSJtYXJnaW4tdG9wOjAiPjxkaXYgY2xhc3M9ImJ1bGIiPuKYhTwvZGl2PjxkaXY+PGI+QmVzdCByZWNvcmRlZCBlbmdhZ2VtZW50OiAke2VzYyhjPy5uYW1lfHwnQ2FtcGFpZ24nKX08L2I+PHA+JHtyYXRlLnRvRml4ZWQoMSl9JSBlbmdhZ2VtZW50IGZyb20gJHtiZXN0LnJlYWNofSByZWFjaC4gJHthZHZpY2V9PC9wPjwvZGl2PjwvZGl2PjxkaXYgY2xhc3M9Imluc2lnaHQiPjxkaXYgY2xhc3M9ImJ1bGIiPuKRoTwvZGl2PjxkaXY+PGI+SW1wcm92ZSBtZWFzdXJlbWVudDwvYj48cD5Db21wYXJlIGNvbnZlcnNpb25zIHdpdGggY2FtcGFpZ24gc3BlbmQuIElmIHJlYWNoIGlzIGhpZ2ggYnV0IHN0b3JlIHZpc2l0cyBhcmUgbG93LCByZXZpZXcgdGhlIG9mZmVyIGFuZCBjYWxsIHRvIGFjdGlvbi48L3A+PC9kaXY+PC9kaXY+PGRpdiBjbGFzcz0iaW5zaWdodCI+PGRpdiBjbGFzcz0iYnVsYiI+4pGiPC9kaXY+PGRpdj48Yj5SdW4gYSBjb250cm9sbGVkIHRlc3Q8L2I+PHA+S2VlcCB0aGUgYXVkaWVuY2UgYW5kIG9mZmVyIHNpbWlsYXIgd2hpbGUgY2hhbmdpbmcgb25seSB0aGUgY2FwdGlvbiBvciBjaGFubmVsIGZvciB0aGUgbmV4dCBjYW1wYWlnbi48L3A+PC9kaXY+PC9kaXY+YH0KZnVuY3Rpb24gdXBkYXRlU3RhdHMoKXtkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnc3RhdENhbXBhaWducycpLnRleHRDb250ZW50PTMrc3RhdGUuY2FtcGFpZ25zLmxlbmd0aDtkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnc3RhdFJlYWNoJykudGV4dENvbnRlbnQ9KDI0NTArc3RhdGUucmVzdWx0cy5yZWR1Y2UoKGEscik9PmErci5yZWFjaCwwKSkudG9Mb2NhbGVTdHJpbmcoJ2VuLUlOJyk7ZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3N0YXRPZmZlcnMnKS50ZXh0Q29udGVudD0yK01hdGgubWluKHN0YXRlLmNhbXBhaWducy5sZW5ndGgsNCl9CmZ1bmN0aW9uIGluaXQoKXtsb2FkU3RhdGUoKTtsb2FkUHJvZmlsZSgpO3JlbmRlckNvbnRlbnRzKCk7cmVuZGVyQ2FtcGFpZ25zKCk7cmVuZGVyQW5hbHl0aWNzKCk7dXBkYXRlU3RhdHMoKTtkcmF3Q2hhcnQoJ292ZXJ2aWV3Q2hhcnQnLFsxOCwyNiwyMiwzNSwzMSw0OSw0M10pO2lmKHN0YXRlLnByb2ZpbGUubmFtZSlkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnc2lkZUJ1c2luZXNzJykudGV4dENvbnRlbnQ9c3RhdGUucHJvZmlsZS5uYW1lKycgwrcgJysoc3RhdGUucHJvZmlsZS50eXBlfHwnQnVzaW5lc3MnKTt9CmluaXQoKTsKPC9zY3JpcHQ+Cgo8c2NyaXB0PgooZnVuY3Rpb24oKXsKICBmdW5jdGlvbiBzeW5jTkFTU3RvcmVEYXRhKCl7CiAgICB0cnkgewogICAgICBjb25zdCByYXdQcm9kdWN0cyA9IEpTT04ucGFyc2UobG9jYWxTdG9yYWdlLmdldEl0ZW0oIm5hc19wcm9kdWN0cyIpIHx8ICJbXSIpOwogICAgICBjb25zdCBidXNpbmVzcyA9IEpTT04ucGFyc2UobG9jYWxTdG9yYWdlLmdldEl0ZW0oIm5hc19idXNpbmVzcyIpIHx8ICJ7fSIpOwogICAgICBjb25zdCBuYW1lcyA9IHJhd1Byb2R1Y3RzLm1hcChwID0+IHAubmFtZSkuZmlsdGVyKEJvb2xlYW4pOwogICAgICBjb25zdCBjb250ZW50TGlzdCA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJuYXNQcm9kdWN0T3B0aW9ucyIpOwogICAgICBjb25zdCBjYW1wYWlnbkxpc3QgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgibmFzQ2FtcGFpZ25Qcm9kdWN0T3B0aW9ucyIpOwogICAgICBpZihjb250ZW50TGlzdCkgY29udGVudExpc3QuaW5uZXJIVE1MID0gbmFtZXMubWFwKG4gPT4gYDxvcHRpb24gdmFsdWU9IiR7U3RyaW5nKG4pLnJlcGxhY2UoL1smPD4iXS9nLGM9Pih7IiYiOiImYW1wOyIsIjwiOiImbHQ7IiwiPiI6IiZndDsiLCciJzoiJnF1b3Q7In1bY10pKX0iPmApLmpvaW4oIiIpOwogICAgICBpZihjYW1wYWlnbkxpc3QpIGNhbXBhaWduTGlzdC5pbm5lckhUTUwgPSBuYW1lcy5tYXAobiA9PiBgPG9wdGlvbiB2YWx1ZT0iJHtTdHJpbmcobikucmVwbGFjZSgvWyY8PiJdL2csYz0+KHsiJiI6IiZhbXA7IiwiPCI6IiZsdDsiLCI+IjoiJmd0OyIsJyInOiImcXVvdDsifVtjXSkpfSI+YCkuam9pbigiIik7CiAgICAgIGlmKGJ1c2luZXNzLm5hbWUgJiYgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoImJ1c2luZXNzTmFtZSIpKSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgiYnVzaW5lc3NOYW1lIikudmFsdWUgPSBidXNpbmVzcy5uYW1lOwogICAgICBpZihidXNpbmVzcy5sb2NhdGlvbiAmJiBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgiYnVzaW5lc3NMb2NhdGlvbiIpKSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgiYnVzaW5lc3NMb2NhdGlvbiIpLnZhbHVlID0gYnVzaW5lc3MubG9jYXRpb247CiAgICAgIGlmKG5hbWVzLmxlbmd0aCAmJiBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgiY29udGVudFByb2R1Y3QiKSkgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoImNvbnRlbnRQcm9kdWN0IikudmFsdWUgPSBuYW1lc1swXTsKICAgICAgaWYobmFtZXMubGVuZ3RoICYmIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJjYW1wYWlnblByb2R1Y3QiKSAmJiAhZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoImNhbXBhaWduUHJvZHVjdCIpLnZhbHVlKSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgiY2FtcGFpZ25Qcm9kdWN0IikudmFsdWUgPSBuYW1lc1swXTsKICAgIH0gY2F0Y2goZSkge30KICB9CiAgd2luZG93LmFkZEV2ZW50TGlzdGVuZXIoIm1lc3NhZ2UiLCBmdW5jdGlvbihlKXsgaWYoZS5kYXRhICYmIGUuZGF0YS50eXBlID09PSAiTkFTX1NZTkNfU1RPUkUiKSBzeW5jTkFTU3RvcmVEYXRhKCk7IH0pOwogIGRvY3VtZW50LmFkZEV2ZW50TGlzdGVuZXIoIkRPTUNvbnRlbnRMb2FkZWQiLCBzeW5jTkFTU3RvcmVEYXRhKTsKICBzZXRUaW1lb3V0KHN5bmNOQVNTdG9yZURhdGEsIDI1MCk7Cn0pKCk7Cjwvc2NyaXB0Pgo8L2JvZHk+PC9odG1sPg==";
+function openMarketingWorkspace(){
+  if(typeof nasPortalRole !== "undefined" && nasPortalRole !== "owner"){
+    showToast("Please sign in through the Shop Owner Portal to open Marketing Workspace.");
+    showPortalChooser();
+    return;
+  }
+  const shell = document.getElementById("marketingWorkspace");
+  const frame = document.getElementById("marketingWorkspaceFrame");
+  if(!frame.srcdoc) frame.srcdoc = decodeURIComponent(escape(atob(MARKETMATE_MARKETING_APP)));
+  shell.classList.add("show");
+  document.body.style.overflow = "hidden";
+  setTimeout(()=>frame.contentWindow && frame.contentWindow.postMessage({type:"NAS_SYNC_STORE"}, "*"), 350);
+}
+const marketingNavButton=document.getElementById("marketingWorkspaceBtn"); if(marketingNavButton) marketingNavButton.onclick=openMarketingWorkspace;
+function closeMarketingWorkspace(){
+  document.getElementById("marketingWorkspace").classList.remove("show");
+  document.body.style.overflow = "";
+}
+document.addEventListener("keydown", e=>{if(e.key==="Escape") closeMarketingWorkspace()});
+
+
+/* LOGIN + PRODUCT IMAGE RELIABILITY PATCH */
+window.NAS_FALLBACK_IMAGE = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="420" height="300" viewBox="0 0 420 300"><rect width="420" height="300" rx="22" fill="#f1f6eb"/><circle cx="210" cy="112" r="58" fill="#dcebd0"/><path d="M178 132c18-42 47-58 68-47 18 10 22 37 4 58-19 22-54 21-72-11Z" fill="#5d9b45"/><path d="M210 91c-3-20 6-35 24-44" fill="none" stroke="#397a32" stroke-width="8" stroke-linecap="round"/><text x="210" y="220" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#315c2d">NAS Grocery</text><text x="210" y="250" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#6b8064">Product image</text></svg>'
+);
+
+function nasSetHeaderAccount(){
+  const b = document.querySelector(".header-actions .account");
+  if (!b) return;
+  b.textContent = nasCustomerSession ? "👤 My account" : "👤 Sign in";
+  b.onclick = () => nasCustomerSession ? openAccount() : customerAuth("login");
+}
+
+window.enterCustomerPortal = function(){
+  nasPortalRole = "customer";
+  document.body.classList.remove("owner-mode");
+  document.getElementById("portalGate")?.classList.add("hidden");
+  closeFeatureModal();
+  nasSetHeaderAccount();
+  toast("Welcome to NAS Grocery");
+};
+
+window.customerAuth = function(mode="login"){
+  const isRegister = mode === "register";
+  openFeature(`${authHeader(isRegister ? "Create customer account" : "Customer login")}
+    <div class="notice">Demo account details are saved in this browser only. Do not reuse an important password.</div>
+    <div class="auth-tabs">
+      <button class="${isRegister ? "" : "active"}" type="button" onclick="customerAuth('login')">Login</button>
+      <button class="${isRegister ? "active" : ""}" type="button" onclick="customerAuth('register')">Register</button>
+    </div>
+    <form id="customerAuthForm">
+      ${isRegister ? '<label>Full name</label><input name="name" required maxlength="80" autocomplete="name" placeholder="Your full name">' : ""}
+      <label>Email address</label><input name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+      ${isRegister ? '<label>Mobile number</label><input name="phone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10-digit mobile number">' : ""}
+      <label>Password</label><input name="password" type="password" minlength="6" required autocomplete="${isRegister ? "new-password" : "current-password"}" placeholder="At least 6 characters">
+      ${isRegister ? '<label>Confirm password</label><input name="confirm" type="password" minlength="6" required autocomplete="new-password" placeholder="Re-enter password">' : ""}
+      <button class="primary" type="submit">${isRegister ? "Create account" : "Login"}</button>
+      <p class="muted">${isRegister ? "Already registered? Use the Login tab above." : "New to NAS? Use the Register tab above."}</p>
+    </form>`);
+  const form = document.getElementById("customerAuthForm");
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(form));
+    const email = String(f.email || "").trim().toLowerCase();
+    nasCustomerAccounts = JSON.parse(localStorage.getItem("nas_customer_accounts") || "[]");
+    if (isRegister) {
+      if (!String(f.name || "").trim()) return toast("Enter your full name");
+      if (f.password !== f.confirm) return toast("Passwords do not match");
+      if (nasCustomerAccounts.some(a => String(a.email).toLowerCase() === email)) return toast("This email is already registered");
+      const account = {name:String(f.name).trim(), email, phone:String(f.phone || ""), password:f.password};
+      nasCustomerAccounts.push(account);
+      localStorage.setItem("nas_customer_accounts", JSON.stringify(nasCustomerAccounts));
+      nasUser = {name:account.name, email:account.email, phone:account.phone, address:""};
+      persist("nas_user", nasUser);
+    } else {
+      const account = nasCustomerAccounts.find(a => String(a.email).toLowerCase() === email && a.password === f.password);
+      if (!account) return toast("Email or password is incorrect. Register first if you are new.");
+      nasUser = {name:account.name, email:account.email, phone:account.phone || "", address:nasUser?.address || ""};
+      persist("nas_user", nasUser);
+    }
+    nasCustomerSession = {email};
+    localStorage.setItem("nas_customer_session", JSON.stringify(nasCustomerSession));
+    nasPortalRole = "customer";
+    document.body.classList.remove("owner-mode");
+    document.getElementById("portalGate")?.classList.add("hidden");
+    closeFeatureModal();
+    nasSetHeaderAccount();
+    toast(isRegister ? "Customer account created successfully" : `Welcome back, ${nasUser.name || "customer"}`);
+  });
+};
+
+window.customerLogout = function(){
+  nasCustomerSession = null;
+  localStorage.removeItem("nas_customer_session");
+  nasPortalRole = "customer";
+  closeFeatureModal();
+  nasSetHeaderAccount();
+  toast("You have signed out");
+};
+
+window.showOwnerLogin = function(){
+  openFeature(`${authHeader("NAS owner sign in")}
+    <div class="portal-login-note">Owner access for the NAS store manager. This demo login is browser-side only and is not secure for a public website.</div>
+    <form id="ownerLoginForm">
+      <label>Owner email</label><input name="email" type="email" required autocomplete="username" placeholder="Owner email">
+      <label>Password</label><input name="password" type="password" required autocomplete="current-password" placeholder="Owner password">
+      <button class="primary" type="submit">Sign in to owner dashboard</button>
+      <button class="secondary" type="button" onclick="closeFeatureModal()">Back</button>
+    </form>`);
+  document.getElementById("ownerLoginForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const email = String(f.get("email") || "").trim().toLowerCase();
+    const password = String(f.get("password") || "");
+    if (email !== NAS_OWNER_EMAIL.toLowerCase() || password !== NAS_OWNER_PASSWORD) {
+      toast("Owner email or password is incorrect");
+      return;
+    }
+    nasPortalRole = "owner";
+    nasCustomerSession = null;
+    localStorage.removeItem("nas_customer_session");
+    document.body.classList.add("owner-mode");
+    document.getElementById("portalGate")?.classList.add("hidden");
+    closeFeatureModal();
+    nasSetHeaderAccount();
+    window.openAdmin();
+  });
+};
+
+window.exitOwnerPortal = function(){
+  document.body.classList.remove("owner-mode");
+  closeFeatureModal();
+  nasPortalRole = null;
+  document.getElementById("portalGate")?.classList.remove("hidden");
+  nasSetHeaderAccount();
+};
+
+window.renderProducts = function(){
+  const max = document.getElementById("amazonMaxPrice")?.value || "all";
+  const sort = document.getElementById("amazonSort")?.value || document.getElementById("sortSelect")?.value || "featured";
+  const only = !!(document.getElementById("amazonOnlyStock")?.checked || document.getElementById("inStockOnly")?.checked);
+  let list = products.filter(p =>
+    (filter === "All" || (filter === "Offers" ? Number(p.discount) >= 15 : p.category === filter)) &&
+    (p.name + " " + p.category + " " + (p.brand || "")).toLowerCase().includes(query)
+  );
+  if (typeof wishlistMode !== "undefined" && wishlistMode) list = list.filter(p => wishlist.includes(p.id));
+  if (max !== "all") list = list.filter(p => Number(p.price) <= Number(max));
+  if (only) list = list.filter(p => stock(p) > 0);
+  if (sort === "price-low") list.sort((a,b) => a.price-b.price);
+  else if (sort === "price-high") list.sort((a,b) => b.price-a.price);
+  else if (sort === "discount") list.sort((a,b) => b.discount-a.discount);
+  else if (sort === "name") list.sort((a,b) => a.name.localeCompare(b.name));
+
+  const heading = document.getElementById("productHeading");
+  if (heading) heading.textContent = filter === "All" ? "Recommended for your home" : filter === "Offers" ? "Today's best deals" : filter;
+  const count = document.getElementById("amazonResultCount");
+  if (count) count.textContent = `${list.length} products${query ? " matching your search" : ""}`;
+  const grid = document.getElementById("productGrid");
+  if (!grid) return;
+
+  grid.innerHTML = list.length ? list.map(p => {
+    const image = String(p.img || "").trim() || window.NAS_FALLBACK_IMAGE;
+    return `<article class="product">
+      <button class="wish-btn" aria-label="Add to wishlist" onclick="toggleWish(${p.id})">${wishlist.includes(p.id) ? "♥" : "♡"}</button>
+      <span class="discount">${Number(p.discount || 0)}% OFF</span>
+      <img src="${safe2(image)}" alt="${safe2(p.name)}" loading="lazy" onclick="productDetails(${p.id})"
+        onerror="this.onerror=null;this.src=window.NAS_FALLBACK_IMAGE">
+      <div class="brand">${safe2(p.brand || "NAS Grocery")}</div>
+      <h3 onclick="productDetails(${p.id})">${safe2(p.name)}</h3>
+      <div class="weight">${safe2(p.unit || "")}</div>
+      <div class="amazon-rating">★★★★☆ <span style="color:#657166">Customer favourite</span></div>
+      <div class="price-row"><span class="price">${money(p.price)}</span><span class="old">${money(p.mrp)}</span></div>
+      <div class="delivery-line">${stock(p)>0 ? "✓ In stock · Delivery slot at checkout" : "Currently unavailable"}</div>
+      <div class="add-row">${qty(p.id) ? `<div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><span>${qty(p.id)}</span><button onclick="changeQty(${p.id},1)">+</button></div>` : `<button class="add" ${stock(p)<=0 ? "disabled" : ""} onclick="changeQty(${p.id},1)">${stock(p)<=0 ? "OUT OF STOCK" : "Add to basket"}</button>`}
+      <button class="buy-now" ${stock(p)<=0 ? "disabled" : ""} onclick="buyNow(${p.id})">Buy now</button></div>
+      <button class="details-link" onclick="productDetails(${p.id})">View product details</button>
+    </article>`;
+  }).join("") : '<div class="empty" style="grid-column:1/-1">No products found. Try another search, category or price range.</div>';
+  renderBasketCount();
+  if (typeof saveWish === "function") saveWish();
+};
+
+nasSetHeaderAccount();
+if (!nasCustomerSession && nasPortalRole === "customer") nasPortalRole = null;
+renderProducts();
+/* END LOGIN + PRODUCT IMAGE RELIABILITY PATCH */
+
+</script>
+<script>
+/* MARKETMATE ACCESS CLEANUP: public guest shopping + one owner sign-in */
+(function(){
+  let ownerAuthenticated = false;
+
+  // Remove all customer sign-in/profile entry points and the role-selection screen.
+  const gate = document.getElementById("portalGate");
+  if (gate) gate.remove();
+  document.querySelectorAll(".header-actions .account, .top-strip .portal-switch, #nextVersionTools").forEach(el=>el.remove());
+  const ownerNav = document.getElementById("marketingWorkspaceBtn");
+  if (ownerNav) { ownerNav.textContent = "🔐 Owner login"; ownerNav.onclick = showOwnerLogin; }
+  const customerTools = document.querySelector(".shop-tools");
+  if (customerTools) {
+    customerTools.querySelectorAll("button").forEach(b=>{
+      if (/orders|account|login/i.test(b.textContent)) b.remove();
+    });
+  }
+
+  // Keep the storefront open for everyone; only the owner gets a login form.
+  document.body.classList.remove("owner-mode");
+  window.showPortalChooser = function(){ showOwnerLogin(); };
+  window.enterCustomerPortal = function(){ closeFeatureModal(); toast("You can shop without an account."); };
+  window.customerAuth = function(){ toast("Customer login is not required. Continue shopping as a guest."); };
+  window.customerLogout = function(){ toast("Customer accounts are not used on this store."); };
+  window.openAccount = function(){ toast("No customer account is required. Enter your details at checkout."); };
+
+  window.showOwnerLogin = function(){
+    openFeature(`${head("NAS owner sign in")}
+      <div class="portal-login-note">Owner access only. Customers can shop without signing in.</div>
+      <form id="ownerLoginForm">
+        <label>Owner email</label><input name="email" type="email" required autocomplete="username" placeholder="Owner email">
+        <label>Password</label><input name="password" type="password" required autocomplete="current-password" placeholder="Owner password">
+        <button class="primary" type="submit">Sign in to owner dashboard</button>
+      </form>`);
+    document.getElementById("ownerLoginForm").addEventListener("submit",e=>{
+      e.preventDefault();
+      const f=new FormData(e.currentTarget);
+      if(String(f.get("email")).trim().toLowerCase()!==NAS_OWNER_EMAIL.toLowerCase() || String(f.get("password"))!==NAS_OWNER_PASSWORD){
+        toast("Owner email or password is incorrect"); return;
+      }
+      ownerAuthenticated=true;
+      nasPortalRole="owner";
+      document.body.classList.add("owner-mode");
+      closeFeatureModal();
+      window.openAdmin();
+    });
+  };
+
+  window.exitOwnerPortal = function(){
+    ownerAuthenticated=false;
+    nasPortalRole=null;
+    document.body.classList.remove("owner-mode");
+    closeFeatureModal();
+    closeMarketingWorkspace();
+    toast("Owner signed out");
+  };
+
+  // Guest checkout: collect delivery details only for fulfilling the order.
+  window.checkout = function(){
+    const entries=products.filter(p=>qty(p.id));
+    if(!entries.length){toast("Your basket is empty");return;}
+    const subtotal=entries.reduce((sum,p)=>sum+p.price*qty(p.id),0);
+    openFeature(`${head("Guest checkout")}
+      <div class="notice">No account or customer login is needed. Your contact and delivery details are used to fulfil this order.</div>
+      <form id="checkoutForm">
+        <div class="field-row">
+          <div><label>Full name</label><input name="name" required maxlength="100" autocomplete="name"></div>
+          <div><label>Mobile number</label><input name="phone" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric" autocomplete="tel"></div>
+        </div>
+        <label>Email (optional)</label><input name="email" type="email" autocomplete="email">
+        <label>Delivery address</label><textarea name="address" required rows="3" maxlength="500" autocomplete="street-address"></textarea>
+        <div class="field-row">
+          <div><label>Delivery slot</label><select name="slot"><option>Today, 5–7 PM</option><option>Today, 7–9 PM</option><option>Tomorrow, 8–10 AM</option><option>Tomorrow, 5–7 PM</option></select></div>
+          <div><label>Payment method</label><select name="payment"><option>Cash on delivery</option><option>UPI (demo)</option><option>Card (demo)</option></select></div>
+        </div>
+        <label>Coupon code (NAS10 = 10% off)</label>
+        <div class="field-row"><input id="coupon" placeholder="NAS10"><button type="button" class="secondary" onclick="applyCoupon()">Apply coupon</button></div>
+        <p id="couponMsg"></p>
+        <div class="order-card">Subtotal: <b>${money(subtotal)}</b><br>Discount: <b id="disc">${money(discountValue)}</b><h2>Total: <span id="total">${money(subtotal-discountValue)}</span></h2></div>
+        <button class="primary" type="submit">Place order</button>
+      </form>`);
+    document.getElementById("checkoutForm").addEventListener("submit",window.placeOrder);
+  };
+
+  window.placeOrder = function(e){
+    e.preventDefault();
+    const f=new FormData(e.currentTarget);
+    const items=products.filter(p=>qty(p.id)).map(p=>({name:p.name,qty:qty(p.id),price:p.price}));
+    if(!items.length){toast("Basket is empty");return;}
+    for(const item of items){const p=products.find(x=>x.name===item.name);if(!p||stock(p)<item.qty){toast("Insufficient stock for "+item.name);return;}}
+    const subtotal=items.reduce((sum,i)=>sum+i.qty*i.price,0);
+    const order={
+      id:"NAS"+Date.now().toString().slice(-7),
+      date:new Date().toLocaleString("en-IN"),status:"Order received",
+      customer:String(f.get("name")).trim(),phone:String(f.get("phone")).trim(),
+      email:String(f.get("email")||"").trim(),address:String(f.get("address")).trim(),
+      slot:f.get("slot"),payment:f.get("payment"),
+      paymentStatus:f.get("payment")==="Cash on delivery"?"Pay on delivery":"Demo payment pending",
+      items,total:Math.max(0,subtotal-discountValue)
+    };
+    orders.push(order);
+    items.forEach(i=>{const p=products.find(x=>x.name===i.name);stockData[p.id]=Math.max(0,stock(p)-i.qty);});
+    persist("nas_orders",orders);persist("nas_stock",stockData);
+    cart={};persist("nas_cart",cart);discountValue=0;
+    closeFeatureModal();closeCart();renderProducts();
+    openFeature(`${head("Order placed successfully")}<div class="order-card"><h3>Thank you for shopping at NAS!</h3><p>Your order reference is:</p><h2>${safe2(order.id)}</h2><p>Keep this reference to check the order status. It does not reveal your personal details.</p><button class="primary" onclick="trackOrderPrompt()">Track order</button></div>`);
+    toast("Order placed: "+order.id);
+  };
+
+  // Customer-facing order tracking reveals status only, never customer identity/address/contact.
+  window.openOrders = function(){ trackOrderPrompt(); };
+  window.showOrderTracking = function(id){
+    const o=orders.find(x=>String(x.id).toLowerCase()===String(id||"").trim().toLowerCase());
+    const target=document.getElementById("trackingResult"); if(!target)return;
+    if(!o){target.innerHTML='<p class="notice">Order not found. Check the order reference.</p>';return;}
+    const stages=["Order received","Preparing order","Ready for dispatch","Out for delivery","Delivered","Cancelled"];
+    const current=nasDeliveryUpdates[o.id]||o.status||"Order received";
+    const idx=Math.max(0,stages.indexOf(current));
+    target.innerHTML=`<div class="order-card"><b>${safe2(o.id)}</b> <span class="status-pill">${safe2(current)}</span><p>Placed: ${safe2(o.date)}</p><div class="timeline">${stages.map((s,i)=>`<div>${i<=idx?"🟢":"⚪"} ${s}</div>`).join("")}</div></div>`;
+  };
+
+  // Owner-only customer/order management. Every entry point checks the owner session.
+  window.openAdmin = function(){
+    if(!ownerAuthenticated || nasPortalRole!=="owner"){showOwnerLogin();return;}
+    const revenue=orders.reduce((sum,o)=>sum+Number(o.total||0),0);
+    const rows=orders.slice().reverse().map(o=>`<tr>
+      <td>${safe2(o.id)}<br><small>${safe2(o.date)}</small></td>
+      <td><b>${safe2(o.customer||"")}</b><br>${safe2(o.phone||"")}<br>${safe2(o.email||"")}</td>
+      <td>${safe2(o.address||"")}<br><small>${safe2(o.slot||"")}</small></td>
+      <td>${(o.items||[]).map(i=>safe2(i.name)+" × "+i.qty).join("<br>")}</td>
+      <td><b>${money(o.total)}</b><br>${safe2(o.payment||"")}</td>
+      <td><select onchange="updateOrderStatus('${safe2(o.id)}',this.value)">${["Order received","Preparing order","Ready for dispatch","Out for delivery","Delivered","Cancelled"].map(st=>`<option ${((nasDeliveryUpdates[o.id]||o.status)===st)?"selected":""}>${st}</option>`).join("")}</select></td>
+    </tr>`).join("");
+    const tickets=nasTickets.slice().reverse().map(t=>`<div class="order-card"><b>${safe2(t.id)}</b> · ${safe2(t.topic)}<p>${safe2(t.name||"")} · ${safe2(t.contact||"")}</p><p>${safe2(t.message)}</p><small>${safe2(t.date)} · ${safe2(t.status)}</small></div>`).join("")||"<p>No support requests.</p>";
+    openFeature(`${head("NAS owner dashboard")}<button class="owner-exit" style="display:inline-flex" onclick="exitOwnerPortal()">Sign out</button>
+      <div class="notice">Owner-only area. Customer contact and delivery details are displayed here, not in the public shopping interface.</div>
+      <div class="admin-stats"><div class="stat-card">Products<strong>${products.length}</strong></div><div class="stat-card">Orders<strong>${orders.length}</strong></div><div class="stat-card">Customers<strong>${new Set(orders.map(o=>(o.phone||"").trim()).filter(Boolean)).size}</strong></div><div class="stat-card">Sales<strong>${money(revenue)}</strong></div></div>
+      <p><button class="primary" onclick="productForm()">＋ Add product</button> <button class="secondary" onclick="exportOrders()">Export orders</button> <button class="secondary" onclick="exportProducts()">Export products</button> <button class="secondary" onclick="openAIInsights()">AI insights</button> <button class="secondary" onclick="openMarketingWorkspace()">Marketing workspace</button></p>
+      <h3>Customer orders & private details</h3><div style="overflow:auto"><table class="admin-table"><tr><th>Order</th><th>Customer contact</th><th>Delivery address</th><th>Items</th><th>Payment / total</th><th>Status</th></tr>${rows||'<tr><td colspan="6">No orders yet</td></tr>'}</table></div>
+      <h3>Support requests</h3>${tickets}
+      <h3>Product inventory</h3><div style="overflow:auto"><table class="admin-table"><tr><th>Product</th><th>Price</th><th>Stock</th><th>Actions</th></tr>${products.map(p=>`<tr><td>${safe2(p.name)}</td><td>${money(p.price)}</td><td><input type="number" min="0" value="${stock(p)}" style="width:65px" onchange="setStock(${p.id},this.value)"></td><td><button onclick="productForm(${p.id})">Edit</button> <button onclick="removeProduct(${p.id})">Delete</button></td></tr>`).join("")}</table></div>`);
+  };
+
+  // Public support form accepts requests but never displays other customers' requests.
+  window.openSupport = function(){
+    openFeature(`${nextHead("Help & support")}<p class="muted">Send a message to NAS Grocery. No account is required.</p>
+      <form id="supportForm"><label>Name</label><input name="name" required maxlength="100"><label>Mobile / email</label><input name="contact" required maxlength="120"><label>Topic</label><select name="topic"><option>Order issue</option><option>Missing or damaged item</option><option>Payment question</option><option>Delivery question</option><option>Product enquiry</option><option>Other</option></select><label>Message</label><textarea name="message" rows="4" required maxlength="1000"></textarea><button class="primary">Send request</button></form>`);
+    document.getElementById("supportForm").addEventListener("submit",e=>{
+      e.preventDefault();const t=Object.fromEntries(new FormData(e.currentTarget));
+      t.id="SUP"+Date.now().toString().slice(-6);t.date=new Date().toLocaleString("en-IN");t.status="Open";
+      nasTickets.push(t);persist("nas_tickets",nasTickets);closeFeatureModal();toast("Your request has been sent to NAS.");
+    });
+  };
+
+  // Reviews are displayed without customer names to avoid exposing identities.
+  window.openReviews = function(){
+    const list=nasReviews.slice().reverse().map(r=>`<div class="review"><b>Verified customer</b> <span style="color:#d58a18">${"★".repeat(Number(r.rating)||5)}${"☆".repeat(5-(Number(r.rating)||5))}</span><p>${safe2(r.message)}</p><small class="muted">${safe2(r.date)}</small></div>`).join("")||'<p class="muted">No reviews yet.</p>';
+    openFeature(`${nextHead("Customer reviews")}<form id="reviewForm"><label>Display name (optional)</label><input name="name" maxlength="60" placeholder="Leave blank to stay anonymous"><label>Rating</label><select name="rating"><option value="5">★★★★★ - Excellent</option><option value="4">★★★★ - Good</option><option value="3">★★★ - Average</option><option value="2">★★ - Poor</option><option value="1">★ - Very poor</option></select><label>Your feedback</label><textarea name="message" required maxlength="500" rows="3"></textarea><button class="primary">Submit review</button></form><h3>What customers say</h3>${list}`);
+    document.getElementById("reviewForm").addEventListener("submit",e=>{e.preventDefault();const r=Object.fromEntries(new FormData(e.currentTarget));r.rating=Number(r.rating);r.date=new Date().toLocaleDateString("en-IN");nasReviews.push(r);persist("nas_reviews",nasReviews);openReviews();toast("Thank you for your review.");});
+  };
+
+  // Marketing workspace is owner-only.
+  const originalMarketingOpen=window.openMarketingWorkspace;
+  window.openMarketingWorkspace=function(){
+    if(!ownerAuthenticated || nasPortalRole!=="owner"){showOwnerLogin();return;}
+    originalMarketingOpen();
+  };
+
+  // Owner entry point is available in the footer; no customer login button is shown.
+  const footer=document.querySelector("footer .footer-inner");
+  if(footer){
+    const ownerEntry=document.createElement("div");
+    ownerEntry.innerHTML='<b>Store management</b><p><button class="admin-link" type="button" id="footerOwnerLogin">Owner login</button></p>';
+    footer.appendChild(ownerEntry);
+    ownerEntry.querySelector("button").addEventListener("click",showOwnerLogin);
+  }
+  // Keep owner dashboard protected even if a customer invokes a global function manually.
+  window.openMarketingWorkspace=window.openMarketingWorkspace;
+  renderProducts();
+})();
+</script>
+
+</body></html>

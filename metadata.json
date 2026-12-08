@@ -1,0 +1,6 @@
+{
+  "name": "MarketMate AI – NAS Grocery Store",
+  "description": "AI-powered local grocery storefront and private owner management platform for NAS Grocery Store in India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
