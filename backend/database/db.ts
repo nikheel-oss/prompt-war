@@ -1,19 +1,15 @@
 import Database from 'better-sqlite3';
-import fs from 'fs';
-import path from 'path';
+import { getSqliteDbPath } from '../utils/storagePaths.ts';
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
-if (!fs.existsSync(DATA_DIR)) {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-}
-
-const DB_PATH = process.env.SQLITE_DB_PATH
-  ? path.resolve(process.cwd(), process.env.SQLITE_DB_PATH)
-  : path.join(DATA_DIR, 'nas_grocery.db');
+const DB_PATH = getSqliteDbPath();
 
 export const db = new Database(DB_PATH);
 
-db.pragma('journal_mode = WAL');
+try {
+  db.pragma('journal_mode = WAL');
+} catch {
+  // Fallback cleanly if filesystem does not support WAL
+}
 db.pragma('foreign_keys = ON');
 
 export function initSchema(): void {

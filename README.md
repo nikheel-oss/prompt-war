@@ -150,3 +150,8 @@ Configure these in your `.env` file or hosting secrets panel (see `.env.example`
 3. **Reverse Proxy / HTTPS Notes**:
    - `server.ts` configures `app.set('trust proxy', 1)` so `express-rate-limit` and `Secure` session cookies work cleanly behind Nginx, Caddy, Cloudflare, or Cloud Run TLS termination.
    - Persist the `data/` (SQLite DB) and `uploads/` (uploaded product images) directories across container restarts, or switch to PostgreSQL + object storage for multi-instance deployments.
+4. **Deploying on Vercel**:
+   - `vercel.json` builds the Vite frontend into `dist/` and rewrites `/api/*` and `/uploads/*` to the Express serverless entrypoint at `api/index.ts`.
+   - Set `GEMINI_API_KEY`, `OWNER_EMAIL`, and `OWNER_PASSWORD` in **Vercel Project Settings → Environment Variables** before deploying.
+   - On Vercel's read-only filesystem, `backend/utils/storagePaths.ts` automatically stores the SQLite database and uploaded images under `/tmp`, seeded on cold start. For durable multi-instance persistence in production, migrate to PostgreSQL using `backend/database/postgres-schema.sql`.
+

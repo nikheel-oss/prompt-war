@@ -5,12 +5,16 @@ import { OwnerProfile } from '../../types.ts';
 
 interface OwnerLoginProps {
   needsFirstRunSetup: boolean;
+  connectionError?: string;
+  onRetryConnection?: () => void;
   onSuccess: (owner: OwnerProfile) => void;
   onBackToStore: () => void;
 }
 
 export const OwnerLogin: React.FC<OwnerLoginProps> = ({
   needsFirstRunSetup,
+  connectionError,
+  onRetryConnection,
   onSuccess,
   onBackToStore,
 }) => {
@@ -81,6 +85,21 @@ export const OwnerLogin: React.FC<OwnerLoginProps> = ({
                 : 'Sign in with your configured store owner email and password. Customers never have login access.'}
             </span>
           </div>
+
+          {connectionError && (
+            <div className="bg-[#FFFBEB] border border-[#FDE68A] text-[#92400E] text-xs px-3.5 py-2.5 rounded-lg flex items-center justify-between gap-2">
+              <span>Backend API unreachable: {connectionError}</span>
+              {onRetryConnection && (
+                <button
+                  type="button"
+                  onClick={onRetryConnection}
+                  className="font-bold underline shrink-0 cursor-pointer"
+                >
+                  Retry
+                </button>
+              )}
+            </div>
+          )}
 
           {error && (
             <div className="bg-[#FEF2F2] border border-[#FECACA] text-[#B91C1C] text-xs px-3.5 py-2.5 rounded-lg">

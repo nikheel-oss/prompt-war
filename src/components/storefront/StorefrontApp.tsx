@@ -43,6 +43,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({ onOpenOwnerPortal 
   const [categories, setCategories] = useState<Category[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
 
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -71,6 +72,7 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({ onOpenOwnerPortal 
 
   async function loadStoreData() {
     setLoading(true);
+    setLoadError('');
     try {
       const [cfgRes, catRes, prodRes] = await Promise.all([
         apiFetch<StoreConfig>('/api/store/config'),
@@ -80,8 +82,9 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({ onOpenOwnerPortal 
       setConfig(cfgRes);
       setCategories(catRes.categories);
       setProducts(prodRes.products);
-    } catch (err) {
+    } catch (err: any) {
       console.error('Failed to load storefront data', err);
+      setLoadError(err?.message || 'Unable to reach the store API. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -532,6 +535,21 @@ export const StorefrontApp: React.FC<StorefrontAppProps> = ({ onOpenOwnerPortal 
               {Array.from({ length: 10 }).map((_, i) => (
                 <div key={i} className="bg-white border border-[#E2EAE0] rounded-xl p-3.5 h-72 animate-pulse" />
               ))}
+            </div>
+          ) : loadError ? (
+            <div className="bg-[#FEF2F2] border border-[#FECACA] rounded-xl p-8 text-center space-y-3">
+              <p className="text-sm font-semibold text-[#991B1B]">
+                Unable to load store inventory
+              </p>
+              <p className="text-xs text-[#B91C1C] max-w-md mx-auto">
+                {loadError}
+              </p>
+              <button
+                onClick={loadStoreData}
+                className="px-4 py-2 rounded-lg bg-[#1B4D2E] hover:bg-[#143A23] text-white text-xs font-semibold cursor-pointer"
+              >
+                Retry Loading Store
+              </button>
             </div>
           ) : filteredProducts.length === 0 ? (
             <div className="bg-white border border-[#E2EAE0] rounded-xl p-10 text-center space-y-3">

@@ -1,5 +1,4 @@
 import crypto from 'node:crypto';
-import fs from 'node:fs';
 import path from 'node:path';
 import { Router } from 'express';
 import multer from 'multer';
@@ -10,6 +9,7 @@ import {
   runOwnerAgent,
 } from '../ai/agents.ts';
 import { db } from '../database/db.ts';
+import { getUploadsDir } from '../utils/storagePaths.ts';
 import {
   aiLimiter,
   extractSessionToken,
@@ -47,10 +47,7 @@ import { generateSessionToken, hashPassword, hashToken, verifyPassword } from '.
 
 export const ownerRouter = Router();
 
-const UPLOADS_DIR = path.resolve(process.cwd(), 'uploads');
-if (!fs.existsSync(UPLOADS_DIR)) {
-  fs.mkdirSync(UPLOADS_DIR, { recursive: true });
-}
+const UPLOADS_DIR = getUploadsDir();
 
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => cb(null, UPLOADS_DIR),
